@@ -10,7 +10,7 @@
 // Needs APPROVAL_SECRET and RESEND_API_KEY; SECURE_DATA_KEY is optional (see
 // secure-submit.js for the key fallback). All are secret Netlify env vars.
 
-import { connectLambda, getStore } from '@netlify/blobs';
+import { connectLambda, getStore } from '../../server/blobs.js';
 import { createDecipheriv, createHash, createHmac, hkdfSync, timingSafeEqual } from 'node:crypto';
 
 const SITE = 'https://www.lifehealthinc.org';

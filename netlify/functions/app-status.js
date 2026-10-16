@@ -2,7 +2,7 @@
 // needs, and only when the reference AND the private key generated in their
 // browser both match, so nobody can read another person's price by guessing a ref.
 
-import { connectLambda, getStore } from '@netlify/blobs';
+import { connectLambda, getStore } from '../../server/blobs.js';
 import { timingSafeEqual } from 'node:crypto';
 
 const json = (status, obj) => ({

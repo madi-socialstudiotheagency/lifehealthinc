@@ -9,7 +9,7 @@
 // key derived from APPROVAL_SECRET with HKDF. Each record stores which one
 // (`kid`) so approve.js can always decrypt it. Never hard-code either here.
 
-import { connectLambda, getStore } from '@netlify/blobs';
+import { connectLambda, getStore } from '../../server/blobs.js';
 import { createCipheriv, createHash, hkdfSync, randomBytes } from 'node:crypto';
 
 const currentKey = () =>

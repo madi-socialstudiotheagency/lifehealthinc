@@ -5,7 +5,7 @@
 //
 // Needs RESEND_API_KEY (secret Netlify env var). Never hard-code the key here.
 
-import { connectLambda, getStore } from '@netlify/blobs';
+import { connectLambda, getStore } from '../../server/blobs.js';
 import { createHmac } from 'node:crypto';
 
 const SITE = 'https://www.lifehealthinc.org';
