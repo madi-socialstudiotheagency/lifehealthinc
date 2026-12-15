@@ -20,12 +20,61 @@ const okOrigin = (h) => {
   return /^https:\/\/([a-z0-9-]+\.)?lifehealthinc\.org(\/|$)/.test(o) || /^https:\/\/[a-z0-9-]*lifehealthinc\.netlify\.app(\/|$)/.test(o);
 };
 
+// Abuse protection. Blocked senders and bots get a normal "ok" reply so they
+// cannot tell they were filtered, but no email is sent to Matthew.
+// Add a person by lowercase name with no spaces or punctuation (robertnox).
+// Email addresses are not used because bots change them on every submission.
+const BLOCKED_NAMES = new Set(['robertnox']);
+const BLOCKED_PHONES = new Set([]); // digits only, e.g. '3055551234'
+const BLOCKED_IPS = new Set([]);
+
+const squash = (s) => String(s == null ? '' : s).toLowerCase().replace(/[^a-z]/g, '');
+const digits = (s) => String(s == null ? '' : s).replace(/\D/g, '').slice(-10);
+
+// In-memory limits (one Node process on Coolify). Resets on redeploy, which is fine.
+const hits = new Map();
+const overLimit = (key, max, windowMs) => {
+  const now = Date.now();
+  const recent = (hits.get(key) || []).filter((t) => now - t < windowMs);
+  recent.push(now);
+  hits.set(key, recent);
+  if (hits.size > 5000) for (const [k, v] of hits) if (!v.some((t) => now - t < windowMs)) hits.delete(k);
+  return recent.length > max;
+};
+
+const isBlocked = (data, headers) => {
+  const ip = String((headers['x-forwarded-for'] || '').split(',')[0] || '').trim();
+  const names = [
+    data.name,
+    data.fullName,
+    [data.firstName, data.lastName].filter(Boolean).join(' '),
+    [data.first_name, data.last_name].filter(Boolean).join(' '),
+  ].map(squash);
+  const phone = digits(data.phone || data.phoneNumber);
+  if (names.some((n) => n && BLOCKED_NAMES.has(n))) return 'name';
+  if (phone && BLOCKED_PHONES.has(phone)) return 'phone';
+  if (ip && BLOCKED_IPS.has(ip)) return 'ip';
+  // Honeypot fields humans never see or fill in.
+  if (data.hp || data.website || data['bot-field']) return 'honeypot';
+  // Rate limits: per IP, and per phone or name (bots rotate emails but not always these).
+  if (ip && overLimit('ip:' + ip, 5, 10 * 60 * 1000)) return 'ip-rate';
+  if (phone && overLimit('ph:' + phone, 3, 60 * 60 * 1000)) return 'phone-rate';
+  const nm = names.find(Boolean);
+  if (nm && overLimit('nm:' + nm, 4, 60 * 60 * 1000)) return 'name-rate';
+  return null;
+};
+
 export const handler = async (event) => {
   try {
     if (event.httpMethod !== 'POST' || !okOrigin(event.headers || {})) return { statusCode: 403, body: 'forbidden' };
     if ((event.body || '').length > 10000) return { statusCode: 413, body: 'too large' };
     const { kind, data, sourceUrl } = JSON.parse(event.body || '{}');
     if (!data || typeof data !== 'object') return { statusCode: 400, body: 'bad request' };
+    const blockedWhy = isBlocked(data, event.headers || {});
+    if (blockedWhy) {
+      console.warn('lead-alert blocked:', blockedWhy);
+      return { statusCode: 200, body: 'sent' };
+    }
     if (!process.env.RESEND_API_KEY) {
       console.error('RESEND_API_KEY is not set');
       return { statusCode: 200, body: 'not configured' };
