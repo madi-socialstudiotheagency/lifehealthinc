@@ -28,7 +28,7 @@ const formTypeConfig = {
     ],
     primaryCTA: {
       text: "Schedule Your Call Now",
-      href: "https://api.leadconnectorhq.com/widget/booking/zAy1c6lp4SLPJspafNxY",
+      href: "https://calendar.app.google/DahNTh2V724S4D4Y9",
       external: true
     },
     secondaryCTA: {
@@ -129,7 +129,7 @@ const defaultConfig = {
   ],
   primaryCTA: {
     text: "Book a Call",
-    href: "https://api.leadconnectorhq.com/widget/booking/zAy1c6lp4SLPJspafNxY",
+    href: "https://calendar.app.google/DahNTh2V724S4D4Y9",
     external: true
   },
   secondaryCTA: {

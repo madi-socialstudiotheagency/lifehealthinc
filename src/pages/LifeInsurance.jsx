@@ -6,7 +6,6 @@ import { Shield, Heart, TrendingUp, DollarSign, CheckCircle, ArrowRight, Users, 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { createPageUrl } from '@/utils';
-import CalendlyModal from '../components/CalendlyModal';
 import ApplyOnlineBand from '@/components/ApplyOnlineBand';
 
 const lifeInsuranceTypes = [
@@ -43,7 +42,7 @@ const comparisonData = [
 
 export default function LifeInsurancePage() {
   const [zipCode, setZipCode] = useState('');
-  const [isCalendlyOpen, setIsCalendlyOpen] = useState(false);
+  const openBooking = () => window.open('https://calendar.app.google/DahNTh2V724S4D4Y9', '_blank', 'noopener');
 
   const handleGetStarted = () => {
     window.location.href = '/get-started/life-insurance' + (zipCode ? '?zip=' + encodeURIComponent(zipCode) : '');
@@ -51,7 +50,6 @@ export default function LifeInsurancePage() {
 
   return (
     <div className="min-h-screen">
-      <CalendlyModal open={isCalendlyOpen} onClose={() => setIsCalendlyOpen(false)} url="https://api.leadconnectorhq.com/widget/booking/zAy1c6lp4SLPJspafNxY" />
 
       {/* Hero Section */}
       <section className="relative py-20 lg:py-32 overflow-hidden" style={{ background: 'linear-gradient(135deg, #081730 0%, #1A3586 100%)' }}>
@@ -188,7 +186,7 @@ export default function LifeInsurancePage() {
                       <strong>Perfect For:</strong> Parents insuring children, adult children insuring aging parents, or anyone with health issues insuring healthy family members.
                     </AlertDescription>
                   </Alert>
-                  <Button onClick={() => setIsCalendlyOpen(true)} size="lg" className="font-semibold" style={{ backgroundColor: '#1A3586', color: '#FFFFFF' }}>
+                  <Button onClick={() => openBooking()} size="lg" className="font-semibold" style={{ backgroundColor: '#1A3586', color: '#FFFFFF' }}>
                     Learn About Surrogate Options
                   </Button>
                 </div>
@@ -283,7 +281,7 @@ export default function LifeInsurancePage() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-4xl font-bold text-white mb-4">Don't Wait Until It's Too Late</h2>
           <p className="text-xl text-slate-200 mb-8">Life insurance gets more expensive every year you wait — and a health change can disqualify you entirely. Lock in your rate today. It's free to check.</p>
-          <Button onClick={() => setIsCalendlyOpen(true)} size="lg" className="font-bold text-lg px-8" style={{ backgroundColor: '#FFFFFF', color: '#1A3586' }}>
+          <Button onClick={() => openBooking()} size="lg" className="font-bold text-lg px-8" style={{ backgroundColor: '#FFFFFF', color: '#1A3586' }}>
             Get My Free Quote Now <ArrowRight className="w-5 h-5 ml-2" />
           </Button>
           <p className="text-slate-300 mt-6">Or call <a href="tel:9545430853" className="font-semibold hover:underline" style={{ color: '#FFFFFF' }}>(954) 543-0853</a> — a licensed broker answers, not a call center</p>

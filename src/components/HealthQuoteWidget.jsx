@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Stethoscope, X, ChevronRight, ChevronLeft, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { base44 } from '@/api/base44Client';
+import { submitLead } from '@/api/leads';
 
 const GOLD = '#3B82F6';
 const DARK1 = '#1C1B30';
@@ -22,7 +22,8 @@ export default function HealthQuoteWidget() {
 
   const handleSubmit = async () => {
     setLoading(true);
-    await base44.entities.Lead.create({
+    try {
+    await submitLead('Lead', {
       firstName: form.firstName,
       email: form.email,
       phone: form.phone,
@@ -35,8 +36,12 @@ export default function HealthQuoteWidget() {
       status: 'new',
       submissionDate: new Date().toISOString(),
     });
-    setLoading(false);
     setSubmitted(true);
+    } catch (err) {
+      console.error('Quote submit failed:', err);
+      alert("We couldn't send that just now. Please call or text (315) 212-2835.");
+    }
+    setLoading(false);
   };
 
   const coverageOptions = ['Just Me', 'Me + Spouse', 'Me + Child(ren)', 'Whole Family'];

@@ -133,8 +133,6 @@ export default function Layout({ children, currentPageName }) {
       {/* Favicon */}
       <link rel="icon" href="/brand/lhi-shield-64.png" type="image/png" />
 
-      <script src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript" async defer />
-      <script dangerouslySetInnerHTML={{ __html: `window.GHL_WEBHOOK_URL="https://services.leadconnectorhq.com/hooks/lJmzDmY0fD9lzFZWj5Lw/webhook-trigger/9d701892-b155-4cca-bd54-b9b58fe42879";` }} />
 
       <style>{`
         :root{--brand-primary:#081730;--brand-secondary:#1A3586;--brand-accent:#FFFFFF;--brand-text-on-primary:#FFFFFF}

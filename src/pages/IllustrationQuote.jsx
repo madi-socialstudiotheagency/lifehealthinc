@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { handleLeadSubmission, submitLeadToGHL } from "../components/lead-submission-handler";
+import { handleLeadSubmission } from "../components/lead-submission-handler";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   ChevronRight, ChevronLeft, CheckCircle, Loader2,
@@ -143,7 +143,6 @@ SMS Consents: Transactional=${form.transactionalSmsConsent}, Marketing=${form.ma
         notes,
       };
       const result = await handleLeadSubmission(leadData);
-      submitLeadToGHL(leadData);
       const leadId = result?.lead?.id || "";
       navigate(createPageUrl("QuoteComplete") + `?leadId=${leadId}&productType=${leadData.productType}&firstName=${form.firstName}`);
     } catch (err) {

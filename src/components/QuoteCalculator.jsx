@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { base44, sendLeadAlert } from '@/api/base44Client';
+import { submitLead } from '@/api/leads';
 import {
   Heart, Shield, Activity, Stethoscope,
   ChevronRight, ChevronLeft, CheckCircle, DollarSign, Star
@@ -117,14 +117,13 @@ export default function QuoteCalculator() {
       consentAt: new Date().toISOString(),
     };
     try {
-      await base44.entities.Lead.create(lead);
+      await submitLead('Lead', lead);
+      setSubmitted(true);
     } catch (err) {
-      // The save can fail, but the lead must never be lost or the button left spinning.
-      console.error('Lead save failed, alerting Matthew directly:', err);
-      sendLeadAlert('Lead', lead);
+      console.error('Quote submit failed:', err);
+      alert("We couldn't send that just now. Please try again, or call or text (315) 212-2835.");
     }
     setSubmitting(false);
-    setSubmitted(true);
   };
 
   if (submitted) {

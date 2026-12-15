@@ -6,7 +6,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Mail, Send, CheckCircle, Loader2 } from 'lucide-react';
-import { handleLeadSubmission, submitLeadToGHL } from './lead-submission-handler';
+import { handleLeadSubmission } from './lead-submission-handler';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 
@@ -67,11 +67,9 @@ export default function ContactForm({ variant = 'default' }) {
         status: 'new'
       };
 
-      // Use unified submission handler (saves to Base44 + syncs to GHL)
+      // Use unified submission handler (saves on the server and emails Matthew)
       await handleLeadSubmission(leadData);
 
-      // Also send direct webhook as backup
-      submitLeadToGHL(leadData);
 
       // Success!
       setIsSuccess(true);

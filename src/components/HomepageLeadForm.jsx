@@ -10,7 +10,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent } from '@/components/ui/card';
 import { Calendar, Loader2, Phone, Mail, MapPin, Info, Shield, Heart, Home, HeartPulse, TrendingUp } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import { handleLeadSubmission, submitLeadToGHL } from './lead-submission-handler';
+import { handleLeadSubmission } from './lead-submission-handler';
 import LiveQuoteEstimator from './LiveQuoteEstimator';
 
 const GOLD = '#3B82F6';
@@ -226,11 +226,9 @@ Household Size: ${formData.householdSize || 'Not specified'}`;
         notes: notes
       };
 
-      // Use unified submission handler (saves to Base44 + syncs to GHL)
+      // Use unified submission handler (saves on the server and emails Matthew)
       const result = await handleLeadSubmission(leadData);
 
-      // Also send direct webhook as backup
-      submitLeadToGHL(leadData);
 
       // Redirect to quote completion page with lead info
       const leadId = result?.lead?.id || '';

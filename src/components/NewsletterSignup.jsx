@@ -5,7 +5,7 @@ import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Mail, CheckCircle, Loader2 } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
-import { handleLeadSubmission, submitLeadToGHL } from './lead-submission-handler';
+import { handleLeadSubmission } from './lead-submission-handler';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 
@@ -37,19 +37,6 @@ export default function NewsletterSignup({ variant, onSuccess }) {
     setError('');
 
     try {
-      // 1. Save to Newsletter entity
-      const newsletter = await base44.entities.Newsletter.create({
-        name: formData.name.trim(),
-        email: formData.email.trim(),
-        consent: formData.consent,
-        consentText: 'User agreed to receive emails from LifeHealthInc.',
-        consentAt: new Date().toISOString(),
-        source: variant === 'footer' ? 'footer' : variant === 'modal' ? 'hero-modal' : 'mid-page',
-        ip: '', // Browser doesn't have direct access to IP
-        status: 'subscribed'
-      });
-
-      // 2. Also create a Lead entry for GHL sync
       const nameParts = formData.name.trim().split(' ');
       const firstName = nameParts[0] || 'Newsletter';
       const lastName = nameParts.slice(1).join(' ') || 'Subscriber';
@@ -68,11 +55,10 @@ export default function NewsletterSignup({ variant, onSuccess }) {
         notes: `Newsletter subscription from ${variant || 'website'}`
       };
 
-      // 3. Use unified submission handler (saves to Base44 + syncs to GHL)
+      // 3. Use unified submission handler (saves on the server and emails Matthew)
       await handleLeadSubmission(leadData);
 
       // 4. Also send direct webhook as backup
-      submitLeadToGHL(leadData);
 
       // Success!
       setIsSuccess(true);

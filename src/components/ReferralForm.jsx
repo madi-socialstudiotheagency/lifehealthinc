@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { X, UserPlus, CheckCircle2, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { base44 } from '@/api/base44Client';
+import { submitLead } from '@/api/leads';
 
 const GOLD = '#FFFFFF';
 const DARK1 = '#081730';
@@ -45,7 +45,7 @@ export default function ReferralForm({ open, onClose }) {
     setLoading(true);
     setError('');
     try {
-    await base44.entities.Lead.create({
+    await submitLead('Lead', {
       firstName: form.refFirstName,
       lastName: form.refLastName,
       email: form.refEmail || `referral-${Date.now()}@noemail.lifehealthinc.org`,

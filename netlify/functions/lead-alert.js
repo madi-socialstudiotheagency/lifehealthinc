@@ -42,7 +42,7 @@ const overLimit = (key, max, windowMs) => {
   return recent.length > max;
 };
 
-const isBlocked = (data, headers) => {
+export const isBlocked = (data, headers) => {
   const ip = String((headers['x-forwarded-for'] || '').split(',')[0] || '').trim();
   const names = [
     data.name,
@@ -64,6 +64,37 @@ const isBlocked = (data, headers) => {
   return null;
 };
 
+export async function notify(kind, data, sourceUrl) {
+  if (!process.env.RESEND_API_KEY) {
+    console.error('RESEND_API_KEY is not set');
+    return 'not configured';
+  }
+  const entries = Object.entries(data).filter(([, v]) => v !== '' && v != null && typeof v !== 'object');
+  const who = data.name || data.fullName || [data.firstName, data.lastName].filter(Boolean).join(' ') || data.email || 'Website visitor';
+  const label = kind === 'Newsletter' ? 'Newsletter signup' : 'New website lead';
+  const rows = entries
+    .map(
+      ([k, v]) =>
+        '<tr><td style="padding:8px 12px;border-bottom:1px solid #e3e8f0;font-size:13px;color:#5b6b85;vertical-align:top;width:34%">' + esc(k) +
+        '</td><td style="padding:8px 12px;border-bottom:1px solid #e3e8f0;font-size:14px;color:#0b1a33">' + esc(v) + '</td></tr>'
+    )
+    .join('');
+  const html =
+    '<div style="background:#f3f5f9;padding:24px 12px;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Helvetica,Arial,sans-serif">' +
+    '<table role="presentation" width="100%" style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:12px;overflow:hidden">' +
+    '<tr><td style="background:#081730;padding:20px 26px"><div style="color:#ffffff;font-size:18px;font-weight:800">' + label + '</div>' +
+    '<div style="color:#9db4e0;font-size:12px;margin-top:2px">' + esc(sourceUrl || '') + '</div></td></tr>' +
+    '<tr><td><table role="presentation" width="100%" style="border-collapse:collapse">' + rows + '</table></td></tr></table></div>';
+  const text = entries.map(([k, v]) => k + ': ' + v).join('\n');
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + process.env.RESEND_API_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ from: FROM, to: [TO], subject: label + ': ' + who, html, text }),
+  });
+  if (!res.ok) console.error('Resend failed', res.status, await res.text());
+  return res.ok ? 'sent' : 'resend error';
+}
+
 export const handler = async (event) => {
   try {
     if (event.httpMethod !== 'POST' || !okOrigin(event.headers || {})) return { statusCode: 403, body: 'forbidden' };
@@ -75,36 +106,7 @@ export const handler = async (event) => {
       console.warn('lead-alert blocked:', blockedWhy);
       return { statusCode: 200, body: 'sent' };
     }
-    if (!process.env.RESEND_API_KEY) {
-      console.error('RESEND_API_KEY is not set');
-      return { statusCode: 200, body: 'not configured' };
-    }
-
-    const entries = Object.entries(data).filter(([, v]) => v !== '' && v != null && typeof v !== 'object');
-    const who = data.name || data.fullName || [data.firstName, data.lastName].filter(Boolean).join(' ') || data.email || 'Website visitor';
-    const label = kind === 'Newsletter' ? 'Newsletter signup' : 'New website lead';
-    const rows = entries
-      .map(
-        ([k, v]) =>
-          '<tr><td style="padding:8px 12px;border-bottom:1px solid #e3e8f0;font-size:13px;color:#5b6b85;vertical-align:top;width:34%">' + esc(k) +
-          '</td><td style="padding:8px 12px;border-bottom:1px solid #e3e8f0;font-size:14px;color:#0b1a33">' + esc(v) + '</td></tr>'
-      )
-      .join('');
-    const html =
-      '<div style="background:#f3f5f9;padding:24px 12px;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Helvetica,Arial,sans-serif">' +
-      '<table role="presentation" width="100%" style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:12px;overflow:hidden">' +
-      '<tr><td style="background:#081730;padding:20px 26px"><div style="color:#ffffff;font-size:18px;font-weight:800">' + label + '</div>' +
-      '<div style="color:#9db4e0;font-size:12px;margin-top:2px">' + esc(sourceUrl || '') + '</div></td></tr>' +
-      '<tr><td><table role="presentation" width="100%" style="border-collapse:collapse">' + rows + '</table></td></tr></table></div>';
-    const text = entries.map(([k, v]) => k + ': ' + v).join('\n');
-
-    const res = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { Authorization: 'Bearer ' + process.env.RESEND_API_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from: FROM, to: [TO], subject: label + ': ' + who, html, text }),
-    });
-    if (!res.ok) console.error('Resend failed', res.status, await res.text());
-    return { statusCode: 200, body: res.ok ? 'sent' : 'resend error' };
+    return { statusCode: 200, body: await notify(kind, data, sourceUrl) };
   } catch (err) {
     console.error('lead-alert error', err);
     return { statusCode: 200, body: 'error' };

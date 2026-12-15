@@ -1,24 +1,31 @@
-import { useState, useEffect, useRef } from "react";
+import { useState } from "react";
+import { submitLead } from "@/api/leads";
 
 export default function CalculatorPage() {
-  const [iframeHeight, setIframeHeight] = useState(900);
-  const iframeRef = useRef(null);
   const [transactionalConsent, setTransactionalConsent] = useState(false);
   const [marketingConsent, setMarketingConsent] = useState(false);
-  useEffect(() => {
-    const handleMessage = (e) => {
-      if (
-        iframeRef.current &&
-        e.data &&
-        typeof e.data === "object" &&
-        e.data.height
-      ) {
-        setIframeHeight(Math.max(900, e.data.height + 100));
-      }
-    };
-    window.addEventListener("message", handleMessage);
-    return () => window.removeEventListener("message", handleMessage);
-  }, []);
+  const [f, setF] = useState({ firstName: "", lastName: "", email: "", phone: "", state: "", product: "Life Insurance", hp: "" });
+  const [status, setStatus] = useState("idle");
+  const set = (k) => (e) => setF((p) => ({ ...p, [k]: e.target.value }));
+  const field = { width: "100%", padding: "12px 14px", borderRadius: "10px", border: "1px solid rgba(255,255,255,0.18)", background: "rgba(255,255,255,0.07)", color: "#fff", fontSize: "0.95rem", boxSizing: "border-box" };
+
+  const submit = async (e) => {
+    e.preventDefault();
+    if (!f.firstName.trim() || !f.phone.trim()) return;
+    setStatus("sending");
+    try {
+      await submitLead("Lead", {
+        firstName: f.firstName.trim(), lastName: f.lastName.trim(), email: f.email.trim(), phone: f.phone.trim(),
+        state: f.state.trim(), productType: f.product, type: "quote", status: "new", hp: f.hp,
+        transactionalSmsConsent: transactionalConsent, marketingSmsConsent: marketingConsent,
+        consentText: "LIFEHEALTHINC LLC A2P consent obtained at submission.", consentAt: new Date().toISOString(),
+        submissionDate: new Date().toISOString(),
+      });
+      setStatus("done");
+    } catch {
+      setStatus("error");
+    }
+  };
 
   return (
     <div style={{ background: "linear-gradient(160deg, #041830 0%, #0a2d52 50%, #041830 100%)", minHeight: "100vh" }}>
@@ -108,7 +115,7 @@ export default function CalculatorPage() {
             </div>
           </div>
 
-          {/* Right Column — GHL Form */}
+          {/* Right Column — Quote Form */}
           <div style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "16px", overflow: "hidden" }}>
             {/* Form Header */}
             <div style={{ background: "linear-gradient(135deg, #1e40af, #1A3586)", padding: "20px 24px" }}>
@@ -120,23 +127,31 @@ export default function CalculatorPage() {
               </p>
             </div>
 
-            {/*
-              Note: The GHL form is loaded cross-origin (leadconnectorhq.com), so we cannot
-              inject CSS/JS into it from here to hide its built-in consent checkboxes.
-              To remove duplicate consent fields, disable/remove them directly in the
-              GHL form builder for this form.
-            */}
-            {/* GHL Iframe */}
-            <div style={{ padding: "0" }}>
-              <iframe
-                ref={iframeRef}
-                src="https://api.leadconnectorhq.com/widget/form/ucTFwCvAS95I2jq8F3KD"
-                style={{ width: "100%", height: iframeHeight + "px", border: "none", display: "block" }}
-                title="Free Insurance Quote Form"
-                loading="lazy"
-                scrolling="no"
-              />
-            </div>
+            <form onSubmit={submit} style={{ padding: "20px", display: "grid", gap: "12px" }}>
+              {status === "done" ? (
+                <p style={{ color: "#e2e8f0", margin: 0, lineHeight: 1.6 }}>Thank you. A licensed broker will reach out shortly. Questions now? Call (315) 212-2835.</p>
+              ) : (
+                <>
+                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
+                    <input style={field} placeholder="First name" value={f.firstName} onChange={set("firstName")} required autoComplete="given-name" />
+                    <input style={field} placeholder="Last name" value={f.lastName} onChange={set("lastName")} autoComplete="family-name" />
+                  </div>
+                  <input style={field} type="email" placeholder="Email" value={f.email} onChange={set("email")} autoComplete="email" />
+                  <input style={field} type="tel" placeholder="Phone" value={f.phone} onChange={set("phone")} required autoComplete="tel" />
+                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
+                    <input style={field} placeholder="State" value={f.state} onChange={set("state")} autoComplete="address-level1" />
+                    <select style={field} value={f.product} onChange={set("product")}>
+                      {["Life Insurance", "Health Insurance", "Medicare", "Mortgage Protection", "Final Expense", "Annuity / Retirement"].map((o) => <option key={o} style={{ color: "#000" }}>{o}</option>)}
+                    </select>
+                  </div>
+                  <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" value={f.hp} onChange={set("hp")} style={{ position: "absolute", left: "-9999px", height: 0, width: 0, opacity: 0 }} />
+                  <button type="submit" disabled={status === "sending"} style={{ padding: "14px", borderRadius: "10px", border: 0, background: "#1A3586", color: "#fff", fontWeight: 700, fontSize: "1rem", cursor: "pointer" }}>
+                    {status === "sending" ? "Sending..." : "Get My Free Quote"}
+                  </button>
+                  {status === "error" && <p style={{ color: "#fca5a5", margin: 0, fontSize: "0.85rem" }}>We could not send that just now. Please try again or call (315) 212-2835.</p>}
+                </>
+              )}
+            </form>
 
             {/* Custom Consent Checkboxes */}
             <div style={{ margin: "0 20px 20px", padding: "16px", background: "rgba(0,0,0,0.25)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "10px", display: "flex", flexDirection: "column", gap: "14px" }}>

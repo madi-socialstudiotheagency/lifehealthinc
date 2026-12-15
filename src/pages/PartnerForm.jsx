@@ -7,7 +7,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { User, CheckCircle, Loader2, AlertCircle } from 'lucide-react';
-import { handleLeadSubmission, submitLeadToGHL } from '../components/lead-submission-handler';
+import { handleLeadSubmission } from '../components/lead-submission-handler';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 
@@ -79,7 +79,7 @@ export default function PartnerFormPage() {
         status: 'new'
       };
 
-      // 1) Save to Base44 and sync to GHL via backend function
+      // 1) Save on the server and email Matthew
       const leadSubmissionResult = await handleLeadSubmission(values);
       
       if (!leadSubmissionResult.success) {
@@ -87,8 +87,6 @@ export default function PartnerFormPage() {
         throw new Error(leadSubmissionResult.error || 'Failed to submit application');
       }
 
-      // 2) Also send direct webhook as backup
-      await submitLeadToGHL(values);
 
       // 3) Success - show animation and redirect
       setDone(true);
