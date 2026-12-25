@@ -39,7 +39,7 @@ export default function MortgageProtectionGuidePage() {
             The key feature of MPI is that the <strong>beneficiary is typically the lender</strong>, not your family. If you die, the insurance company pays the lender directly, wiping out the mortgage debt. This ensures your family can keep the home without worrying about monthly payments. The coverage amount usually decreases over time, mirroring your mortgage balance as you pay it down.
           </p>
           
-          <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200&q=80" alt="Simple house keys on table" className="rounded-lg my-6" />
+          <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200&q=80" alt="Simple house keys on table" className="rounded-lg my-6" loading="lazy" decoding="async" />
 
           <h2 id="what-is-term-life">What is Level Term Life Insurance?</h2>
           <p>
@@ -149,7 +149,7 @@ export default function MortgageProtectionGuidePage() {
             <li>You only care about ensuring the mortgage is paid off and nothing else</li>
           </ul>
 
-          <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1200&q=80" alt="Person reviewing insurance documents" className="rounded-lg my-6" />
+          <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1200&q=80" alt="Person reviewing insurance documents" className="rounded-lg my-6" loading="lazy" decoding="async" />
 
           <h2 id="real-world-example">Real-World Example</h2>
           

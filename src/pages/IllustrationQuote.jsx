@@ -5,7 +5,7 @@ import { handleLeadSubmission, submitLeadToGHL } from "../components/lead-submis
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   ChevronRight, ChevronLeft, CheckCircle, Loader2,
-  Shield, Heart, FileText, User, Activity, DollarSign
+  Shield, FileText, User, Activity, DollarSign
 } from "lucide-react";
 
 const STEPS = [

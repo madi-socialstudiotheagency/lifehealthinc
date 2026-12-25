@@ -50,7 +50,7 @@ export default function BrokerBioPage({ broker }) {
             {/* Photo */}
             <div className="flex-shrink-0 w-56 h-56 md:w-72 md:h-72 rounded-3xl overflow-hidden shadow-2xl border-4 border-white/20"
               style={{ background: bg || '#e8edf5' }}>
-              <img src={image} alt={name} className={`w-full h-full object-cover ${objectPosition}`} />
+              <img src={image} alt={name} decoding="async" className={`w-full h-full object-cover ${objectPosition}`} />
             </div>
 
             {/* Info */}

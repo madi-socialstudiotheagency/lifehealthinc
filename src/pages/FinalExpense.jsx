@@ -3,8 +3,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Link } from 'react-router-dom';
-import { createPageUrl } from '@/utils';
-import { DollarSign, Shield, Heart, TrendingUp, CheckCircle, ArrowRight, Phone, Award, Users } from 'lucide-react';
+import { Shield, Heart, TrendingUp, CheckCircle, ArrowRight, Phone, Award, Users } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import ApplyOnlineBand from '@/components/ApplyOnlineBand';
 

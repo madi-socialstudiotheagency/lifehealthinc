@@ -1,19 +1,19 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import {
   Shield, Heart, Home as HomeIcon, Users, TrendingUp, DollarSign,
-  Phone, Calendar, CheckCircle, Sparkles, Activity, Stethoscope,
-  FileText, ChevronRight, Star, ArrowRight, Award, Lock, Clock,
-  Zap, MessageSquare
+  Phone, Calendar, CheckCircle, Sparkles, Activity, Stethoscope, ChevronRight, Star, ArrowRight, Award, Lock, Clock,
+  Zap
 } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import NewsletterModal from '../components/NewsletterModal';
-import TestimonialSlider from '../components/TestimonialSlider';
-import ReferralForm from '../components/ReferralForm';
 import RealPriceCallout from '../components/RealPriceCallout';
 import { ALL_CARRIERS, logoFor } from '@/data/carriers';
+
+const NewsletterModal = lazy(() => import('../components/NewsletterModal'));
+const TestimonialSlider = lazy(() => import('../components/TestimonialSlider'));
+const ReferralForm = lazy(() => import('../components/ReferralForm'));
 
 // ─── Brand tokens ────────────────────────────────────────────────────────────
 const GOLD   = '#FFFFFF';
@@ -318,7 +318,7 @@ export default function Home() {
           <div className="carrier-strip">
             {[...carriers, ...carriers].map((c, i) => (
               <span key={i} className="inline-flex items-center gap-2 flex-shrink-0 rounded-full bg-white border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 whitespace-nowrap">
-                {logoFor(c.domain) && <img src={logoFor(c.domain)} alt="" style={{ height: 18, width: 18, filter: 'none', opacity: 1 }} />}
+                {logoFor(c.domain) && <img src={logoFor(c.domain)} alt="" width="18" height="18" loading="lazy" decoding="async" style={{ height: 18, width: 18, filter: 'none', opacity: 1 }} />}
                 {c.short || c.name}
               </span>
             ))}
@@ -397,9 +397,9 @@ export default function Home() {
             {/* Right — team snapshot */}
             <div className="grid grid-cols-2 gap-4">
               {[
-                { name: 'Matthew Anderson', title: 'Founder & Licensed Broker', img: 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68c1ca7c80a1472f1eb4424c/98348aea7_D2X_8468.jpg', npn: '20770864' },
-                { name: 'Justin Brabant',   title: 'Licensed Broker',           img: 'https://media.base44.com/images/public/68c1ca7c80a1472f1eb4424c/b61dc8d67_image.png', npn: '22223194' },
-                { name: 'Christian Buot',   title: 'Licensed Broker',           img: 'https://media.base44.com/images/public/68c1ca7c80a1472f1eb4424c/34f065b81_matthewanderson5.png', npn: '21689453' },
+                { name: 'Matthew Anderson', title: 'Founder & Licensed Broker', img: '/assets/img/matthew-anderson.webp', npn: '20770864' },
+                { name: 'Justin Brabant',   title: 'Licensed Broker',           img: '/assets/img/justin-brabant.webp', npn: '22223194' },
+                { name: 'Christian Buot',   title: 'Licensed Broker',           img: '/assets/img/christian-buot.webp', npn: '21689453' },
                 { name: 'Demarco',          title: 'Client Team' },
                 { name: 'Luis',             title: 'Client Team' },
                 { name: 'Phoenix',          title: 'Client Team' },
@@ -407,7 +407,7 @@ export default function Home() {
                 <div key={name} className="rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
                   <div className="aspect-[3/4] overflow-hidden flex items-center justify-center" style={{ background: name === 'Christian Buot' ? '#4a6fa5' : '#e8edf5' }}>
                     {img ? (
-                      <img src={img} alt={name} className={`w-full h-full object-cover ${name === 'Christian Buot' ? 'object-center' : 'object-top'}`} />
+                      <img src={img} alt={name} loading="lazy" decoding="async" className={`w-full h-full object-cover ${name === 'Christian Buot' ? 'object-center' : 'object-top'}`} />
                     ) : (
                       <span className="text-5xl font-black" style={{ color: DARK2 }}>{name[0]}</span>
                     )}
@@ -444,7 +444,7 @@ export default function Home() {
             </div>
             <p className="text-slate-400 text-sm">Hundreds of families protected across the country</p>
           </div>
-          <TestimonialSlider />
+          <Suspense fallback={<div className="min-h-[220px]" aria-hidden="true" />}><TestimonialSlider /></Suspense>
         </div>
       </section>
 
@@ -532,11 +532,11 @@ export default function Home() {
             <h2 className="text-3xl font-black mb-2" style={{ color:DARK2 }}>Know Someone Who Needs Coverage?</h2>
             <p className="text-slate-500 text-sm">Refer a friend or family member and we'll take great care of them.</p>
           </div>
-          <ReferralForm />
+          <Suspense fallback={<div className="min-h-[180px]" aria-hidden="true" />}><ReferralForm /></Suspense>
         </div>
       </section>
 
-      {showNewsletter && <NewsletterModal onClose={() => setShowNewsletter(false)} />}
+      {showNewsletter && <Suspense fallback={null}><NewsletterModal open={showNewsletter} onClose={() => setShowNewsletter(false)} /></Suspense>}
     </div>
   );
 }

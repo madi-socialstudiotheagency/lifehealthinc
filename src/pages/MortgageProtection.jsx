@@ -3,7 +3,6 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Link } from 'react-router-dom';
-import { createPageUrl } from '@/utils';
 import { Home, Shield, Heart, ArrowRight, CheckCircle, Users, Phone, Award } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import ApplyOnlineBand from '@/components/ApplyOnlineBand';

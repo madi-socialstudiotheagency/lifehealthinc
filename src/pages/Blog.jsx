@@ -55,6 +55,8 @@ export default function BlogPage() {
                   src={featuredPost.image} 
                   alt={featuredPost.title}
                   className="absolute inset-0 w-full h-full object-cover"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <div className="absolute top-4 left-4">
                   <Badge className="bg-blue-600 text-white font-semibold">
@@ -113,6 +115,8 @@ export default function BlogPage() {
                       src={post.image} 
                       alt={post.title}
                       className="w-full h-full object-cover"
+                      loading="lazy"
+                      decoding="async"
                     />
                   </div>
                   <CardHeader>

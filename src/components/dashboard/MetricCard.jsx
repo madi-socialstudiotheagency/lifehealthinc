@@ -1,4 +1,3 @@
-import React from 'react';
 
 const colorMap = {
   blue:  { bg: 'bg-blue-50',  icon: 'bg-blue-100 text-blue-600',  value: 'text-blue-700' },

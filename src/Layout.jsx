@@ -1,19 +1,18 @@
-import React, { useEffect } from "react";
+import React, { lazy, Suspense } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import {
   ArrowRight, Linkedin, Instagram, Twitter, Youtube, Facebook,
   Menu, X, Calculator, Sparkles, Users, ChevronDown,
   Heart, Shield, Activity, TrendingUp, Home as HomeIcon,
-  Stethoscope, DollarSign, FileText, HelpCircle
+  Stethoscope, DollarSign, FileText
 } from 'lucide-react';
-import NewsletterSignup from "./components/NewsletterSignup";
-import AIAssistant from "./components/AIAssistant";
 import MobileApplyBar from "./components/MobileApplyBar";
 import BrandLogo from "./components/BrandLogo";
 import { Button } from "@/components/ui/button";
 
-import HealthQuoteWidget from "./components/HealthQuoteWidget";
+const NewsletterSignup = lazy(() => import("./components/NewsletterSignup"));
+const AIAssistant = lazy(() => import("./components/AIAssistant"));
 
 // ─── Brand tokens ───────────────────────────────────────────────────────────
 const GOLD = '#FFFFFF';
@@ -133,7 +132,6 @@ export default function Layout({ children, currentPageName }) {
       {/* Favicon */}
       <link rel="icon" href="/brand/lhi-shield-64.png" type="image/png" />
 
-      <script src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript" async defer />
       <script dangerouslySetInnerHTML={{ __html: `window.GHL_WEBHOOK_URL="https://services.leadconnectorhq.com/hooks/lJmzDmY0fD9lzFZWj5Lw/webhook-trigger/9d701892-b155-4cca-bd54-b9b58fe42879";` }} />
 
       <style>{`
@@ -342,7 +340,7 @@ export default function Layout({ children, currentPageName }) {
 
 
       <main className="flex-grow">{children}</main>
-      <AIAssistant />
+      <Suspense fallback={null}><AIAssistant /></Suspense>
       <MobileApplyBar currentPageName={currentPageName} />
       <div className="md:hidden h-20" aria-hidden="true" />
 
@@ -388,7 +386,7 @@ export default function Layout({ children, currentPageName }) {
           {/* Newsletter */}
           <div className="mb-8 pb-8" style={{ borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
             <div className="max-w-2xl">
-              <NewsletterSignup variant="footer" />
+              <Suspense fallback={null}><NewsletterSignup variant="footer" /></Suspense>
             </div>
           </div>
 

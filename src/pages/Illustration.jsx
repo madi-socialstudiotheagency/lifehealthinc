@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from "recharts";
-import { base44 } from "@/api/base44Client";
 import { handleLeadSubmission } from "../components/lead-submission-handler";
 import { CheckCircle, Loader2, FileText } from "lucide-react";
 

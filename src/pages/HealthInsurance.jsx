@@ -70,7 +70,7 @@ export default function HealthInsurancePage() {
                 </p>
                 <div className="mt-4 flex justify-center">
                   <a href="https://shop.uhone.com/en/quote/census?brokerid=AA5595037" target="_blank" rel="noopener noreferrer">
-                    <img src="https://www.uhone.com/ContentManagement/FileAttachment.ashx?FilePath=/allPlans_btn.jpg" alt="Get a UHOne Quote" className="hover:opacity-90 transition-opacity" />
+                    <img src="https://www.uhone.com/ContentManagement/FileAttachment.ashx?FilePath=/allPlans_btn.jpg" alt="Get a UHOne Quote" className="hover:opacity-90 transition-opacity" loading="lazy" decoding="async" />
                   </a>
                 </div>
               </CardContent>

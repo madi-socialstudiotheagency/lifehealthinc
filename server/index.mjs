@@ -7,7 +7,12 @@
 import http from 'node:http';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
+import { promisify } from 'node:util';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const gzip = promisify(zlib.gzip);
+const brotli = promisify(zlib.brotliCompress);
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.join(HERE, '..', 'dist');
@@ -21,13 +26,18 @@ const TYPES = {
   '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png',
   '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.ico': 'image/x-icon',
   '.woff': 'font/woff', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml',
+  '.webmanifest': 'application/manifest+json',
 };
+
+const COMPRESSIBLE = new Set(['.html', '.js', '.mjs', '.css', '.json', '.svg', '.txt', '.xml', '.webmanifest']);
 
 const SECURITY = {
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'Strict-Transport-Security': 'max-age=31536000',
 };
+
+const fileCache = new Map();
 
 function readBody(req) {
   return new Promise((resolve, reject) => {
@@ -97,6 +107,77 @@ async function handleForm(req, res, body) {
   }
 }
 
+function cacheControl(filePath, ext) {
+  const hashed = filePath.includes(path.sep + 'assets' + path.sep) && /-[A-Za-z0-9_-]{8,}\./.test(path.basename(filePath));
+  if (hashed) return 'public, max-age=31536000, immutable';
+  if (ext === '.html') return 'no-cache';
+  if (['.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg', '.ico', '.woff', '.woff2'].includes(ext)) {
+    return 'public, max-age=604800, stale-while-revalidate=86400';
+  }
+  return 'public, max-age=3600';
+}
+
+function pickEncoding(req, ext) {
+  if (!COMPRESSIBLE.has(ext)) return null;
+  const accept = String(req.headers['accept-encoding'] || '');
+  if (/\bbr\b/.test(accept)) return 'br';
+  if (/\bgzip\b/.test(accept)) return 'gzip';
+  return null;
+}
+
+async function loadCached(filePath) {
+  const st = await fs.stat(filePath);
+  if (!st.isFile()) return null;
+  const hit = fileCache.get(filePath);
+  if (hit && hit.mtimeMs === st.mtimeMs && hit.size === st.size) return hit;
+  const raw = await fs.readFile(filePath);
+  const entry = {
+    raw,
+    size: st.size,
+    mtimeMs: st.mtimeMs,
+    etag: `"${st.size.toString(16)}-${Math.trunc(st.mtimeMs).toString(16)}"`,
+    gzip: null,
+    br: null,
+  };
+  fileCache.set(filePath, entry);
+  return entry;
+}
+
+async function encodedBody(entry, encoding) {
+  if (!encoding) return entry.raw;
+  if (encoding === 'br') {
+    if (!entry.br) entry.br = await brotli(entry.raw, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 5 } });
+    return entry.br;
+  }
+  if (!entry.gzip) entry.gzip = await gzip(entry.raw, { level: 6 });
+  return entry.gzip;
+}
+
+async function sendFile(req, res, filePath, ext) {
+  const entry = await loadCached(filePath);
+  if (!entry) return false;
+  const encoding = pickEncoding(req, ext);
+  const body = await encodedBody(entry, encoding);
+  const headers = {
+    ...SECURITY,
+    'Content-Type': TYPES[ext] || 'application/octet-stream',
+    'Content-Length': body.length,
+    'Cache-Control': cacheControl(filePath, ext),
+    ETag: entry.etag,
+    Vary: 'Accept-Encoding',
+  };
+  if (encoding) headers['Content-Encoding'] = encoding;
+  if (req.headers['if-none-match'] === entry.etag) {
+    res.writeHead(304, headers);
+    res.end();
+    return true;
+  }
+  res.writeHead(200, headers);
+  if (req.method === 'HEAD') res.end();
+  else res.end(body);
+  return true;
+}
+
 async function serveStatic(req, res, pathname) {
   let rel;
   try { rel = decodeURIComponent(pathname); } catch { res.writeHead(400, SECURITY); return res.end('bad path'); }
@@ -106,24 +187,13 @@ async function serveStatic(req, res, pathname) {
   const candidates = [resolved, resolved + '.html', path.join(resolved, 'index.html')];
   for (const c of candidates) {
     try {
-      const st = await fs.stat(c);
-      if (!st.isFile()) continue;
-      const ext = path.extname(c).toLowerCase();
-      const immutable = c.includes(path.sep + 'assets' + path.sep) && /-[A-Za-z0-9_-]{8,}\./.test(path.basename(c));
-      res.writeHead(200, {
-        ...SECURITY,
-        'Content-Type': TYPES[ext] || 'application/octet-stream',
-        'Content-Length': st.size,
-        'Cache-Control': immutable ? 'public, max-age=31536000, immutable' : ext === '.html' ? 'no-cache' : 'public, max-age=3600',
-      });
-      return req.method === 'HEAD' ? res.end() : res.end(await fs.readFile(c));
+      const ext = path.extname(c).toLowerCase() || '.html';
+      if (await sendFile(req, res, c, ext === '' ? '.html' : ext)) return;
     } catch { /* try next */ }
   }
   // Single-page app: unknown paths load the app, which routes client-side.
   if (path.extname(rel)) { res.writeHead(404, SECURITY); return res.end('not found'); }
-  const html = await fs.readFile(path.join(DIST, 'index.html'));
-  res.writeHead(200, { ...SECURITY, 'Content-Type': TYPES['.html'], 'Cache-Control': 'no-cache' });
-  res.end(req.method === 'HEAD' ? undefined : html);
+  await sendFile(req, res, path.join(DIST, 'index.html'), '.html');
 }
 
 const server = http.createServer(async (req, res) => {

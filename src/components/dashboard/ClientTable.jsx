@@ -1,6 +1,4 @@
-import React from 'react';
 import { Input } from '@/components/ui/input';
-import { Badge } from '@/components/ui/badge';
 import { Search, ChevronRight } from 'lucide-react';
 
 const statusColors = {
