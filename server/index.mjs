@@ -21,6 +21,7 @@ const TYPES = {
   '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png',
   '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.ico': 'image/x-icon',
   '.woff': 'font/woff', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml',
+  '.vcf': 'text/vcard; charset=utf-8',
 };
 
 const SECURITY = {
@@ -110,12 +111,14 @@ async function serveStatic(req, res, pathname) {
       if (!st.isFile()) continue;
       const ext = path.extname(c).toLowerCase();
       const immutable = c.includes(path.sep + 'assets' + path.sep) && /-[A-Za-z0-9_-]{8,}\./.test(path.basename(c));
-      res.writeHead(200, {
+      const headers = {
         ...SECURITY,
         'Content-Type': TYPES[ext] || 'application/octet-stream',
         'Content-Length': st.size,
         'Cache-Control': immutable ? 'public, max-age=31536000, immutable' : ext === '.html' ? 'no-cache' : 'public, max-age=3600',
-      });
+      };
+      if (ext === '.vcf') headers['Content-Disposition'] = 'attachment; filename="Matthew-Anderson.vcf"';
+      res.writeHead(200, headers);
       return req.method === 'HEAD' ? res.end() : res.end(await fs.readFile(c));
     } catch { /* try next */ }
   }

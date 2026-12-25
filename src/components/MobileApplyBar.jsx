@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, Phone } from 'lucide-react';
 import { applyFor } from '@/data/productApply';
+import { PHONE_TEL, PHONE_DISPLAY } from '@/data/contact';
 
 const BLUE = '#1A3586';
 
@@ -17,9 +18,9 @@ export default function MobileApplyBar({ currentPageName }) {
       style={{ paddingBottom: 'calc(0.625rem + env(safe-area-inset-bottom))', boxShadow: '0 -4px 16px rgba(8,23,48,0.08)' }}
     >
       <a
-        href="tel:9545430853"
+        href={PHONE_TEL}
         className="flex items-center justify-center rounded-xl w-12 border border-slate-200"
-        aria-label="Call (954) 543-0853"
+        aria-label={`Call ${PHONE_DISPLAY}`}
       >
         <Phone className="w-5 h-5" style={{ color: BLUE }} />
       </a>

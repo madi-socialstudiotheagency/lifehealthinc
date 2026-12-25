@@ -1,19 +1,21 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { Link, useLocation } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import {
   ArrowRight, Linkedin, Instagram, Twitter, Youtube, Facebook,
   Menu, X, Calculator, Sparkles, Users, ChevronDown,
   Heart, Shield, Activity, TrendingUp, Home as HomeIcon,
-  Stethoscope, DollarSign, FileText, HelpCircle
+  Stethoscope, DollarSign, FileText
 } from 'lucide-react';
 import NewsletterSignup from "./components/NewsletterSignup";
 import AIAssistant from "./components/AIAssistant";
-import MobileApplyBar from "./components/MobileApplyBar";
+import QuickContactBar from "./components/QuickContactBar";
 import BrandLogo from "./components/BrandLogo";
+import DirectContactActions from "./components/DirectContactActions";
 import { Button } from "@/components/ui/button";
-
-import HealthQuoteWidget from "./components/HealthQuoteWidget";
+import {
+  PHONE_DISPLAY, PHONE_TEL, PHONE_SMS, MATTHEW_EMAIL, BOOKING_URL, ADDRESS,
+} from "@/data/contact";
 
 // ─── Brand tokens ───────────────────────────────────────────────────────────
 const GOLD = '#FFFFFF';
@@ -158,7 +160,7 @@ export default function Layout({ children, currentPageName }) {
         style={{ background: `linear-gradient(90deg, ${DARK1}, ${DARK2})`, color: GOLD }}
       >
         <span className="sm:hidden">Licensed in all 50 states · Apply online, no call needed</span>
-        <span className="hidden sm:inline">Independent brokerage · Licensed in all 50 states · Apply online, no call needed · (954) 543-0853</span>
+        <span className="hidden sm:inline">Independent brokerage · Licensed in all 50 states · Apply online, no call needed · {PHONE_DISPLAY}</span>
       </div>
 
       {/* ─── Sticky Header ────────────────────────────────────────────────── */}
@@ -202,7 +204,13 @@ export default function Layout({ children, currentPageName }) {
             </nav>
 
             {/* Right — CTA + Social */}
-            <div className="hidden lg:flex items-center gap-2.5">
+            <div className="hidden lg:flex items-center gap-2.5 flex-shrink-0">
+              <a
+                href={PHONE_TEL}
+                className="hidden xl:inline-flex items-center whitespace-nowrap text-sm font-semibold text-white/90 hover:text-white"
+              >
+                {PHONE_DISPLAY}
+              </a>
               <Button
                 asChild
                 size="sm"
@@ -296,13 +304,37 @@ export default function Layout({ children, currentPageName }) {
                 <Link to={createPageUrl("Contact")} className="header-link" onClick={() => setMobileMenuOpen(false)}>Contact</Link>
 
                 <div className="pt-3 space-y-2">
+                  <a
+                    href={PHONE_TEL}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center justify-center rounded-xl py-3 font-bold text-sm"
+                    style={{ background: 'rgba(255,255,255,0.12)', color: '#FFFFFF' }}
+                  >
+                    Call {PHONE_DISPLAY}
+                  </a>
+                  <a
+                    href={PHONE_SMS}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center justify-center rounded-xl py-3 font-bold text-sm"
+                    style={{ background: 'rgba(255,255,255,0.12)', color: '#FFFFFF' }}
+                  >
+                    Text {PHONE_DISPLAY}
+                  </a>
+                  <a
+                    href={`mailto:${MATTHEW_EMAIL}`}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center justify-center rounded-xl py-3 font-bold text-sm"
+                    style={{ background: 'rgba(255,255,255,0.12)', color: '#FFFFFF' }}
+                  >
+                    Email {MATTHEW_EMAIL}
+                  </a>
                   <Button
                     asChild
                     className="w-full font-bold"
                     style={{ backgroundColor: GOLD, color: DARK1 }}
                     onClick={() => setMobileMenuOpen(false)}
                   >
-                    <Link to={createPageUrl("Book")}>Prefer to talk? Book a free call</Link>
+                    <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Prefer to talk? Book a free call</a>
                   </Button>
                   <Button
                     asChild
@@ -342,9 +374,8 @@ export default function Layout({ children, currentPageName }) {
 
 
       <main className="flex-grow">{children}</main>
-      <AIAssistant />
-      <MobileApplyBar currentPageName={currentPageName} />
-      <div className="md:hidden h-20" aria-hidden="true" />
+      <AIAssistant hidden={mobileMenuOpen} />
+      <QuickContactBar hidden={mobileMenuOpen} />
 
       {/* ─── Client Portal Banner ─────────────────────────────────────────── */}
       {currentPageName !== 'Clients' && (
@@ -451,27 +482,35 @@ export default function Layout({ children, currentPageName }) {
               <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: GOLD }}>Contact</p>
               <ul className="space-y-2 text-sm text-slate-400">
                 <li>
-                  <a href="tel:9545430853" className="hover:text-white transition-colors" style={{ color: GOLD }}>
-                    (954) 543-0853
+                  <a href={PHONE_TEL} className="hover:text-white transition-colors" style={{ color: GOLD }}>
+                    Call {PHONE_DISPLAY}
                   </a>
                 </li>
                 <li>
-                  <a href="mailto:info@lifehealthinc.org" className="hover:text-white transition-colors">
-                    info@lifehealthinc.org
+                  <a href={PHONE_SMS} className="hover:text-white transition-colors">
+                    Text {PHONE_DISPLAY}
+                  </a>
+                </li>
+                <li>
+                  <a href={`mailto:${MATTHEW_EMAIL}`} className="hover:text-white transition-colors">
+                    {MATTHEW_EMAIL}
                   </a>
                 </li>
                 <li className="leading-relaxed text-xs pt-1">
-                  18245 Paulson Dr Ste VP-2, #508<br />
-                  Port Charlotte, FL 33954
+                  {ADDRESS.street}<br />
+                  {ADDRESS.city}, {ADDRESS.region} {ADDRESS.postal}
                 </li>
               </ul>
+              <div className="mt-4">
+                <DirectContactActions compact />
+              </div>
               <Button
                 asChild
                 size="sm"
-                className="mt-4 font-bold w-full"
+                className="mt-3 font-bold w-full"
                 style={{ backgroundColor: GOLD, color: DARK1 }}
               >
-                <Link to={createPageUrl("Book")}>Book a Free Call</Link>
+                <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Book a Free Call</a>
               </Button>
             </div>
           </div>
@@ -487,8 +526,7 @@ export default function Layout({ children, currentPageName }) {
         </div>
       </footer>
 
-
-
+      <div className="h-[calc(6.5rem+env(safe-area-inset-bottom))] md:h-40 bg-slate-900" aria-hidden="true" />
 
     </div>
   );

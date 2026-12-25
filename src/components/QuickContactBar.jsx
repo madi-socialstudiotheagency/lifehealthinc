@@ -1,0 +1,76 @@
+import { useLocation } from 'react-router-dom';
+import { Phone, MessageSquare, Calendar } from 'lucide-react';
+import { PHONE_TEL, PHONE_SMS, PHONE_DISPLAY, BOOKING_URL } from '@/data/contact';
+
+const HIDDEN_PREFIXES = ['/client-portal', '/agent-dashboard', '/admin-settings'];
+
+export default function QuickContactBar({ hidden = false }) {
+  const { pathname } = useLocation();
+  if (hidden || HIDDEN_PREFIXES.some((p) => pathname.startsWith(p))) return null;
+
+  const actions = [
+    { href: PHONE_TEL, label: 'Call', aria: `Call ${PHONE_DISPLAY}`, Icon: Phone },
+    { href: PHONE_SMS, label: 'Text', aria: `Text ${PHONE_DISPLAY}`, Icon: MessageSquare },
+    {
+      href: BOOKING_URL,
+      label: 'Book a Call',
+      aria: 'Book a Call with Matthew Anderson',
+      Icon: Calendar,
+      external: true,
+    },
+  ];
+
+  return (
+    <>
+      {/* Mobile: full-width bottom action bar with safe-area padding */}
+      <nav
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-white/10"
+        style={{
+          background: 'linear-gradient(135deg, #081730 0%, #1A3586 100%)',
+          paddingBottom: 'env(safe-area-inset-bottom)',
+          boxShadow: '0 -8px 24px rgba(8,23,48,0.28)',
+        }}
+        aria-label="Quick contact"
+      >
+        <div className="grid grid-cols-3 gap-1 px-2 pt-2 pb-2">
+          {actions.map(({ href, label, aria, Icon, external }) => (
+            <a
+              key={label}
+              href={href}
+              aria-label={aria}
+              {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              className="flex flex-col items-center justify-center gap-0.5 rounded-xl py-2 text-[11px] font-bold text-white"
+            >
+              <Icon className="w-5 h-5" />
+              {label}
+            </a>
+          ))}
+        </div>
+      </nav>
+
+      {/* Desktop: unobtrusive floating pill, centered so it clears the chat button */}
+      <nav
+        className="hidden md:flex fixed bottom-5 left-6 z-40 items-center gap-1 rounded-full px-1.5 py-1.5"
+        style={{
+          background: 'linear-gradient(135deg, #081730 0%, #1A3586 100%)',
+          boxShadow: '0 10px 30px rgba(8,23,48,0.28)',
+          border: '1px solid rgba(255,255,255,0.12)',
+        }}
+        aria-label="Quick contact"
+      >
+        {actions.map(({ href, label, aria, Icon, external }) => (
+          <a
+            key={label}
+            href={href}
+            aria-label={aria}
+            {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold text-white hover:bg-white/10 transition-colors"
+          >
+            <Icon className="w-4 h-4" />
+            {label}
+          </a>
+        ))}
+      </nav>
+    </>
+  );
+}

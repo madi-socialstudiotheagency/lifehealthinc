@@ -88,7 +88,7 @@ function applicantEmail(rec, o) {
     '<div style="background:#f3f5f9;padding:24px 12px;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Helvetica,Arial,sans-serif"><table role="presentation" width="100%" style="max-width:600px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden">' +
     '<tr><td style="background:#081730;padding:22px 28px"><div style="color:#fff;font-size:20px;font-weight:800">LifeHealthInc</div></td></tr>' +
     '<tr><td style="padding:28px;color:#0b1a33"><h1 style="margin:0 0 12px;font-size:22px;color:#081730">' + title + '</h1>' + inner + '</td></tr>' +
-    '<tr><td style="background:#f3f5f9;padding:16px 28px;color:#6b7a94;font-size:11px;line-height:1.5">LifeHealthInc, 18245 Paulson Dr Ste VP-2 #508, Port Charlotte, FL 33954. Reference ' + esc(rec.ref) + '. Final premium and coverage are set by the carrier and confirmed in your policy documents.</td></tr></table></div>';
+    '<tr><td style="background:#f3f5f9;padding:16px 28px;color:#6b7a94;font-size:11px;line-height:1.5">LifeHealthInc, 697 N Miami Ave, Miami, FL 33136. Reference ' + esc(rec.ref) + '. Final premium and coverage are set by the carrier and confirmed in your policy documents.</td></tr></table></div>';
   if (o.outcome === 'approved') {
     const btn = o.payLink
       ? '<p style="margin:20px 0"><a href="' + esc(o.payLink) + '" style="display:inline-block;background:#1A3586;color:#fff;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:10px">Continue to secure payment</a></p><p style="font-size:13px;color:#5b6b85">This opens the carrier\'s own secure page. We will never ask for card or bank details by email.</p>'

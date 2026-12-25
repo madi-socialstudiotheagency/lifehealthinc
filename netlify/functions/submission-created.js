@@ -92,17 +92,17 @@ function render(d) {
     '<li>He submits your application to the carrier for you.</li>' +
     '<li>If the carrier needs a signature, it arrives by email as a simple e-sign link.</li>' +
     '<li>Your approval, rate and secure payment link appear on your screen and in your email.</li></ol>' +
-    '<p style="margin:0;color:#5b6b85;font-size:13px;line-height:1.6">Questions? Just reply to this email. ' +
+    '<p style="margin:0;color:#5b6b85;font-size:13px;line-height:1.6">Questions? Call or text (954) 543-0853, or reply to this email. ' +
     'For your security, never send a Social Security, bank or card number by email.</p>' +
     '</td></tr>' +
     '<tr><td style="background:#f3f5f9;padding:16px 28px;color:#6b7a94;font-size:11px;line-height:1.5">' +
-    'LifeHealthInc, 18245 Paulson Dr Ste VP-2 #508, Port Charlotte, FL 33954. This message confirms we received your request. It is not an offer, quote or binder of coverage.</td></tr>' +
+    'LifeHealthInc, 697 N Miami Ave, Miami, FL 33136. This message confirms we received your request. It is not an offer, quote or binder of coverage.</td></tr>' +
     '</table></div>';
   const text =
     'Hi ' + first + ',\n\nThank you for applying for ' + (d.formTitle || 'insurance') + '. Your application is complete. Matthew, a licensed advisor, submits it to the carrier for you from your answers. There is nothing you need to call about.\n' +
     (ref ? '\nYour reference: ' + d.reference + '\n' : '') +
     '\nWhat happens next:\n1. Matthew reviews your answers and matches you with the best-fit carrier.\n2. He submits your application to the carrier for you.\n3. If the carrier needs a signature, it arrives by email as a simple e-sign link.\n4. Your approval, rate and secure payment link appear on your screen and in your email.\n' +
-    '\nQuestions? Just reply to this email. For your security, never send a Social Security, bank or card number by email.\n\nLifeHealthInc';
+    '\nQuestions? Call or text (954) 543-0853, or reply to this email. For your security, never send a Social Security, bank or card number by email.\n\nLifeHealthInc';
   return { html, text };
 }
 
