@@ -1,7 +1,5 @@
-import { useState } from "react";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import ContactForm from "../components/ContactForm";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const GOLD = '#FFFFFF';
 const DARK1 = '#081730';
@@ -28,17 +26,7 @@ const hours = [
   { day: 'Sunday', time: 'Closed' },
 ];
 
-const brokers = [
-  { id: 'all', name: 'All Brokers', email: 'info@lifehealthinc.org', phone: '(954) 543-0853' },
-  { id: 'matthew', name: 'Matthew Anderson', email: 'matthew@lifehealthinc.org', phone: '(954) 543-0853' },
-  { id: 'broker2', name: 'Broker 2', email: 'broker2@lifehealthinc.org', phone: '(954) 543-0853' },
-  { id: 'broker3', name: 'Broker 3', email: 'broker3@lifehealthinc.org', phone: '(954) 543-0853' },
-];
-
 export default function ContactPage() {
-  const [selectedBroker, setSelectedBroker] = useState('all');
-  const broker = brokers.find(b => b.id === selectedBroker) || brokers[0];
-
   return (
     <div className="min-h-screen" style={{ background: `linear-gradient(180deg, ${DARK1} 0%, ${DARK2} 50%, ${DARK3} 100%)` }}>
       
@@ -78,25 +66,15 @@ export default function ContactPage() {
           ))}
         </div>
 
-        {/* ─── BROKER SELECTOR ─── */}
+        {/* ─── BROKER CONTACT ─── */}
         <div className="max-w-2xl mx-auto mb-12">
-          <label className="block text-sm font-semibold text-white mb-3">Who would you like to contact?</label>
-          <Select value={selectedBroker} onValueChange={setSelectedBroker}>
-            <SelectTrigger className="bg-white/10 border-white/20 text-white h-12">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {brokers.map(b => (
-                <SelectItem key={b.id} value={b.id}>{b.name}</SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          <div className="mt-4 p-4 rounded-lg bg-white/5 border border-white/10">
+          <div className="p-4 rounded-lg bg-white/5 border border-white/10 text-center">
             <p className="text-sm text-slate-300 mb-2">
-              <span className="font-semibold text-white">{broker.name}</span>
+              <span className="font-semibold text-white">Matthew Anderson</span>
+              <span className="text-slate-400"> · Founder &amp; Licensed Broker</span>
             </p>
-            <p className="text-xs text-slate-400">Email: <span className="text-slate-200">{broker.email}</span></p>
-            <p className="text-xs text-slate-400">Phone: <span className="text-slate-200">{broker.phone}</span></p>
+            <p className="text-xs text-slate-400">Email: <a href="mailto:matthew@lifehealthinc.org" className="text-slate-200 hover:text-white">matthew@lifehealthinc.org</a></p>
+            <p className="text-xs text-slate-400">Phone: <a href="tel:9545430853" className="text-slate-200 hover:text-white">(954) 543-0853</a></p>
           </div>
         </div>
 

@@ -41,7 +41,7 @@ export default function BrokerBioPage({ broker }) {
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
           <div className="flex items-center gap-2 text-xs text-blue-200 mb-8">
-            <Link to={createPageUrl('About')} className="hover:text-white transition-colors">Our Team</Link>
+            <Link to={createPageUrl('About')} className="hover:text-white transition-colors">About</Link>
             <span>/</span>
             <span className="text-white">{name}</span>
           </div>
@@ -191,14 +191,14 @@ export default function BrokerBioPage({ broker }) {
         style={{ background: `linear-gradient(135deg, ${DARK1}, ${DARK2})` }}>
         <div className="max-w-2xl mx-auto px-4">
           <Users className="w-10 h-10 mx-auto mb-4 text-blue-300" />
-          <h2 className="text-3xl font-black mb-3">Meet the Full Team</h2>
+          <h2 className="text-3xl font-black mb-3">About LifeHealthInc</h2>
           <p className="text-slate-300 mb-6 text-sm">
-            Our entire team of licensed brokers is here to serve you — in every state, for every product.
+            Matthew Anderson is licensed in every state, for every product LifeHealthInc offers.
           </p>
           <Button asChild size="lg" className="font-bold rounded-xl"
             style={{ background: 'linear-gradient(135deg, #1A3586, #3D6B9E)', color: '#FFFFFF' }}>
             <Link to={createPageUrl('About')}>
-              View All Brokers <ArrowRight className="w-4 h-4 ml-2" />
+              Learn More About Matthew <ArrowRight className="w-4 h-4 ml-2" />
             </Link>
           </Button>
         </div>

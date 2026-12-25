@@ -21,18 +21,6 @@ const TEAM = [
     quote: '"My job isn\'t to sell you a policy. It\'s to make sure your family is protected no matter what happens."',
     social: { linkedin: '#', phone: 'tel:9545430853' },
   },
-  {
-    name: 'Justin Brabant',
-    title: 'Licensed Broker',
-    npn: '22223194',
-    image: 'https://media.base44.com/images/public/68c1ca7c80a1472f1eb4424c/b61dc8d67_image.png',
-    objectPosition: 'object-top',
-    bg: '#e8edf5',
-    bio: "Justin is a licensed insurance broker based out of New York, bringing a sharp, client-focused approach to every consultation. Whether you're protecting your family with life insurance, planning for retirement, or securing your mortgage, Justin provides clear, honest guidance with no pressure — ever.",
-    specialties: ['Life Insurance', 'Health Insurance', 'Mortgage Protection', 'Final Expense', 'Term Life'],
-    quote: '"Great coverage shouldn\'t be complicated. I\'m here to make it simple and make sure you\'re truly protected."',
-    social: { phone: 'tel:8633801008' },
-  },
 ];
 
 const VALUES = [
@@ -44,7 +32,7 @@ const VALUES = [
 
 const MILESTONES = [
   { value: '500+', label: 'Families Protected' },
-  { value: '15+', label: 'Years Combined Experience' },
+  { value: '15+', label: 'Years of Experience' },
   { value: '15', label: 'Carrier Relationships' },
   { value: '50', label: 'States Licensed' },
 ];
@@ -104,21 +92,21 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ─── MEET THE TEAM ─── */}
+      {/* ─── FEATURED BROKER ─── */}
       <section className="py-24" style={{ background: '#f8f9fb' }}>
-        <div className="max-w-6xl mx-auto px-4">
+        <div className="max-w-5xl mx-auto px-4">
           <div className="text-center mb-16">
-            <SectionLabel>The Team</SectionLabel>
-            <h2 className="text-4xl font-black mb-4" style={{ color: DARK1 }}>Your Licensed Brokers</h2>
+            <SectionLabel>Your Broker</SectionLabel>
+            <h2 className="text-4xl font-black mb-4" style={{ color: DARK1 }}>Your Licensed Broker</h2>
             <p className="text-slate-500 text-lg max-w-xl mx-auto">
-              Dedicated professionals. One shared mission — protecting your family's future.
+              Founder and licensed broker. One person accountable for your coverage, from the first quote through the life of the policy.
             </p>
           </div>
 
           <div className="space-y-20">
-            {TEAM.map(({ name, title, npn, image, objectPosition, bg, bio, specialties, quote }, idx) => (
+            {TEAM.map(({ name, title, npn, image, objectPosition, bg, bio, specialties, quote }) => (
               <div key={name}
-                className={`flex flex-col ${idx % 2 === 1 ? 'md:flex-row-reverse' : 'md:flex-row'} gap-12 items-center`}>
+                className="flex flex-col md:flex-row gap-12 items-center">
 
                 {/* Photo */}
                 <div className="w-full md:w-2/5 flex-shrink-0">

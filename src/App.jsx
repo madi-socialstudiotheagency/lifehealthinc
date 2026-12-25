@@ -17,7 +17,6 @@ import Home from '@/pages/Home';
 const AboutPage = lazy(() => import('@/pages/AboutPage'));
 const SchedulerChat = lazy(() => import('@/pages/SchedulerChat'));
 const MatthewAndersonPage = lazy(() => import('@/pages/brokers/MatthewAnderson'));
-const JustinBrabantPage = lazy(() => import('@/pages/brokers/JustinBrabant'));
 const QuotePage = lazy(() => import('@/pages/QuotePage'));
 const AgentDashboard = lazy(() => import('@/pages/AgentDashboard'));
 const AdminSettings = lazy(() => import('@/pages/AdminSettings'));
@@ -110,8 +109,16 @@ const AuthenticatedApp = () => {
       <Route path="/SchedulerChat" element={<LayoutWrapper currentPageName="SchedulerChat"><SchedulerChat /></LayoutWrapper>} />
       <Route path="/brokers/matthew-anderson" element={<LayoutWrapper currentPageName="MatthewAnderson"><MatthewAndersonPage /></LayoutWrapper>} />
       <Route path="/matthew-anderson" element={<LayoutWrapper currentPageName="MatthewAnderson"><MatthewAndersonPage /></LayoutWrapper>} />
-      <Route path="/brokers/justin-brabant" element={<LayoutWrapper currentPageName="JustinBrabant"><JustinBrabantPage /></LayoutWrapper>} />
-      <Route path="/justin-brabant" element={<LayoutWrapper currentPageName="JustinBrabant"><JustinBrabantPage /></LayoutWrapper>} />
+      <Route path="/brokers/justin-brabant" element={<Navigate to="/brokers/matthew-anderson" replace />} />
+      <Route path="/justin-brabant" element={<Navigate to="/brokers/matthew-anderson" replace />} />
+      <Route path="/brokers/payton-ferguson" element={<Navigate to="/brokers/matthew-anderson" replace />} />
+      <Route path="/payton-ferguson" element={<Navigate to="/brokers/matthew-anderson" replace />} />
+      <Route path="/brokers/christian-buot" element={<Navigate to="/brokers/matthew-anderson" replace />} />
+      <Route path="/christian-buot" element={<Navigate to="/brokers/matthew-anderson" replace />} />
+      <Route path="/brokers/demarco-carter" element={<Navigate to="/brokers/matthew-anderson" replace />} />
+      <Route path="/brokers/adam-phillips" element={<Navigate to="/brokers/matthew-anderson" replace />} />
+      <Route path="/brokers/luis-sierra" element={<Navigate to="/brokers/matthew-anderson" replace />} />
+      <Route path="/brokers/:slug" element={<Navigate to="/brokers/matthew-anderson" replace />} />
       <Route path="/QuotePage" element={<LayoutWrapper currentPageName="QuotePage"><QuotePage /></LayoutWrapper>} />
       <Route path="/agent-dashboard" element={<LayoutWrapper currentPageName="AgentDashboard"><AgentDashboard /></LayoutWrapper>} />
       <Route path="/admin-settings" element={<LayoutWrapper currentPageName="AdminSettings"><AdminSettings /></LayoutWrapper>} />
