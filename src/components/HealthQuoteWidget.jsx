@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Stethoscope, X, ChevronRight, ChevronLeft, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { base44 } from '@/api/base44Client';
+import FormGuardFields from './FormGuardFields';
+import { submitProtectedLead } from '@/lib/formGuard';
 
 const GOLD = '#3B82F6';
 const DARK1 = '#1C1B30';
@@ -22,19 +24,29 @@ export default function HealthQuoteWidget() {
 
   const handleSubmit = async () => {
     setLoading(true);
-    await base44.entities.Lead.create({
+    const lead = {
       firstName: form.firstName,
       email: form.email,
       phone: form.phone,
       age: parseInt(form.age) || undefined,
-      state: form.zip,
+      zip: form.zip,
       smoker: form.tobacco === 'Yes',
       productType: 'health_insurance',
       type: 'quote',
       primaryInterest: `Health Insurance – ${form.coverage}`,
       status: 'new',
       submissionDate: new Date().toISOString(),
-    });
+    };
+    const guarded = await submitProtectedLead('health-quote', lead);
+    if (!guarded.ok) {
+      setLoading(false);
+      return;
+    }
+    try {
+      await base44.entities.Lead.create(lead);
+    } catch (err) {
+      console.error('Health quote CRM copy failed:', err);
+    }
     setLoading(false);
     setSubmitted(true);
   };
@@ -151,6 +163,7 @@ export default function HealthQuoteWidget() {
                   {/* Step 2: Contact Info */}
                   {step === 2 && (
                     <div className="space-y-4">
+                      <FormGuardFields idPrefix="health-quote" />
                       <h3 className="text-lg font-black text-white mb-4">Where should we send your options?</h3>
                       {[
                         { key: 'firstName', label: 'First Name', placeholder: 'Jane', type: 'text' },

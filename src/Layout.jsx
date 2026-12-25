@@ -14,6 +14,7 @@ import BrandLogo from "./components/BrandLogo";
 import { Button } from "@/components/ui/button";
 
 import HealthQuoteWidget from "./components/HealthQuoteWidget";
+import FormGuardFields from "./components/FormGuardFields";
 
 // ─── Brand tokens ───────────────────────────────────────────────────────────
 const GOLD = '#FFFFFF';
@@ -487,9 +488,7 @@ export default function Layout({ children, currentPageName }) {
         </div>
       </footer>
 
-
-
-
+      <FormGuardFields idPrefix="layout" />
     </div>
   );
 }

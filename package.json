@@ -9,7 +9,9 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "typecheck": "tsc -p ./jsconfig.json",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test --test-concurrency=1 server/*.test.mjs",
+    "start": "node server/index.mjs"
   },
   "dependencies": {
     "@base44/sdk": "^0.8.41",

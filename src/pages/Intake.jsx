@@ -3,9 +3,11 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, ChevronLeft, ChevronRight, Lock, Zap } from 'lucide-react';
 import { AUDIENCES, CONSENT_TEXT, INTAKE_FORMS, PRIVACY_TEXT, getForm } from '@/data/intakeForms';
 import { makeReference, submitIntake } from '@/api/intakeClient';
+import { setHoneypot } from '@/lib/formGuard';
 import { ALL_CARRIERS, logoFor } from '@/data/carriers';
 import TestimonialSlider from '@/components/TestimonialSlider';
 import GroupCostPanel from '@/components/GroupCostPanel';
+import FormGuardFields from '@/components/FormGuardFields';
 
 const NAVY = '#081730';
 const BLUE = '#1A3586';
@@ -288,7 +290,7 @@ function IntakeForm({ form }) {
   }, [answers, saveKey, secureNames]);
   const [consent, setConsent] = useState(false);
   const [privacyAck, setPrivacyAck] = useState(false);
-  const [honeypot, setHoneypot] = useState('');
+  const [honeypot, setHoneypotState] = useState('');
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState({ state: 'idle' });
 
@@ -418,7 +420,8 @@ function IntakeForm({ form }) {
         <form onSubmit={isLast ? submit : (e) => { e.preventDefault(); next(); }} className="bg-white rounded-2xl p-6 md:p-8 shadow-2xl space-y-5" noValidate>
           <h2 className="text-lg font-bold text-slate-900">{section.title}</h2>
           {/* Honeypot: hidden from people, filled by bots */}
-          <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} style={{ position: 'absolute', left: '-9999px' }} />
+          <FormGuardFields idPrefix="intake" />
+          <input type="text" name="bot-field" tabIndex={-1} autoComplete="off" aria-hidden="true" value={honeypot} onChange={(e) => { setHoneypotState(e.target.value); setHoneypot(e.target.value); }} style={{ position: 'absolute', left: '-9999px' }} />
 
           {section.fields.filter((f) => visible(f, answers)).map((f) => (
             <Field key={f.name} field={f} value={answers[f.name]} onChange={(v) => set(f.name, v)} error={errors[f.name]} />

@@ -1,23 +1,29 @@
 import { base44 } from '@/api/base44Client';
+import { submitProtectedLead } from '@/lib/formGuard';
 
 /**
- * Unified lead submission handler
- * Handles both Base44 entity creation and GHL webhook sync
+ * Unified lead submission handler.
+ * The Coolify lead-intake endpoint validates anti-spam checks, saves the lead,
+ * and emails Matthew. Base44 is a best-effort CRM copy after the server accepts.
  */
 export async function handleLeadSubmission(leadData) {
   try {
-    // 1. Create lead in Base44 database
-    const lead = await base44.entities.Lead.create(leadData);
-    
-    // 2. Sync to GoHighLevel via backend function
+    const guarded = await submitProtectedLead(leadData.type || 'lead', leadData);
+    if (!guarded.ok) return { success: false, error: guarded.message };
+
+    let lead = null;
     try {
-      await base44.functions.invoke('ghlSync', {
-        leadId: lead.id,
-        triggerWorkflow: true
-      });
-    } catch (ghlError) {
-      console.error('GHL sync failed (non-critical):', ghlError);
-      // Don't fail the whole submission if GHL sync fails
+      lead = await base44.entities.Lead.create(leadData);
+      try {
+        await base44.functions.invoke('ghlSync', {
+          leadId: lead.id,
+          triggerWorkflow: true
+        });
+      } catch (ghlError) {
+        console.error('GHL sync failed (non-critical):', ghlError);
+      }
+    } catch (crmError) {
+      console.error('CRM copy failed (non-critical):', crmError);
     }
 
     return { success: true, lead };

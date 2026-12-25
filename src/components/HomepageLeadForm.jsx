@@ -12,6 +12,7 @@ import { Calendar, Loader2, Phone, Mail, MapPin, Info, Shield, Heart, Home, Hear
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { handleLeadSubmission, submitLeadToGHL } from './lead-submission-handler';
 import LiveQuoteEstimator from './LiveQuoteEstimator';
+import FormGuardFields from './FormGuardFields';
 
 const GOLD = '#3B82F6';
 const DARK = '#1C1B30';
@@ -228,8 +229,11 @@ Household Size: ${formData.householdSize || 'Not specified'}`;
 
       // Use unified submission handler (saves to Base44 + syncs to GHL)
       const result = await handleLeadSubmission(leadData);
+      if (!result.success) {
+        alert(result.error || 'There was an error submitting your information. Please try again.');
+        return;
+      }
 
-      // Also send direct webhook as backup
       submitLeadToGHL(leadData);
 
       // Redirect to quote completion page with lead info
@@ -329,6 +333,7 @@ Household Size: ${formData.householdSize || 'Not specified'}`;
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
+          <FormGuardFields idPrefix="home-lead" />
           {formData.productType && (
             <>
               {/* Common Fields - Always Show */}

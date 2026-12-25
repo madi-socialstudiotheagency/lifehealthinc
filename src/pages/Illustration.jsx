@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from "recharts";
 import { base44 } from "@/api/base44Client";
 import { handleLeadSubmission } from "../components/lead-submission-handler";
+import FormGuardFields from "../components/FormGuardFields";
 import { CheckCircle, Loader2, FileText } from "lucide-react";
 
 /**
@@ -365,7 +366,7 @@ function CarrierIllustrationRequest({ illustrationParams }) {
 Age: ${illustrationParams.age} | Face: $${Number(illustrationParams.face).toLocaleString()} | Monthly Premium: $${illustrationParams.premium} | Years: ${illustrationParams.years}
 Cap: ${(illustrationParams.cap*100).toFixed(1)}% | Floor: ${(illustrationParams.floor*100).toFixed(1)}% | Participation: ${(illustrationParams.parRate*100).toFixed(0)}% | Fixed Rate: ${(illustrationParams.fixedRate*100).toFixed(1)}% | Fixed Mix: ${(illustrationParams.mixFixed*100).toFixed(0)}%`;
 
-    await handleLeadSubmission({
+    const result = await handleLeadSubmission({
       firstName: form.firstName.trim(),
       lastName: form.lastName.trim(),
       email: form.email.trim(),
@@ -380,6 +381,11 @@ Cap: ${(illustrationParams.cap*100).toFixed(1)}% | Floor: ${(illustrationParams.
       status: 'new',
       notes
     });
+    if (!result.success) {
+      setError(result.error || 'Please check the form and try again.');
+      setSubmitting(false);
+      return;
+    }
     setDone(true);
     setSubmitting(false);
   };
@@ -401,6 +407,7 @@ Cap: ${(illustrationParams.cap*100).toFixed(1)}% | Floor: ${(illustrationParams.
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="col-span-2"><FormGuardFields idPrefix="illustration" /></div>
           <div>
             <label className="block text-sm text-slate-700 mb-1">First Name *</label>
             <input

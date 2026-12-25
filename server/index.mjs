@@ -8,11 +8,12 @@ import http from 'node:http';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { clientIp, evaluateSubmission, stripGuardFields } from './anti-spam.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.join(HERE, '..', 'dist');
 const FUNCTIONS = path.join(HERE, '..', 'netlify', 'functions');
-const DATA = process.env.DATA_DIR || '/data';
+const dataRoot = () => process.env.DATA_DIR || '/data';
 const PORT = Number(process.env.PORT || 3000);
 const MAX_BODY = 1_000_000;
 
@@ -66,6 +67,7 @@ function toEvent(req, url, body) {
     path: url.pathname,
     rawUrl: url.href,
     queryStringParameters: Object.fromEntries(url.searchParams),
+    clientIp: clientIp(req.headers, req.socket && req.socket.remoteAddress),
   };
 }
 
@@ -81,17 +83,31 @@ async function handleForm(req, res, body) {
   const data = Object.fromEntries(params);
   const formName = data['form-name'];
   if (!formName || !/^[a-z0-9-]+$/i.test(formName)) { res.writeHead(400, SECURITY); return res.end('bad form'); }
-  if (data['bot-field']) { res.writeHead(200, SECURITY); return res.end('ok'); } // honeypot
   delete data['form-name'];
-  const entry = { form_name: formName, received_at: new Date().toISOString(), data };
-  await fs.mkdir(path.join(DATA, 'forms'), { recursive: true });
-  await fs.appendFile(path.join(DATA, 'forms', formName + '.jsonl'), JSON.stringify(entry) + '\n', { mode: 0o600 });
+
+  const ip = clientIp(req.headers, req.socket && req.socket.remoteAddress);
+  const verdict = await evaluateSubmission(data, {
+    ip,
+    requireEmail: formName === 'lhi-intake',
+    requirePhone: formName === 'lhi-intake',
+    requireState: Boolean(data.state),
+  });
+  if (verdict.action === 'drop') { res.writeHead(200, SECURITY); return res.end('ok'); }
+  if (verdict.action === 'reject') {
+    res.writeHead(400, { ...SECURITY, 'Content-Type': 'application/json' });
+    return res.end(JSON.stringify(verdict.body));
+  }
+
+  const clean = stripGuardFields(data);
+  const entry = { form_name: formName, received_at: new Date().toISOString(), data: clean };
+  await fs.mkdir(path.join(dataRoot(), 'forms'), { recursive: true });
+  await fs.appendFile(path.join(dataRoot(), 'forms', formName + '.jsonl'), JSON.stringify(entry) + '\n', { mode: 0o600 });
   res.writeHead(200, SECURITY);
   res.end('ok');
   // After the visitor has their answer, run the emails; failures are logged, never shown.
   try {
     const handler = await loadHandler('submission-created');
-    if (handler) await handler({ httpMethod: 'POST', headers: req.headers, body: JSON.stringify({ payload: { form_name: formName, data } }) });
+    if (handler) await handler({ httpMethod: 'POST', headers: req.headers, body: JSON.stringify({ payload: { form_name: formName, data: clean } }) });
   } catch (err) {
     console.error('submission-created failed', err);
   }
@@ -126,33 +142,38 @@ async function serveStatic(req, res, pathname) {
   res.end(req.method === 'HEAD' ? undefined : html);
 }
 
-const server = http.createServer(async (req, res) => {
-  try {
-    const url = new URL(req.url, 'http://localhost');
-    if (url.pathname === '/healthz') { res.writeHead(200, SECURITY); return res.end('ok'); }
+export function createServer() {
+  return http.createServer(async (req, res) => {
+    try {
+      const url = new URL(req.url, 'http://localhost');
+      if (url.pathname === '/healthz') { res.writeHead(200, SECURITY); return res.end('ok'); }
 
-    const fn = url.pathname.match(/^\/\.netlify\/functions\/([^/]+)\/?$/);
-    if (fn) {
-      const handler = await loadHandler(fn[1]);
-      if (!handler) { res.writeHead(404, SECURITY); return res.end('no such function'); }
-      const body = req.method === 'GET' || req.method === 'HEAD' ? '' : await readBody(req);
-      return await runFunction(handler, toEvent(req, url, body), res);
+      const fn = url.pathname.match(/^\/\.netlify\/functions\/([^/]+)\/?$/);
+      if (fn) {
+        const handler = await loadHandler(fn[1]);
+        if (!handler) { res.writeHead(404, SECURITY); return res.end('no such function'); }
+        const body = req.method === 'GET' || req.method === 'HEAD' ? '' : await readBody(req);
+        return await runFunction(handler, toEvent(req, url, body), res);
+      }
+
+      if (req.method === 'POST') {
+        const body = await readBody(req);
+        if ((req.headers['content-type'] || '').includes('application/x-www-form-urlencoded')) return await handleForm(req, res, body);
+        res.writeHead(404, SECURITY);
+        return res.end('not found');
+      }
+
+      if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405, SECURITY); return res.end('method not allowed'); }
+      return await serveStatic(req, res, url.pathname);
+    } catch (err) {
+      console.error('request failed', req.method, req.url, err);
+      if (!res.headersSent) res.writeHead(err.status || 500, SECURITY);
+      res.end(err.status === 413 ? 'too large' : 'server error');
     }
+  });
+}
 
-    if (req.method === 'POST') {
-      const body = await readBody(req);
-      if ((req.headers['content-type'] || '').includes('application/x-www-form-urlencoded')) return await handleForm(req, res, body);
-      res.writeHead(404, SECURITY);
-      return res.end('not found');
-    }
-
-    if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405, SECURITY); return res.end('method not allowed'); }
-    return await serveStatic(req, res, url.pathname);
-  } catch (err) {
-    console.error('request failed', req.method, req.url, err);
-    if (!res.headersSent) res.writeHead(err.status || 500, SECURITY);
-    res.end(err.status === 413 ? 'too large' : 'server error');
-  }
-});
-
-server.listen(PORT, () => console.log('lifehealthinc listening on ' + PORT + ', data in ' + DATA));
+const isMain = process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url;
+if (isMain) {
+  createServer().listen(PORT, () => console.log('lifehealthinc listening on ' + PORT + ', data in ' + dataRoot()));
+}

@@ -8,6 +8,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { User, CheckCircle, Loader2, AlertCircle } from 'lucide-react';
 import { handleLeadSubmission, submitLeadToGHL } from '../components/lead-submission-handler';
+import FormGuardFields from '../components/FormGuardFields';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 
@@ -154,6 +155,7 @@ export default function PartnerFormPage() {
             </CardHeader>
             <CardContent>
               <form onSubmit={handleSubmit} className="space-y-6">
+                <FormGuardFields idPrefix="partner" />
                 <div className="grid md:grid-cols-2 gap-6">
                   <div className="space-y-2">
                     <Label htmlFor="firstName">First Name *</Label>

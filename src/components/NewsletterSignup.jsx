@@ -6,6 +6,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Mail, CheckCircle, Loader2 } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { handleLeadSubmission, submitLeadToGHL } from './lead-submission-handler';
+import FormGuardFields from './FormGuardFields';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 
@@ -123,6 +124,7 @@ export default function NewsletterSignup({ variant, onSuccess }) {
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
+        <FormGuardFields idPrefix={'newsletter-' + (variant || 'default')} />
         <div className="space-y-2">
           <Label htmlFor="name" style={{ color: variant === 'footer' ? '#F4F6FA' : '#334155' }}>
             Name (Optional)

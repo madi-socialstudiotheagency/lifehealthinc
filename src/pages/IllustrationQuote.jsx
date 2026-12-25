@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { handleLeadSubmission, submitLeadToGHL } from "../components/lead-submission-handler";
+import FormGuardFields from "../components/FormGuardFields";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   ChevronRight, ChevronLeft, CheckCircle, Loader2,
@@ -143,6 +144,10 @@ SMS Consents: Transactional=${form.transactionalSmsConsent}, Marketing=${form.ma
         notes,
       };
       const result = await handleLeadSubmission(leadData);
+      if (!result.success) {
+        setErrors({ submit: result.error || "Submission failed. Please try again." });
+        return;
+      }
       submitLeadToGHL(leadData);
       const leadId = result?.lead?.id || "";
       navigate(createPageUrl("QuoteComplete") + `?leadId=${leadId}&productType=${leadData.productType}&firstName=${form.firstName}`);
@@ -168,6 +173,8 @@ SMS Consents: Transactional=${form.transactionalSmsConsent}, Marketing=${form.ma
           <h1 className="text-3xl font-bold text-white">Get Your Official Illustration</h1>
           <p className="text-slate-300 mt-2">We'll run a compliant carrier illustration tailored to your exact parameters.</p>
         </div>
+
+        <FormGuardFields idPrefix="illustration-quote" />
 
         {/* Progress Bar */}
         <div className="mb-6">
