@@ -60,29 +60,35 @@ function BrokerRadar({ compact = false }) {
 
   return (
     <div
-      className={`relative flex flex-col overflow-hidden ${compact ? 'h-[300px]' : 'h-[368px] lg:h-full'}`}
-      style={{ background: NAVY }}
+      className={`relative flex flex-col ${compact ? '' : 'lg:h-full'}`}
+      style={{ background: '#F3F0E8' }}
     >
-      <div className="absolute left-4 top-4 z-10 sm:left-5 sm:top-5">
+      <div className="px-5 pt-4 sm:px-6 sm:pt-5">
         <span
           className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[11px] font-semibold tracking-[0.03em]"
-          style={{ background: 'rgba(12,35,64,0.88)', color: '#FFFFFF', border: `1px solid ${BRASS}` }}
+          style={{ background: '#FFFFFF', color: NAVY, border: `1px solid ${BRASS}` }}
         >
           <span className="designated-live-dot" aria-hidden="true" />
           Designated · Broker Match
         </span>
+        <p
+          className={`mt-4 font-display font-medium leading-snug ${compact ? 'text-[1.35rem]' : 'text-[1.55rem] lg:text-[1.85rem]'}`}
+          style={{ color: NAVY }}
+        >
+          Insurance shouldn’t feel like learning a new language.
+        </p>
       </div>
 
-      <div className="relative flex flex-1 items-center justify-center px-4 pt-10 pb-2">
+      <div className="relative flex flex-1 items-center justify-center px-4 py-3">
         <svg
-          className={`designated-radar ${compact ? 'h-[196px] w-[196px]' : 'h-[248px] w-[248px] lg:h-[340px] lg:w-[340px]'}`}
+          className={`designated-radar ${compact ? 'h-[176px] w-[176px]' : 'h-[220px] w-[220px] lg:h-[300px] lg:w-[300px]'}`}
           viewBox="0 0 400 400"
           role="img"
           aria-label="Searching appointed carriers and plans across Life, Health, Medicare, and Annuities"
         >
-          <circle cx="200" cy="200" r="168" fill="none" stroke="#0F4C81" strokeWidth="1" opacity="0.55" />
-          <circle cx="200" cy="200" r="124" fill="none" stroke="#B8965A" strokeWidth="1" opacity="0.45" />
-          <circle cx="200" cy="200" r="80" fill="none" stroke="#0F4C81" strokeWidth="1" opacity="0.7" />
+          <circle cx="200" cy="200" r="168" fill="none" stroke="rgba(12,35,64,0.12)" strokeWidth="1.2" />
+          <circle cx="200" cy="200" r="124" fill="none" stroke="#B8965A" strokeWidth="1" opacity="0.55" />
+          <circle cx="200" cy="200" r="80" fill="none" stroke="rgba(12,35,64,0.16)" strokeWidth="1.2" />
           <circle className="designated-radar-halo" cx="200" cy="200" r="54" fill="none" stroke="#B8965A" strokeWidth="1.2" />
 
           {RADAR_NODES.map((node) => (
@@ -94,30 +100,30 @@ function BrokerRadar({ compact = false }) {
               y2={node.y}
               stroke="#B8965A"
               strokeWidth="0.8"
-              opacity="0.35"
+              opacity="0.4"
             />
           ))}
 
           <g className="designated-radar-sweep">
-            <path d="M200 200 L200 36 A164 164 0 0 1 318 92 Z" fill="url(#designated-sweep-fill)" opacity="0.55" />
+            <path d="M200 200 L200 36 A164 164 0 0 1 318 92 Z" fill="url(#designated-sweep-fill)" opacity="0.7" />
           </g>
 
           <defs>
             <linearGradient id="designated-sweep-fill" x1="200" y1="200" x2="280" y2="60" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#B8965A" stopOpacity="0" />
-              <stop offset="100%" stopColor="#B8965A" stopOpacity="0.28" />
+              <stop offset="0%" stopColor="#0F4C81" stopOpacity="0" />
+              <stop offset="100%" stopColor="#B8965A" stopOpacity="0.22" />
             </linearGradient>
           </defs>
 
           {RADAR_NODES.map((node) => (
             <g key={node.label}>
-              <circle cx={node.x} cy={node.y} r="5" fill="#0C2340" stroke="#B8965A" strokeWidth="1.4" />
+              <circle cx={node.x} cy={node.y} r="5" fill="#FFFFFF" stroke="#B8965A" strokeWidth="1.4" />
               <text
                 x={node.x}
                 y={node.y + (node.y < 200 ? -12 : node.y > 200 ? 18 : 0)}
                 dx={node.x > 200 ? 12 : node.x < 200 ? -12 : 0}
                 textAnchor={node.x > 200 ? 'start' : node.x < 200 ? 'end' : 'middle'}
-                fill="#F8F6F1"
+                fill="#0C2340"
                 fontSize="13"
                 fontFamily="Plus Jakarta Sans, sans-serif"
                 fontWeight="600"
@@ -128,18 +134,18 @@ function BrokerRadar({ compact = false }) {
           ))}
         </svg>
 
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center pt-8">
-          <span className="designated-radar-core relative inline-flex h-14 w-14 items-center justify-center rounded-full lg:h-16 lg:w-16" style={{ background: '#0C2340', border: `1px solid ${BRASS}` }}>
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <span className="designated-radar-core relative inline-flex h-14 w-14 items-center justify-center rounded-full bg-white lg:h-16 lg:w-16" style={{ border: `1px solid ${BRASS}` }}>
             <img src="/brand/lhi-shield-192.png" alt="" className="h-8 w-auto lg:h-9" />
           </span>
         </div>
       </div>
 
-      <div className={`px-5 ${compact ? 'pb-8' : 'pb-9 lg:pb-6'}`}>
-        <div className="designated-scan-track mb-2 h-[2px] overflow-hidden rounded-full" style={{ background: 'rgba(255,255,255,0.12)' }}>
+      <div className={`px-5 ${compact ? 'pb-7' : 'pb-8 lg:pb-6'}`}>
+        <div className="designated-scan-track mb-2 h-[2px] overflow-hidden rounded-full" style={{ background: HAIRLINE }}>
           <span className="designated-scan-bar block h-full w-1/3 rounded-full" style={{ background: `linear-gradient(90deg, transparent, ${BRASS}, transparent)` }} />
         </div>
-        <p className="text-center text-[12px] font-semibold tracking-[0.02em] text-white/85" aria-live="polite">
+        <p className="text-center text-[12px] font-semibold tracking-[0.02em]" style={{ color: SLATE }} aria-live="polite">
           {SCAN_COPY[copyIndex]}
         </p>
       </div>
@@ -303,7 +309,8 @@ export default function DesignatedBrokerScreen({ onClose, variant = 'page' }) {
             <button
               type="button"
               onClick={onClose}
-              className="absolute right-3 top-3 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full text-white/85 hover:bg-white/10"
+              className="absolute right-3 top-3 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full hover:bg-white"
+              style={{ color: NAVY }}
               aria-label="Close designated broker screen"
             >
               <X className="h-5 w-5" />
@@ -319,8 +326,8 @@ export default function DesignatedBrokerScreen({ onClose, variant = 'page' }) {
 
   return (
     <article
-      className="overflow-hidden bg-white lg:grid lg:h-[680px] lg:grid-cols-[minmax(0,1.15fr)_minmax(420px,480px)] lg:border"
-      style={{ borderColor: HAIRLINE }}
+      className="overflow-hidden lg:grid lg:min-h-[680px] lg:grid-cols-[minmax(0,1.15fr)_minmax(420px,480px)] lg:border"
+      style={{ borderColor: HAIRLINE, background: '#F3F0E8' }}
       aria-labelledby="designated-broker-title"
     >
       <BrokerRadar />

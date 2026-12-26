@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import DesignatedBrokerScreen from '@/components/DesignatedBrokerScreen';
-import { NAVY } from '@/lib/brand';
+import { PAPER } from '@/lib/brand';
 
 export default function DesignatedBrokerSheet({ open, onClose }) {
   useEffect(() => {
@@ -34,7 +34,7 @@ export default function DesignatedBrokerSheet({ open, onClose }) {
         aria-modal="true"
         aria-labelledby="designated-broker-title"
         className="relative z-10 w-full max-w-[440px] max-h-[94vh] overflow-y-auto rounded-t-[28px] md:max-w-[460px] md:rounded-[24px] shadow-2xl"
-        style={{ background: NAVY }}
+        style={{ background: PAPER }}
       >
         <DesignatedBrokerScreen variant="sheet" onClose={onClose} />
       </div>
