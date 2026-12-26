@@ -11,6 +11,7 @@ import QuickContactBar from "./components/QuickContactBar";
 import BrandLogo from "./components/BrandLogo";
 import DirectContactActions from "./components/DirectContactActions";
 import FormGuardFields from "./components/FormGuardFields";
+import EducatedAgentHandle from "./components/EducatedAgentHandle";
 import { Button } from "@/components/ui/button";
 import { NAVY, BLUE, PAPER, HAIRLINE, BOOKING_URL } from "@/lib/brand";
 import {
@@ -468,6 +469,7 @@ export default function Layout({ children, currentPageName }) {
 
           <div className="pt-6 flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-slate-500" style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}>
             <p>© {new Date().getFullYear()} LifeHealthInc LLC. All rights reserved. Licensed Insurance Brokerage.</p>
+            <EducatedAgentHandle tone="dark" showSite />
             <div className="flex gap-4">
               <Link to={createPageUrl("Privacy")} className="hover:text-slate-300 transition-colors">Privacy Policy</Link>
               <Link to={createPageUrl("Terms")} className="hover:text-slate-300 transition-colors">Terms of Use</Link>

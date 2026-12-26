@@ -11,6 +11,7 @@ import {
   VCARD_FILENAME,
   VCARD_PATH,
 } from '@/data/contact';
+import EducatedAgentHandle from '@/components/EducatedAgentHandle';
 import { BLUE, BRASS, HAIRLINE, NAVY, PAPER, PORTRAIT, SLATE } from '@/lib/brand';
 
 const STEPS = [
@@ -257,6 +258,9 @@ function MatchSheet({ compact = false }) {
           <a href={PHONE_TEL} className="mt-1 inline-block text-sm font-semibold" style={{ color: BLUE }}>
             {PHONE_DISPLAY}
           </a>
+          <div className="mt-1.5">
+            <EducatedAgentHandle showSite />
+          </div>
         </div>
       </div>
 

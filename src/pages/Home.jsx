@@ -11,6 +11,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import DirectContactActions from '../components/DirectContactActions';
 import DesignatedBrokerSheet from '../components/DesignatedBrokerSheet';
 import { DesignatedStatusPill } from '../components/DesignatedBrokerScreen';
+import EducatedAgentHandle from '../components/EducatedAgentHandle';
 import { NAVY, BLUE, PAPER, HAIRLINE, SLATE, BRASS, PORTRAIT, BOOKING_URL } from '@/lib/brand';
 
 const NewsletterModal = lazy(() => import('../components/NewsletterModal'));
@@ -143,14 +144,17 @@ export default function Home() {
                 <p className="text-xs tracking-[0.12em] uppercase mt-1" style={{ color: BRASS }}>
                   Founder & Licensed Broker · NPN 20770864
                 </p>
-                <button
-                  type="button"
-                  onClick={() => setDesignatedOpen(true)}
-                  className="mt-3 text-xs font-semibold tracking-wide underline-offset-4 hover:underline"
-                  style={{ color: BLUE }}
-                >
-                  View designated broker
-                </button>
+                <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <button
+                    type="button"
+                    onClick={() => setDesignatedOpen(true)}
+                    className="text-xs font-semibold tracking-wide underline-offset-4 hover:underline"
+                    style={{ color: BLUE }}
+                  >
+                    View designated broker
+                  </button>
+                  <EducatedAgentHandle />
+                </div>
               </figcaption>
             </figure>
           </div>
