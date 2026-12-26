@@ -10,6 +10,8 @@ import {
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import RealPriceCallout from '../components/RealPriceCallout';
 import { ALL_CARRIERS, logoFor } from '@/data/carriers';
+import DirectContactActions from '../components/DirectContactActions';
+import { PHONE_TEL, PHONE_DISPLAY, BOOKING_URL } from '@/data/contact';
 
 const NewsletterModal = lazy(() => import('../components/NewsletterModal'));
 const TestimonialSlider = lazy(() => import('../components/TestimonialSlider'));
@@ -167,7 +169,7 @@ export default function Home() {
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[500px] rounded-full pointer-events-none"
           style={{ background: `radial-gradient(circle, ${DARK3}18, transparent 70%)`, transform: 'translateY(-35%) translateX(-50%)' }} />
 
-        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-5 pb-8 md:py-24">
+        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-5 pb-16 md:pt-24 md:pb-28">
           {/* New / Existing Client */}
           <div className="hidden sm:flex items-center justify-center gap-2 mb-6 fade-in-up">
           <Link to="/get-started" className="text-sm font-semibold px-5 py-2 rounded-full border transition-colors" style={{ borderColor: `${DARK2}30`, color: DARK2, background: `${DARK2}0d` }}>
@@ -219,11 +221,14 @@ export default function Home() {
               className="w-full sm:w-auto font-bold text-base px-8 py-5 md:py-6 rounded-xl"
               style={{ borderColor: `${DARK2}60`, color: DARK2, background: 'transparent' }}
             >
-              <Link to="/quote">
+              <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
                 <Calendar className="w-5 h-5 mr-2" />
                 Or Book a Free Call
-              </Link>
+              </a>
             </Button>
+          </div>
+          <div className="mt-5 fade-in-up delay-3">
+            <DirectContactActions tone="light" />
           </div>
           <div className="flex justify-center fade-in-up delay-3 mt-4">
           <Link to={createPageUrl("Clients")} className="inline-flex items-center gap-2 font-semibold text-sm px-4 py-2 rounded-xl transition-colors" style={{ borderColor: '#E2E8F0', color: DARK2 }}>
@@ -507,9 +512,9 @@ export default function Home() {
               className="font-bold text-base px-10 py-6 rounded-xl"
               style={{ borderColor:'rgba(255,255,255,0.5)', color:'#FFFFFF', background:'transparent' }}
             >
-              <a href="tel:9545430853">
+              <a href={PHONE_TEL}>
                 <Phone className="w-5 h-5 mr-2" />
-                Call (954) 543-0853
+                Call {PHONE_DISPLAY}
               </a>
             </Button>
           </div>

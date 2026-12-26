@@ -28,6 +28,7 @@ const TYPES = {
   '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.ico': 'image/x-icon',
   '.woff': 'font/woff', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml',
   '.webmanifest': 'application/manifest+json',
+  '.vcf': 'text/vcard; charset=utf-8',
 };
 
 const COMPRESSIBLE = new Set(['.html', '.js', '.mjs', '.css', '.json', '.svg', '.txt', '.xml', '.webmanifest']);
@@ -208,6 +209,7 @@ async function sendFile(req, res, filePath, ext) {
     Vary: 'Accept-Encoding',
   };
   if (encoding) headers['Content-Encoding'] = encoding;
+  if (ext === '.vcf') headers['Content-Disposition'] = 'attachment; filename="Matthew-Anderson.vcf"';
   if (req.headers['if-none-match'] === entry.etag) {
     res.writeHead(304, headers);
     res.end();

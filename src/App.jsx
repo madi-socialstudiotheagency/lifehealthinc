@@ -12,6 +12,7 @@ const WholeLife = lazy(() => import('@/pages/WholeLife'));
 const AboutPage = lazy(() => import('@/pages/AboutPage'));
 const SchedulerChat = lazy(() => import('@/pages/SchedulerChat'));
 const MatthewAndersonPage = lazy(() => import('@/pages/brokers/MatthewAnderson'));
+const ConnectPage = lazy(() => import('@/pages/Connect'));
 const QuotePage = lazy(() => import('@/pages/QuotePage'));
 const AgentDashboard = lazy(() => import('@/pages/AgentDashboard'));
 const AdminSettings = lazy(() => import('@/pages/AdminSettings'));
@@ -79,6 +80,7 @@ const AuthenticatedApp = () => {
 
       <Route path="/about" element={<LayoutWrapper currentPageName="About"><AboutPage /></LayoutWrapper>} />
       <Route path="/SchedulerChat" element={<LayoutWrapper currentPageName="SchedulerChat"><SchedulerChat /></LayoutWrapper>} />
+      <Route path="/connect" element={<LayoutWrapper currentPageName="Connect"><ConnectPage /></LayoutWrapper>} />
       <Route path="/brokers/matthew-anderson" element={<LayoutWrapper currentPageName="MatthewAnderson"><MatthewAndersonPage /></LayoutWrapper>} />
       <Route path="/matthew-anderson" element={<LayoutWrapper currentPageName="MatthewAnderson"><MatthewAndersonPage /></LayoutWrapper>} />
       <Route path="/brokers/justin-brabant" element={<Navigate to="/brokers/matthew-anderson" replace />} />

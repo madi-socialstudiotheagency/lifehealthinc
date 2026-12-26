@@ -1,5 +1,10 @@
-import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, MessageSquare, Calendar } from "lucide-react";
 import ContactForm from "../components/ContactForm";
+import DirectContactActions from "../components/DirectContactActions";
+import SaveMatthewContact from "../components/SaveMatthewContact";
+import {
+  PHONE_DISPLAY, PHONE_TEL, PHONE_SMS, MATTHEW_EMAIL, BOOKING_URL, ADDRESS,
+} from "@/data/contact";
 
 const GOLD = '#FFFFFF';
 const DARK1 = '#081730';
@@ -15,9 +20,11 @@ const SectionLabel = ({ children }) => (
 );
 
 const contactItems = [
-  { icon: Phone, title: 'Phone', content: <a href="tel:9545430853" className="text-slate-300 hover:text-white transition-colors font-semibold">(954) 543-0853</a> },
-  { icon: Mail, title: 'Email', content: <a href="mailto:info@lifehealthinc.org" className="text-slate-300 hover:text-white transition-colors font-semibold">info@lifehealthinc.org</a> },
-  { icon: MapPin, title: 'Address', content: <p className="text-slate-300 text-sm leading-relaxed">18245 Paulson Dr Ste VP-2, #508<br />Port Charlotte, FL 33954</p> },
+  { icon: Phone, title: 'Call', content: <a href={PHONE_TEL} className="text-slate-300 hover:text-white transition-colors font-semibold">{PHONE_DISPLAY}</a> },
+  { icon: MessageSquare, title: 'Text', content: <a href={PHONE_SMS} className="text-slate-300 hover:text-white transition-colors font-semibold">{PHONE_DISPLAY}</a> },
+  { icon: Mail, title: 'Email', content: <a href={`mailto:${MATTHEW_EMAIL}`} className="text-slate-300 hover:text-white transition-colors font-semibold">{MATTHEW_EMAIL}</a> },
+  { icon: Calendar, title: 'Book a Call', content: <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="text-slate-300 hover:text-white transition-colors font-semibold">Pick a time with Matthew</a> },
+  { icon: MapPin, title: 'Address', content: <p className="text-slate-300 text-sm leading-relaxed">{ADDRESS.street}<br />{ADDRESS.city}, {ADDRESS.region} {ADDRESS.postal}</p> },
 ];
 
 const hours = [
@@ -40,18 +47,22 @@ export default function ContactPage() {
         <div className="max-w-3xl mx-auto px-4 text-center relative">
           <SectionLabel>Reach Out</SectionLabel>
           <h1 className="text-5xl md:text-6xl font-black mb-6 text-white">
-            Contact Us
+            Contact Matthew
           </h1>
-          <p className="text-xl text-slate-300 leading-relaxed">
-            Have questions? We're here to help. Send us a message or reach out directly.
+          <p className="text-xl text-slate-300 leading-relaxed mb-8">
+            Call, text, email, or book a time. Matthew answers directly.
           </p>
+          <DirectContactActions />
+          <div className="mt-5 flex justify-center">
+            <SaveMatthewContact />
+          </div>
         </div>
       </section>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
 
         {/* ─── CONTACT CARDS ─── */}
-        <div className="grid lg:grid-cols-3 gap-6 mb-16">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
           {contactItems.map(({ icon: Icon, title, content }, i) => (
             <div key={i} className="rounded-2xl p-8 border border-white/10 text-center hover:border-blue-500/30 transition-all duration-300 group relative overflow-hidden"
               style={{ background: 'linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02))' }}>
@@ -73,8 +84,16 @@ export default function ContactPage() {
               <span className="font-semibold text-white">Matthew Anderson</span>
               <span className="text-slate-400"> · Founder &amp; Licensed Broker</span>
             </p>
-            <p className="text-xs text-slate-400">Email: <a href="mailto:matthew@lifehealthinc.org" className="text-slate-200 hover:text-white">matthew@lifehealthinc.org</a></p>
-            <p className="text-xs text-slate-400">Phone: <a href="tel:9545430853" className="text-slate-200 hover:text-white">(954) 543-0853</a></p>
+            <p className="text-xs text-slate-400">Email: <a href={`mailto:${MATTHEW_EMAIL}`} className="text-slate-200 hover:text-white">{MATTHEW_EMAIL}</a></p>
+            <p className="text-xs text-slate-400">Phone: <a href={PHONE_TEL} className="text-slate-200 hover:text-white">{PHONE_DISPLAY}</a></p>
+            <a
+              href={BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 mt-3 text-sm font-bold text-white hover:underline"
+            >
+              <Calendar className="w-4 h-4" /> Book a Call
+            </a>
           </div>
         </div>
 

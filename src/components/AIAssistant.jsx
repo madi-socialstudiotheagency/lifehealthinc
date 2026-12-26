@@ -4,6 +4,7 @@ import { X, Send, MessageCircle, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { sendChatTranscript } from '@/api/chatClient';
+import { PHONE_TEL } from '@/data/contact';
 
 const NAVY = '#081730';
 const BLUE = '#1A3586';
@@ -95,7 +96,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const nowLabel = () =>
   new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 
-export default function AIAssistant() {
+export default function AIAssistant({ hidden = false }) {
   const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([
@@ -223,12 +224,14 @@ Reply the way a warm, quick person texting would: one or two SHORT paragraphs se
     handleSendMessage(question);
   };
 
+  if (hidden) return null;
+
   return (
     <>
       {/* Floating Chat Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-[5.5rem] md:bottom-6 right-3 md:right-6 text-white rounded-full shadow-2xl focus:outline-none focus:ring-4 focus:ring-blue-500/40 transition-all hover:scale-105 z-50 w-11 h-11 md:w-14 md:h-14 md:p-4 flex items-center justify-center"
+        className="fixed bottom-[5.75rem] md:bottom-20 right-3 md:right-6 text-white rounded-full shadow-2xl focus:outline-none focus:ring-4 focus:ring-blue-500/40 transition-all hover:scale-105 z-50 w-11 h-11 md:w-14 md:h-14 md:p-4 flex items-center justify-center"
         style={{ background: NAVY }}
         aria-label={isOpen ? "Close chat" : "Chat with us"}
       >
@@ -237,7 +240,7 @@ Reply the way a warm, quick person texting would: one or two SHORT paragraphs se
 
       {/* Chat Modal */}
       {isOpen && (
-        <div className="fixed bottom-[8.5rem] md:bottom-24 right-3 md:right-6 w-[calc(100%-2rem)] sm:w-96 h-[65vh] md:h-[75vh] max-h-[560px] rounded-xl shadow-2xl z-50 border border-slate-200 flex flex-col overflow-hidden bg-white">
+        <div className="fixed bottom-[8.75rem] md:bottom-36 right-3 md:right-6 w-[calc(100%-2rem)] sm:w-96 h-[65vh] md:h-[75vh] max-h-[560px] rounded-xl shadow-2xl z-50 border border-slate-200 flex flex-col overflow-hidden bg-white">
           {/* Header */}
           <div className="flex justify-between items-center p-4 bg-white border-b" style={{ borderColor: '#E2E8F0' }}>
             <div className="flex items-center gap-2">
@@ -354,7 +357,7 @@ Reply the way a warm, quick person texting would: one or two SHORT paragraphs se
               variant="outline"
               className="text-xs"
               style={{ borderColor: BLUE, color: BLUE }}
-              onClick={() => window.location.href = 'tel:9545430853'}
+              onClick={() => window.location.href = PHONE_TEL}
             >
               Call now
             </Button>

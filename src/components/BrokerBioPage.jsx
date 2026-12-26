@@ -3,14 +3,18 @@ import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { base44 } from '@/api/base44Client';
 import { Button } from '@/components/ui/button';
-import { Phone, Mail, Calendar, ArrowRight, Shield, CheckCircle, Linkedin, Users, Loader2 } from 'lucide-react';
+import { Phone, Mail, Calendar, ArrowRight, Shield, CheckCircle, Linkedin, Users, Loader2, MessageSquare } from 'lucide-react';
+import SaveMatthewContact from '@/components/SaveMatthewContact';
+import { BOOKING_URL } from '@/data/contact';
 
 const DARK1 = '#081730';
 const DARK2 = '#1A3586';
 const DARK3 = '#3D6B9E';
 
 export default function BrokerBioPage({ broker }) {
-  const { name, title, npn, licenseNumber, licenseVerifyUrl, phone, phoneHref, email, image, objectPosition, bg, bio, bioExtended, specialties, quote, calendlyUrl: staticCalendlyUrl, linkedin } = broker;
+  const { name, title, npn, licenseNumber, licenseVerifyUrl, phone, phoneHref, email, image, objectPosition, bg, bio, bioExtended, specialties, quote, calendlyUrl: staticCalendlyUrl, bookingUrl, linkedin } = broker;
+  const bookHref = bookingUrl || staticCalendlyUrl || BOOKING_URL;
+  const smsHref = `sms:${String(phoneHref || phone || '').replace(/\D/g, '')}`;
   const firstName = name.split(' ')[0];
 
   // Dynamically fetch Calendly URL from Agent entity (falls back to static)
@@ -73,13 +77,25 @@ export default function BrokerBioPage({ broker }) {
                 <a href={phoneHref}>
                   <Button size="lg" className="font-bold rounded-xl"
                     style={{ background: 'linear-gradient(135deg, #1A3586, #3D6B9E)', color: '#FFFFFF' }}>
-                    <Phone className="w-4 h-4 mr-2" /> {phone}
+                    <Phone className="w-4 h-4 mr-2" /> Call {phone}
+                  </Button>
+                </a>
+                <a href={smsHref}>
+                  <Button variant="outline" size="lg" className="font-bold rounded-xl"
+                    style={{ borderColor: 'rgba(255,255,255,0.4)', color: '#FFFFFF', background: 'transparent' }}>
+                    <MessageSquare className="w-4 h-4 mr-2" /> Text {phone}
                   </Button>
                 </a>
                 <a href={`mailto:${email}`}>
                   <Button variant="outline" size="lg" className="font-bold rounded-xl"
                     style={{ borderColor: 'rgba(255,255,255,0.4)', color: '#FFFFFF', background: 'transparent' }}>
                     <Mail className="w-4 h-4 mr-2" /> Email {firstName}
+                  </Button>
+                </a>
+                <a href={bookHref} target="_blank" rel="noopener noreferrer">
+                  <Button variant="outline" size="lg" className="font-bold rounded-xl"
+                    style={{ borderColor: 'rgba(255,255,255,0.4)', color: '#FFFFFF', background: 'transparent' }}>
+                    <Calendar className="w-4 h-4 mr-2" /> Book a Call
                   </Button>
                 </a>
                 {linkedin && (
@@ -91,6 +107,11 @@ export default function BrokerBioPage({ broker }) {
                   </a>
                 )}
               </div>
+              {broker.slug === 'matthew-anderson' && (
+                <div className="mt-4 flex flex-wrap justify-center md:justify-start gap-3">
+                  <SaveMatthewContact variant="outline" />
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -127,11 +148,22 @@ export default function BrokerBioPage({ broker }) {
                 <h3 className="font-black text-sm uppercase tracking-widest mb-4" style={{ color: DARK2 }}>Contact {firstName}</h3>
                 <div className="space-y-3 text-sm">
                   <a href={phoneHref} className="flex items-center gap-3 text-slate-600 hover:text-blue-700 transition-colors">
-                    <Phone className="w-4 h-4" style={{ color: DARK3 }} /> {phone}
+                    <Phone className="w-4 h-4" style={{ color: DARK3 }} /> Call {phone}
+                  </a>
+                  <a href={smsHref} className="flex items-center gap-3 text-slate-600 hover:text-blue-700 transition-colors">
+                    <MessageSquare className="w-4 h-4" style={{ color: DARK3 }} /> Text {phone}
                   </a>
                   <a href={`mailto:${email}`} className="flex items-center gap-3 text-slate-600 hover:text-blue-700 transition-colors">
                     <Mail className="w-4 h-4" style={{ color: DARK3 }} /> {email}
                   </a>
+                  <a href={bookHref} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-slate-600 hover:text-blue-700 transition-colors">
+                    <Calendar className="w-4 h-4" style={{ color: DARK3 }} /> Book a Call
+                  </a>
+                  {broker.slug === 'matthew-anderson' && (
+                    <div className="pt-2">
+                      <SaveMatthewContact style={{ background: DARK2, color: '#FFFFFF' }} />
+                    </div>
+                  )}
                   {licenseVerifyUrl && (
                     <a href={licenseVerifyUrl} target="_blank" rel="noopener noreferrer"
                       className="flex items-center gap-3 text-slate-600 hover:text-blue-700 transition-colors">
