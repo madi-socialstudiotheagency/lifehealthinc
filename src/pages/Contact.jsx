@@ -1,31 +1,7 @@
-import { Phone, Mail, MapPin, Clock, MessageSquare, Calendar } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, MessageSquare, Calendar, Download } from "lucide-react";
 import ContactForm from "../components/ContactForm";
-import DirectContactActions from "../components/DirectContactActions";
 import SaveMatthewContact from "../components/SaveMatthewContact";
-import {
-  PHONE_DISPLAY, PHONE_TEL, PHONE_SMS, MATTHEW_EMAIL, BOOKING_URL, ADDRESS,
-} from "@/data/contact";
-
-const GOLD = '#FFFFFF';
-const DARK1 = '#081730';
-const DARK2 = '#1A3586';
-const DARK3 = '#3D6B9E';
-
-const SectionLabel = ({ children }) => (
-  <div className="flex items-center justify-center gap-3 mb-4">
-    <div className="h-px w-8 rounded-full" style={{ background: `linear-gradient(90deg, transparent, ${GOLD})` }} />
-    <span className="text-xs font-bold uppercase tracking-widest" style={{ color: GOLD }}>{children}</span>
-    <div className="h-px w-8 rounded-full" style={{ background: `linear-gradient(90deg, ${GOLD}, transparent)` }} />
-  </div>
-);
-
-const contactItems = [
-  { icon: Phone, title: 'Call', content: <a href={PHONE_TEL} className="text-slate-300 hover:text-white transition-colors font-semibold">{PHONE_DISPLAY}</a> },
-  { icon: MessageSquare, title: 'Text', content: <a href={PHONE_SMS} className="text-slate-300 hover:text-white transition-colors font-semibold">{PHONE_DISPLAY}</a> },
-  { icon: Mail, title: 'Email', content: <a href={`mailto:${MATTHEW_EMAIL}`} className="text-slate-300 hover:text-white transition-colors font-semibold">{MATTHEW_EMAIL}</a> },
-  { icon: Calendar, title: 'Book a Call', content: <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="text-slate-300 hover:text-white transition-colors font-semibold">Pick a time with Matthew</a> },
-  { icon: MapPin, title: 'Address', content: <p className="text-slate-300 text-sm leading-relaxed">{ADDRESS.street}<br />{ADDRESS.city}, {ADDRESS.region} {ADDRESS.postal}</p> },
-];
+import { NAVY, BLUE, PAPER, HAIRLINE, SLATE, BRASS, PORTRAIT, BOOKING_URL } from "@/lib/brand";
 
 const hours = [
   { day: 'Monday – Friday', time: '9:00 AM – 6:00 PM EST' },
@@ -33,92 +9,99 @@ const hours = [
   { day: 'Sunday', time: 'Closed' },
 ];
 
+const actions = [
+  { label: 'Call', value: '(954) 543-0853', href: 'tel:9545430853', icon: Phone },
+  { label: 'Text', value: '(954) 543-0853', href: 'sms:9545430853', icon: MessageSquare },
+  { label: 'Email', value: 'matthew@lifehealthinc.org', href: 'mailto:matthew@lifehealthinc.org', icon: Mail },
+  { label: 'Book a call', value: 'Open Matthew\'s calendar', href: BOOKING_URL, icon: Calendar, external: true },
+];
+
 export default function ContactPage() {
   return (
-    <div className="min-h-screen" style={{ background: `linear-gradient(180deg, ${DARK1} 0%, ${DARK2} 50%, ${DARK3} 100%)` }}>
-      
-      {/* ─── HERO ─── */}
-      <section className="relative py-24 overflow-hidden text-white">
-        <div className="absolute inset-0 pointer-events-none"
-          style={{ backgroundImage: `linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)`, backgroundSize: '60px 60px' }} />
-        <div className="absolute top-0 left-1/3 w-[500px] h-[500px] rounded-full pointer-events-none" style={{ background: `radial-gradient(circle, ${GOLD}0D, transparent 70%)`, transform: 'translateY(-30%)' }} />
-        <div className="absolute bottom-0 left-0 right-0 h-16 pointer-events-none" style={{ background: `linear-gradient(transparent, ${DARK2})` }} />
-
-        <div className="max-w-3xl mx-auto px-4 text-center relative">
-          <SectionLabel>Reach Out</SectionLabel>
-          <h1 className="text-5xl md:text-6xl font-black mb-6 text-white">
-            Contact Matthew
+    <div className="min-h-screen" style={{ background: PAPER }}>
+      <section className="border-b" style={{ background: PAPER, borderColor: HAIRLINE }}>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+          <p className="section-kicker">Private advisor</p>
+          <h1 className="text-4xl md:text-5xl font-medium mb-3" style={{ color: NAVY }}>
+            Speak with Matthew
           </h1>
-          <p className="text-xl text-slate-300 leading-relaxed mb-8">
-            Call, text, email, or book a time. Matthew answers directly.
+          <p className="text-base md:text-lg max-w-2xl leading-relaxed" style={{ color: SLATE }}>
+            Call, text, or write directly. If you prefer a set time, book a call. A message through the form reaches the same desk.
           </p>
-          <DirectContactActions />
-          <div className="mt-5 flex justify-center">
-            <SaveMatthewContact />
-          </div>
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
+        <div className="grid lg:grid-cols-12 gap-8 items-start">
+          <aside className="lg:col-span-5 bg-white border" style={{ borderColor: HAIRLINE }}>
+            <div className="p-3">
+              <img
+                src={PORTRAIT}
+                alt="Matthew Anderson, Founder and Licensed Broker"
+                className="w-full aspect-[4/5] object-cover object-top"
+              />
+            </div>
+            <div className="px-6 pb-6">
+              <p className="font-display text-2xl font-medium" style={{ color: NAVY }}>Matthew Anderson</p>
+              <p className="text-xs uppercase tracking-[0.14em] mt-1 mb-5" style={{ color: BRASS }}>
+                Founder & Licensed Broker · NPN 20770864
+              </p>
 
-        {/* ─── CONTACT CARDS ─── */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
-          {contactItems.map(({ icon: Icon, title, content }, i) => (
-            <div key={i} className="rounded-2xl p-8 border border-white/10 text-center hover:border-blue-500/30 transition-all duration-300 group relative overflow-hidden"
-              style={{ background: 'linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02))' }}>
-              <div className="absolute top-0 left-0 right-0 h-0.5 rounded-t-2xl opacity-0 group-hover:opacity-100 transition-opacity" style={{ background: `linear-gradient(90deg, ${GOLD}00, ${GOLD}, ${GOLD}00)` }} />
-              <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform"
-                style={{ background: `linear-gradient(135deg, #1A3586, #3D6B9E)` }}>
-                <Icon className="w-7 h-7 text-white" />
+              <div className="divide-y" style={{ borderColor: HAIRLINE }}>
+                {actions.map(({ label, value, href, icon: Icon, external }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    className="flex items-center gap-3 py-3 hover:opacity-80"
+                  >
+                    <Icon className="w-4 h-4 flex-shrink-0" style={{ color: BLUE }} />
+                    <span className="min-w-0">
+                      <span className="block text-[11px] uppercase tracking-[0.14em]" style={{ color: SLATE }}>{label}</span>
+                      <span className="block text-sm font-semibold" style={{ color: NAVY }}>{value}</span>
+                    </span>
+                  </a>
+                ))}
+                <a href="/matthew-anderson.vcf" download="Matthew-Anderson-LifeHealthInc.vcf" className="flex items-center gap-3 py-3 hover:opacity-80">
+                  <Download className="w-4 h-4 flex-shrink-0" style={{ color: BLUE }} />
+                  <span>
+                    <span className="block text-[11px] uppercase tracking-[0.14em]" style={{ color: SLATE }}>Save contact</span>
+                    <span className="block text-sm font-semibold" style={{ color: NAVY }}>Download vCard</span>
+                  </span>
+                </a>
               </div>
-              <h3 className="font-black text-lg mb-3 text-white">{title}</h3>
-              {content}
-            </div>
-          ))}
-        </div>
+              <div className="mt-5">
+                <SaveMatthewContact
+                  className="w-full rounded-md"
+                  style={{ background: NAVY, color: '#FFFFFF' }}
+                />
+              </div>
 
-        {/* ─── BROKER CONTACT ─── */}
-        <div className="max-w-2xl mx-auto mb-12">
-          <div className="p-4 rounded-lg bg-white/5 border border-white/10 text-center">
-            <p className="text-sm text-slate-300 mb-2">
-              <span className="font-semibold text-white">Matthew Anderson</span>
-              <span className="text-slate-400"> · Founder &amp; Licensed Broker</span>
-            </p>
-            <p className="text-xs text-slate-400">Email: <a href={`mailto:${MATTHEW_EMAIL}`} className="text-slate-200 hover:text-white">{MATTHEW_EMAIL}</a></p>
-            <p className="text-xs text-slate-400">Phone: <a href={PHONE_TEL} className="text-slate-200 hover:text-white">{PHONE_DISPLAY}</a></p>
-            <a
-              href={BOOKING_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 mt-3 text-sm font-bold text-white hover:underline"
-            >
-              <Calendar className="w-4 h-4" /> Book a Call
-            </a>
-          </div>
-        </div>
-
-        {/* ─── CONTACT FORM ─── */}
-        <div className="max-w-3xl mx-auto mb-16">
-          <ContactForm variant="embedded" />
-        </div>
-
-        {/* ─── HOURS ─── */}
-        <div className="max-w-md mx-auto">
-          <div className="rounded-2xl p-8 border border-white/10 text-center"
-            style={{ background: 'linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02))' }}>
-            <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-5"
-              style={{ background: `linear-gradient(135deg, #1A3586, #3D6B9E)` }}>
-              <Clock className="w-7 h-7 text-white" />
-            </div>
-            <h3 className="font-black text-lg mb-5 text-white">Business Hours</h3>
-            <div className="space-y-3">
-              {hours.map(({ day, time }) => (
-                <div key={day} className="flex justify-between items-center text-sm px-2">
-                  <span className="text-slate-400">{day}</span>
-                  <span className="text-white font-semibold">{time}</span>
+              <div className="mt-6 pt-5 border-t" style={{ borderColor: HAIRLINE }}>
+                <div className="flex items-start gap-3 mb-4">
+                  <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: BLUE }} />
+                  <p className="text-sm leading-relaxed" style={{ color: SLATE }}>
+                    18245 Paulson Dr Ste VP-2, #508<br />
+                    Port Charlotte, FL 33954
+                  </p>
                 </div>
-              ))}
+                <div className="flex items-start gap-3">
+                  <Clock className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: BLUE }} />
+                  <div className="w-full space-y-1.5">
+                    {hours.map(({ day, time }) => (
+                      <div key={day} className="flex justify-between gap-4 text-sm">
+                        <span style={{ color: SLATE }}>{day}</span>
+                        <span className="font-medium tabular" style={{ color: NAVY }}>{time}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
             </div>
+          </aside>
+
+          <div className="lg:col-span-7">
+            <ContactForm variant="concierge" />
           </div>
         </div>
       </div>

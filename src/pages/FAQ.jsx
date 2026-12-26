@@ -114,7 +114,7 @@ export default function FAQPage() {
                 <div className="text-center mt-16">
                     <h2 className="text-2xl font-bold mb-4">Still have questions?</h2>
                     <p className="text-slate-600 mb-6">Connect with a licensed broker to get clear answers.</p>
-                    <Button asChild size="lg" style={{background: 'linear-gradient(135deg, #1A3586, #3D6B9E)', color: '#FFFFFF'}}>
+                    <Button asChild size="lg" style={{background: '#0C2340', color: '#FFFFFF'}}>
                         <Link to={createPageUrl("Book")}>
                             Speak With a Broker
                         </Link>

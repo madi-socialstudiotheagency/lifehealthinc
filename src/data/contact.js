@@ -23,10 +23,10 @@ export const CALENDAR_EMBED_URL =
   'https://calendar.google.com/calendar/appointments/schedules/AcZssZ3HIQfT_n-IUvWsq-YGM6Ye1vljt7UGNqADlat84Pe75ILLNMjH1jVU2gy0oFG05tATaVTAwN67?gv=true';
 
 export const ADDRESS = {
-  street: '697 N Miami Ave',
-  city: 'Miami',
+  street: '18245 Paulson Dr Ste VP-2, #508',
+  city: 'Port Charlotte',
   region: 'FL',
-  postal: '33136',
+  postal: '33954',
   country: 'USA',
 };
 export const ADDRESS_LINE = `${ADDRESS.street}, ${ADDRESS.city}, ${ADDRESS.region} ${ADDRESS.postal}`;

@@ -68,12 +68,10 @@ export default function ContactForm({ variant = 'default' }) {
         status: 'new'
       };
 
-      const result = await handleLeadSubmission(leadData);
-      if (!result.success) {
-        setErrors({ submit: result.error || 'Failed to submit form. Please try again or call us directly.' });
-        return;
-      }
+      // Use unified submission handler (saves to Base44 + syncs to GHL)
+      await handleLeadSubmission(leadData);
 
+      // Also send direct webhook as backup
       submitLeadToGHL(leadData);
 
       // Success!
@@ -107,10 +105,10 @@ export default function ContactForm({ variant = 'default' }) {
           <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-green-100 flex items-center justify-center">
             <CheckCircle className="w-10 h-10 text-green-600" />
           </div>
-          <h3 className="text-2xl font-bold mb-2" style={{ color: variant === 'embedded' ? '#FFFFFF' : '#1C1B30' }}>
+          <h3 className="text-2xl font-medium mb-2" style={{ color: variant === 'embedded' ? '#FFFFFF' : '#0C2340' }}>
             Message Sent!
           </h3>
-          <p style={{ color: variant === 'embedded' ? '#F4F6FA' : '#64748b' }}>
+          <p style={{ color: variant === 'embedded' ? '#F4F6FA' : '#334155' }}>
             Thank you for contacting us. We'll get back to you within 24 hours.
           </p>
         </CardContent>
@@ -118,18 +116,20 @@ export default function ContactForm({ variant = 'default' }) {
     );
   }
 
+  const concierge = variant === 'concierge';
+
   return (
-    <Card className={variant === 'embedded' ? 'bg-white/10 border-white/20' : ''}>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2" style={{ color: variant === 'embedded' ? '#FFFFFF' : '#1C1B30' }}>
+    <Card className={variant === 'embedded' ? 'bg-white/10 border-white/20' : concierge ? 'border-[#E2DFD7] shadow-none' : ''}>
+      <CardHeader className={concierge ? 'p-6 pb-3' : ''}>
+        <CardTitle className="flex items-center gap-2 font-display font-medium text-2xl" style={{ color: variant === 'embedded' ? '#FFFFFF' : '#0C2340' }}>
           <Mail className="w-5 h-5" />
-          Send Us a Message
+          Send a message
         </CardTitle>
       </CardHeader>
-      <CardContent>
-        <form onSubmit={handleSubmit} className="space-y-6">
+      <CardContent className={concierge ? 'p-6 pt-0' : ''}>
+        <form onSubmit={handleSubmit} className={concierge ? 'space-y-4' : 'space-y-6'}>
           <FormGuardFields idPrefix="contact" />
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className={`grid md:grid-cols-2 ${concierge ? 'gap-4' : 'gap-6'}`}>
             <div className="space-y-2">
               <Label htmlFor="firstName" style={{ color: variant === 'embedded' ? '#F4F6FA' : '#334155' }}>
                 First Name *
@@ -194,7 +194,7 @@ export default function ContactForm({ variant = 'default' }) {
             </Label>
             <Textarea
               id="message"
-              rows={6}
+              rows={concierge ? 4 : 6}
               value={formData.message}
               onChange={(e) => handleChange('message', e.target.value)}
               placeholder="Tell us more about your inquiry..."
@@ -204,7 +204,7 @@ export default function ContactForm({ variant = 'default' }) {
             {errors.message && <p className="text-sm text-red-600">{errors.message}</p>}
           </div>
 
-          <div className="space-y-3 bg-gray-50 rounded-lg p-4">
+          <div className={`space-y-3 rounded-md p-3 ${concierge ? 'bg-[#F8F6F1]' : 'bg-gray-50'}`}>
             <div className="flex items-start gap-3">
               <Checkbox
                 id="consent"
@@ -219,11 +219,11 @@ export default function ContactForm({ variant = 'default' }) {
                 style={{ color: variant === 'embedded' ? '#F4F6FA' : '#334155' }}
               >
                 I agree to be contacted by LifeHealthInc regarding my inquiry via phone and email. Consent is not a condition of service. See our{' '}
-                <Link to={createPageUrl("Privacy")} className="underline hover:opacity-80" style={{ color: '#60A5FA' }}>
+                <Link to={createPageUrl("Privacy")} className="underline hover:opacity-80" style={{ color: '#0F4C81' }}>
                   Privacy Policy
                 </Link>
                 {' '}and{' '}
-                <Link to={createPageUrl("Terms")} className="underline hover:opacity-80" style={{ color: '#60A5FA' }}>
+                <Link to={createPageUrl("Terms")} className="underline hover:opacity-80" style={{ color: '#0F4C81' }}>
                   Terms & Conditions
                 </Link>
                 . *
@@ -238,7 +238,7 @@ export default function ContactForm({ variant = 'default' }) {
             disabled={isSubmitting}
             className="w-full"
             size="lg"
-            style={{ background: 'linear-gradient(135deg, #1A3586, #3D6B9E)', color: '#FFFFFF' }}
+            style={{ background: '#0F4C81', color: '#FFFFFF' }}
           >
             {isSubmitting ? (
               <>

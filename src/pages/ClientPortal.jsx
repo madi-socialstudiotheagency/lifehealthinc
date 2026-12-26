@@ -6,9 +6,9 @@ import PolicyGrid from '@/components/portal/PolicyGrid';
 import BrokerCard from '@/components/portal/BrokerCard';
 import DocumentUpload from '@/components/portal/DocumentUpload';
 
-const DARK1 = '#081730';
-const DARK2 = '#1A3586';
-const DARK3 = '#3D6B9E';
+const DARK1 = '#0C2340';
+const DARK2 = '#0F4C81';
+const DARK3 = '#0F4C81';
 
 export default function ClientPortal() {
   const [user, setUser] = useState(null);
@@ -82,7 +82,7 @@ export default function ClientPortal() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-lg flex items-center justify-center"
-              style={{ background: `linear-gradient(135deg, ${DARK1}, ${DARK2})` }}>
+              style={{ background: DARK1 }}>
               <Shield className="w-4 h-4 text-white" />
             </div>
             <span className="font-black text-sm" style={{ color: DARK1 }}>LifeHealthInc</span>
@@ -177,7 +177,7 @@ export default function ClientPortal() {
 
             {/* Need help */}
             <div className="rounded-2xl p-6 text-white"
-              style={{ background: `linear-gradient(135deg, ${DARK1}, ${DARK2})` }}>
+              style={{ background: DARK1 }}>
               <p className="font-black mb-1">Need Help?</p>
               <p className="text-sm text-slate-300 mb-4">Our team is always available to assist with your coverage.</p>
               <a href="tel:9545430853"

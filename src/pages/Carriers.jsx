@@ -2,9 +2,9 @@ import { Link } from 'react-router-dom';
 import { ShieldCheck, Scale, UserCheck } from 'lucide-react';
 import { CARRIER_DISCLAIMER, HEALTH_CARRIERS, LIFE_CARRIERS, logoFor } from '@/data/carriers';
 
-const NAVY = '#081730';
-const BLUE = '#1A3586';
-const SKY = '#3D6B9E';
+const NAVY = '#0C2340';
+const BLUE = '#0F4C81';
+const SKY = '#0F4C81';
 
 const Grid = ({ title, items }) => (
   <section className="mb-12">
@@ -41,7 +41,7 @@ const points = [
 
 export default function Carriers() {
   return (
-    <div className="min-h-screen" style={{ background: `linear-gradient(180deg, ${NAVY} 0%, ${BLUE} 60%, ${SKY} 100%)` }}>
+    <div className="min-h-screen" style={{ background: NAVY }}>
       <div className="max-w-5xl mx-auto px-4 py-16">
         <p className="text-xs font-bold uppercase tracking-widest text-blue-200 text-center mb-3">Our carriers</p>
         <h1 className="text-4xl md:text-5xl font-black text-white text-center mb-4">Pick a carrier and apply online</h1>

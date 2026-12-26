@@ -13,8 +13,8 @@ import {
   ADDRESS_LINE,
 } from '@/data/contact';
 
-const DARK1 = '#081730';
-const DARK2 = '#1A3586';
+const DARK1 = '#0C2340';
+const DARK2 = '#0F4C81';
 
 export default function ConnectPage() {
   const rows = [

@@ -28,7 +28,7 @@ function render(messages, sourceUrl) {
   const html =
     '<div style="background:#f3f5f9;padding:24px 12px;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Helvetica,Arial,sans-serif">' +
     '<table role="presentation" width="100%" style="max-width:640px;margin:0 auto;background:#ffffff;border-radius:12px;overflow:hidden">' +
-    '<tr><td style="background:#081730;padding:20px 26px"><div style="color:#ffffff;font-size:18px;font-weight:800">Website chat</div>' +
+    '<tr><td style="background:#0C2340;padding:20px 26px"><div style="color:#ffffff;font-size:18px;font-weight:800">Website chat</div>' +
     '<div style="color:#9db4e0;font-size:12px;margin-top:2px">' + esc(sourceUrl) + '</div></td></tr>' +
     '<tr><td style="padding:0"><table role="presentation" width="100%" style="border-collapse:collapse">' + rows + '</table></td></tr>' +
     '</table></div>';

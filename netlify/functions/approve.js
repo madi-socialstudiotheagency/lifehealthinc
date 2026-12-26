@@ -62,10 +62,10 @@ const page = (body, status = 200) => ({
   body:
     '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>LifeHealthInc approval</title>' +
     '<style>body{margin:0;background:#f3f5f9;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif;color:#0b1a33}' +
-    '.card{max-width:720px;margin:24px auto;background:#fff;border-radius:14px;overflow:hidden}.hd{background:#081730;color:#fff;padding:18px 22px;font-weight:800}' +
+    '.card{max-width:720px;margin:24px auto;background:#fff;border-radius:14px;overflow:hidden}.hd{background:#0C2340;color:#fff;padding:18px 22px;font-weight:800}' +
     '.bd{padding:22px}label{display:block;font-size:13px;font-weight:600;margin:14px 0 4px}input,select,textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px}' +
     'pre{white-space:pre-wrap;font-family:inherit;font-size:14px;line-height:1.55;background:#f3f5f9;border-radius:10px;padding:14px;margin:8px 0 0}.sec{background:#fff7e6;border:1px solid #f5c26b;border-radius:10px;padding:12px 14px;margin:16px 0}.sec td{padding:4px 8px;font-size:15px}details{margin-top:18px}summary{font-weight:700;cursor:pointer}' +
-    'button{width:100%;margin-top:20px;padding:15px;border:0;border-radius:12px;background:#1A3586;color:#fff;font-size:16px;font-weight:700}.m{color:#5b6b85;font-size:13px}</style></head><body><div class="card"><div class="hd">LifeHealthInc</div><div class="bd">' +
+    'button{width:100%;margin-top:20px;padding:15px;border:0;border-radius:12px;background:#0F4C81;color:#fff;font-size:16px;font-weight:700}.m{color:#5b6b85;font-size:13px}</style></head><body><div class="card"><div class="hd">LifeHealthInc</div><div class="bd">' +
     body +
     '</div></div></body></html>',
 });
@@ -86,12 +86,12 @@ function applicantEmail(rec, o) {
   const money = o.amount ? '$' + Number(o.amount).toFixed(2).replace(/\.00$/, '') + '/month' : '';
   const shell = (title, inner) =>
     '<div style="background:#f3f5f9;padding:24px 12px;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Helvetica,Arial,sans-serif"><table role="presentation" width="100%" style="max-width:600px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden">' +
-    '<tr><td style="background:#081730;padding:22px 28px"><div style="color:#fff;font-size:20px;font-weight:800">LifeHealthInc</div></td></tr>' +
-    '<tr><td style="padding:28px;color:#0b1a33"><h1 style="margin:0 0 12px;font-size:22px;color:#081730">' + title + '</h1>' + inner + '</td></tr>' +
-    '<tr><td style="background:#f3f5f9;padding:16px 28px;color:#6b7a94;font-size:11px;line-height:1.5">LifeHealthInc, 697 N Miami Ave, Miami, FL 33136. Reference ' + esc(rec.ref) + '. Final premium and coverage are set by the carrier and confirmed in your policy documents.</td></tr></table></div>';
+    '<tr><td style="background:#0C2340;padding:22px 28px"><div style="color:#fff;font-size:20px;font-weight:800">LifeHealthInc</div></td></tr>' +
+    '<tr><td style="padding:28px;color:#0b1a33"><h1 style="margin:0 0 12px;font-size:22px;color:#0C2340">' + title + '</h1>' + inner + '</td></tr>' +
+    '<tr><td style="background:#f3f5f9;padding:16px 28px;color:#6b7a94;font-size:11px;line-height:1.5">LifeHealthInc, 18245 Paulson Dr Ste VP-2 #508, Port Charlotte, FL 33954. Reference ' + esc(rec.ref) + '. Final premium and coverage are set by the carrier and confirmed in your policy documents.</td></tr></table></div>';
   if (o.outcome === 'approved') {
     const btn = o.payLink
-      ? '<p style="margin:20px 0"><a href="' + esc(o.payLink) + '" style="display:inline-block;background:#1A3586;color:#fff;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:10px">Continue to secure payment</a></p><p style="font-size:13px;color:#5b6b85">This opens the carrier\'s own secure page. We will never ask for card or bank details by email.</p>'
+      ? '<p style="margin:20px 0"><a href="' + esc(o.payLink) + '" style="display:inline-block;background:#0F4C81;color:#fff;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:10px">Continue to secure payment</a></p><p style="font-size:13px;color:#5b6b85">This opens the carrier\'s own secure page. We will never ask for card or bank details by email.</p>'
       : '<p>Matthew will send your secure payment link shortly.</p>';
     return {
       subject: "You're approved" + (money ? ': ' + money : '') + ' (' + rec.ref + ')',

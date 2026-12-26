@@ -1,9 +1,8 @@
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, Phone } from 'lucide-react';
 import { applyFor } from '@/data/productApply';
-import { PHONE_TEL, PHONE_DISPLAY } from '@/data/contact';
 
-const BLUE = '#1A3586';
+const BLUE = '#0F4C81';
 
 // Sticky bottom bar on phones: one tap into the right online application for
 // the page the visitor is on. Hidden on the application pages themselves.
@@ -15,18 +14,18 @@ export default function MobileApplyBar({ currentPageName }) {
   return (
     <div
       className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 px-3 pt-2.5 flex gap-2"
-      style={{ paddingBottom: 'calc(0.625rem + env(safe-area-inset-bottom))', boxShadow: '0 -4px 16px rgba(8,23,48,0.08)' }}
+      style={{ paddingBottom: 'calc(0.625rem + env(safe-area-inset-bottom))', boxShadow: '0 -4px 16px rgba(12,35,64,0.08)' }}
     >
       <a
-        href={PHONE_TEL}
-        className="flex items-center justify-center rounded-xl w-12 border border-slate-200"
-        aria-label={`Call ${PHONE_DISPLAY}`}
+        href="tel:9545430853"
+        className="flex items-center justify-center rounded-md w-12 border border-slate-200"
+        aria-label="Call (954) 543-0853"
       >
         <Phone className="w-5 h-5" style={{ color: BLUE }} />
       </a>
       <Link
         to={to}
-        className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl py-3 font-bold text-white"
+        className="flex-1 inline-flex items-center justify-center gap-2 rounded-md py-3 font-semibold text-white"
         style={{ background: BLUE }}
       >
         Apply online, no call needed <ArrowRight className="w-4 h-4" />

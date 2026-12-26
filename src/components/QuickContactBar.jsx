@@ -26,9 +26,9 @@ export default function QuickContactBar({ hidden = false }) {
       <nav
         className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-white/10"
         style={{
-          background: 'linear-gradient(135deg, #081730 0%, #1A3586 100%)',
+          background: 'linear-gradient(135deg, #0C2340 0%, #0F4C81 100%)',
           paddingBottom: 'env(safe-area-inset-bottom)',
-          boxShadow: '0 -8px 24px rgba(8,23,48,0.28)',
+          boxShadow: '0 -8px 24px rgba(12,35,64,0.28)',
         }}
         aria-label="Quick contact"
       >
@@ -52,8 +52,8 @@ export default function QuickContactBar({ hidden = false }) {
       <nav
         className="hidden md:flex fixed bottom-5 left-6 z-40 items-center gap-1 rounded-full px-1.5 py-1.5"
         style={{
-          background: 'linear-gradient(135deg, #081730 0%, #1A3586 100%)',
-          boxShadow: '0 10px 30px rgba(8,23,48,0.28)',
+          background: 'linear-gradient(135deg, #0C2340 0%, #0F4C81 100%)',
+          boxShadow: '0 10px 30px rgba(12,35,64,0.28)',
           border: '1px solid rgba(255,255,255,0.12)',
         }}
         aria-label="Quick contact"

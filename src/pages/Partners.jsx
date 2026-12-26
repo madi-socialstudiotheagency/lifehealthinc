@@ -4,9 +4,9 @@ import { createPageUrl } from '@/utils';
 import { Handshake, TrendingUp, Gavel, Home, Calculator, Briefcase, Linkedin, CheckCircle, ChevronRight } from 'lucide-react';
 
 const GOLD = '#FFFFFF';
-const DARK1 = '#081730';
-const DARK2 = '#1A3586';
-const DARK3 = '#3D6B9E';
+const DARK1 = '#0C2340';
+const DARK2 = '#0F4C81';
+const DARK3 = '#0F4C81';
 
 const SectionLabel = ({ children }) => (
   <div className="flex items-center justify-center gap-3 mb-4">
@@ -44,24 +44,24 @@ const howItWorksSteps = [
 
 export default function PartnersPage() {
   return (
-    <div className="min-h-screen" style={{ background: `linear-gradient(180deg, ${DARK1} 0%, ${DARK2} 50%, ${DARK3} 100%)` }}>
+    <div className="min-h-screen" style={{ background: DARK1 }}>
 
       {/* ─── HERO ─── */}
       <section className="relative py-28 overflow-hidden text-white">
         <div className="absolute inset-0 pointer-events-none"
-          style={{ backgroundImage: `linear-gradient(rgba(242,201,76,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(242,201,76,0.04) 1px, transparent 1px)`, backgroundSize: '60px 60px' }} />
+          style={{ backgroundImage: `linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)`, backgroundSize: '60px 60px' }} />
         <div className="absolute top-0 left-1/3 w-[600px] h-[600px] rounded-full pointer-events-none" style={{ background: `radial-gradient(circle, ${GOLD}0D, transparent 70%)`, transform: 'translateY(-30%)' }} />
         <div className="absolute bottom-0 left-0 right-0 h-16 pointer-events-none" style={{ background: `linear-gradient(transparent, ${DARK2})` }} />
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
           <div className="w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-8"
-            style={{ background: `linear-gradient(135deg, #1A3586, #3D6B9E)` }}>
+            style={{ background: `#0C2340` }}>
             <Handshake className="w-10 h-10 text-white" />
           </div>
           <SectionLabel>Partnerships</SectionLabel>
           <h1 className="text-5xl md:text-7xl font-black mb-6 mt-2 leading-tight">
             Become a<br />
-            <span style={{ color: '#60A5FA' }}>
+            <span style={{ color: '#0F4C81' }}>
               Partner
             </span>
           </h1>
@@ -69,7 +69,7 @@ export default function PartnersPage() {
             Work with LifeHealthInc to grow your practice and better serve your clients.
           </p>
           <Button asChild size="lg" className="font-black rounded-full px-12 py-7 hover:scale-105 transition-all shadow-2xl"
-            style={{ background: `linear-gradient(135deg, #1A3586, #3D6B9E)`, color: '#FFFFFF' }}>
+            style={{ background: `#0C2340`, color: '#FFFFFF' }}>
             <Link to={createPageUrl("PartnerForm")}>Apply Now <ChevronRight className="w-5 h-5 ml-1" /></Link>
           </Button>
         </div>
@@ -112,9 +112,9 @@ export default function PartnersPage() {
       <GoldDivider />
 
       {/* ─── HOW IT WORKS ─── */}
-      <section className="py-24 relative overflow-hidden" style={{ background: `linear-gradient(135deg, ${DARK1}, ${DARK2})` }}>
+      <section className="py-24 relative overflow-hidden" style={{ background: DARK1 }}>
         <div className="absolute inset-0 pointer-events-none"
-          style={{ backgroundImage: `linear-gradient(rgba(242,201,76,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(242,201,76,0.03) 1px, transparent 1px)`, backgroundSize: '40px 40px' }} />
+          style={{ backgroundImage: `linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)`, backgroundSize: '40px 40px' }} />
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="text-center mb-16">
             <SectionLabel>The Process</SectionLabel>
@@ -128,7 +128,7 @@ export default function PartnersPage() {
                 <div className="absolute top-0 left-0 right-0 h-1 rounded-t-2xl" style={{ background: `linear-gradient(90deg, ${GOLD}00, ${GOLD}, ${GOLD}00)` }} />
                 <div className="absolute top-4 right-5 text-5xl font-black opacity-8 select-none" style={{ color: GOLD }}>{number}</div>
                 <div className="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-5 font-black text-lg"
-                  style={{ background: `linear-gradient(135deg, #1A3586, #3D6B9E)`, color: '#FFFFFF' }}>
+                  style={{ background: `#0C2340`, color: '#FFFFFF' }}>
                   {i + 1}
                 </div>
                 <h3 className="font-black text-lg mb-3 text-white">{title}</h3>
@@ -145,13 +145,13 @@ export default function PartnersPage() {
       <section className="py-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="rounded-2xl p-10 md:p-16 border text-center relative overflow-hidden"
-            style={{ borderColor: `rgba(255,255,255,0.2)`, background: `linear-gradient(135deg, rgba(26,53,134,0.3), rgba(61,107,158,0.3))` }}>
+            style={{ borderColor: `rgba(255,255,255,0.2)`, background: `linear-gradient(135deg, rgba(15,76,129,0.22), rgba(15,76,129,0.22))` }}>
             <div className="absolute top-0 left-0 right-0 h-1 rounded-t-2xl" style={{ background: `linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent)` }} />
             <h2 className="text-3xl md:text-4xl font-black mb-4 text-white">Let's Talk Partnerships</h2>
             <p className="text-slate-400 mb-10 max-w-lg mx-auto">Ready to create mutual success? Apply now to start the conversation.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <Button asChild size="lg" className="font-black rounded-full px-10 py-6 hover:scale-105 transition-all shadow-xl"
-                style={{ background: `linear-gradient(135deg, #1A3586, #3D6B9E)`, color: '#FFFFFF' }}>
+                style={{ background: `#0C2340`, color: '#FFFFFF' }}>
                 <Link to={createPageUrl("PartnerForm")}>Apply Now <ChevronRight className="w-5 h-5 ml-1" /></Link>
               </Button>
               <a href="https://www.linkedin.com/in/matthew-anderson-797939296/" target="_blank" rel="noopener noreferrer"

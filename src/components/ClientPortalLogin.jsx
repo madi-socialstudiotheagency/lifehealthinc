@@ -4,8 +4,8 @@ import { Input } from '@/components/ui/input';
 import { base44 } from '@/api/base44Client';
 import { AlertCircle, Loader } from 'lucide-react';
 
-const DARK1 = '#081730';
-const DARK2 = '#1A3586';
+const DARK1 = '#0C2340';
+const DARK2 = '#0F4C81';
 
 export default function ClientPortalLogin({ onLoginSuccess }) {
   const [email, setEmail] = useState('');
@@ -41,7 +41,7 @@ export default function ClientPortalLogin({ onLoginSuccess }) {
 
   return (
     <div className="min-h-screen flex items-center justify-center py-12 px-4"
-      style={{ background: `linear-gradient(135deg, ${DARK1} 0%, ${DARK2} 100%)` }}>
+      style={{ background: DARK1 }}>
       <div className="w-full max-w-md rounded-2xl p-8 border border-white/10"
         style={{ background: 'linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02))' }}>
         
@@ -99,7 +99,7 @@ export default function ClientPortalLogin({ onLoginSuccess }) {
             type="submit"
             disabled={loading}
             className="w-full font-bold py-6 rounded-xl text-white"
-            style={{ background: 'linear-gradient(135deg, #1A3586, #3D6B9E)' }}
+            style={{ background: '#0C2340' }}
           >
             {loading ? (
               <>

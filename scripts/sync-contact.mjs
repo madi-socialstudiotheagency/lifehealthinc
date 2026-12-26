@@ -115,7 +115,7 @@ function patchSeo() {
   );
   seo = seo.replace(
     /d: 'Call [^']*'/,
-    `d: 'Call ${PHONE_DISPLAY}, book a free consultation or meet us for coffee at our Miami Worldcenter office. Serving clients in all 50 states by phone and video.'`,
+    `d: 'Call ${PHONE_DISPLAY}, book a free consultation, or reach Matthew Anderson directly. Independent Insurance Brokerage · NPN 20770864.'`,
   );
   writeFileSync(seoPath, seo);
 }

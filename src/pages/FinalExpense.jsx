@@ -39,7 +39,7 @@ export default function FinalExpensePage() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative py-20 lg:py-32 overflow-hidden" style={{ background: 'linear-gradient(135deg, #081730 0%, #1A3586 100%)' }}>
+      <section className="relative py-20 lg:py-32 overflow-hidden" style={{ background: '#0C2340' }}>
         <div className="absolute inset-0 opacity-10">
           <div className="absolute inset-0" style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1511895426328-dc8714191300?w=1200)', backgroundSize: 'cover', backgroundPosition: 'center' }} />
         </div>
@@ -57,12 +57,12 @@ export default function FinalExpensePage() {
                 <p className="text-slate-600 mb-4">Enter your ZIP to see plans available to you. Most people qualify regardless of health history.</p>
                 <div className="flex gap-3">
                   <Input type="text" placeholder="ZIP Code" value={zipCode} onChange={e => setZipCode(e.target.value)} className="flex-1" maxLength={5} />
-                  <Button onClick={handleGetStarted} size="lg" className="font-semibold" style={{ backgroundColor: '#1A3586', color: '#FFFFFF' }}>
+                  <Button onClick={handleGetStarted} size="lg" className="font-semibold" style={{ backgroundColor: '#0F4C81', color: '#FFFFFF' }}>
                     Get Started <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
                 </div>
                 <p className="text-sm text-slate-500 mt-4 text-center">
-                  Or call <a href="tel:9545430853" className="font-semibold hover:underline" style={{ color: '#1A3586' }}>(954) 543-0853</a> for a quote
+                  Or call <a href="tel:9545430853" className="font-semibold hover:underline" style={{ color: '#0F4C81' }}>(954) 543-0853</a> for a quote
                 </p>
               </CardContent>
             </Card>
@@ -105,8 +105,8 @@ export default function FinalExpensePage() {
               return (
                 <Card key={index} className="hover:shadow-lg transition-shadow">
                   <CardContent className="p-6 text-center">
-                    <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4" style={{ backgroundColor: 'rgba(26,53,134,0.12)' }}>
-                      <Icon className="w-8 h-8" style={{ color: '#1A3586' }} />
+                    <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4" style={{ backgroundColor: 'rgba(15,76,129,0.10)' }}>
+                      <Icon className="w-8 h-8" style={{ color: '#0F4C81' }} />
                     </div>
                     <h3 className="text-xl font-bold text-slate-900 mb-3">{type.title}</h3>
                     <p className="text-slate-600 mb-4">{type.description}</p>
@@ -161,12 +161,12 @@ export default function FinalExpensePage() {
       </section>
 
       {/* Final CTA */}
-      <section className="py-20" style={{ background: 'linear-gradient(135deg, #081730 0%, #1A3586 100%)' }}>
+      <section className="py-20" style={{ background: '#0C2340' }}>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-4xl font-bold text-white mb-4">Give Your Family One Less Thing to Worry About</h2>
           <p className="text-xl text-slate-200 mb-8">A final expense policy is one of the most loving things you can do for the people you leave behind. Get your free quote today — no medical exam, no pressure.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button asChild size="lg" className="font-bold text-lg px-8" style={{ backgroundColor: '#FFFFFF', color: '#1A3586' }}>
+            <Button asChild size="lg" className="font-bold text-lg px-8" style={{ backgroundColor: '#FFFFFF', color: '#0F4C81' }}>
               <Link to="/get-started/final-expense">
                 Get My Free Quote <ArrowRight className="w-5 h-5 ml-2" />
               </Link>

@@ -166,9 +166,9 @@ SMS Consents: Transactional=${form.transactionalSmsConsent}, Marketing=${form.ma
       <div className="max-w-2xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 rounded-full px-4 py-1 mb-4" style={{ background: 'rgba(26,53,134,0.12)', border: '1px solid rgba(26,53,134,0.35)' }}>
-            <FileText className="w-4 h-4" style={{ color: '#1A3586' }} />
-            <span className="text-sm font-medium" style={{ color: '#1A3586' }}>Carrier Illustration Request</span>
+          <div className="inline-flex items-center gap-2 rounded-full px-4 py-1 mb-4" style={{ background: 'rgba(15,76,129,0.10)', border: '1px solid rgba(26,53,134,0.35)' }}>
+            <FileText className="w-4 h-4" style={{ color: '#0F4C81' }} />
+            <span className="text-sm font-medium" style={{ color: '#0F4C81' }}>Carrier Illustration Request</span>
           </div>
           <h1 className="text-3xl font-bold text-white">Get Your Official Illustration</h1>
           <p className="text-slate-300 mt-2">We'll run a compliant carrier illustration tailored to your exact parameters.</p>
@@ -187,20 +187,20 @@ SMS Consents: Transactional=${form.transactionalSmsConsent}, Marketing=${form.ma
               <div key={s.id} className="flex flex-col items-center gap-1">
               <div className={`w-9 h-9 rounded-full flex items-center justify-center border-2 transition-all ${`
                     done ? "border-blue-700" : active ? "bg-transparent" : "bg-transparent border-slate-600"
-                  }`} style={done ? { background: '#1A3586', borderColor: '#1A3586' } : active ? { borderColor: '#1A3586' } : {}}
+                  }`} style={done ? { background: '#0F4C81', borderColor: '#0F4C81' } : active ? { borderColor: '#0F4C81' } : {}}
                   }`}>
                     {done
                       ? <CheckCircle className="w-5 h-5 text-white" />
-                      : <Icon className="w-4 h-4" style={{ color: active ? '#1A3586' : '#94a3b8' }} />
+                      : <Icon className="w-4 h-4" style={{ color: active ? '#0F4C81' : '#94a3b8' }} />
                     }
                   </div>
-                  <span className={`text-xs hidden sm:block ${done ? 'text-slate-300' : 'text-slate-500'}`} style={active ? { color: '#1A3586', fontWeight: 600 } : {}}>{s.label}</span>
+                  <span className={`text-xs hidden sm:block ${done ? 'text-slate-300' : 'text-slate-500'}`} style={active ? { color: '#0F4C81', fontWeight: 600 } : {}}>{s.label}</span>
                 </div>
               );
             })}
           </div>
           <div className="h-1.5 bg-slate-300 rounded-full overflow-hidden">
-            <div className="h-full rounded-full transition-all duration-500" style={{ background: '#1A3586', width: `${progress}%` }} />
+            <div className="h-full rounded-full transition-all duration-500" style={{ background: '#0F4C81', width: `${progress}%` }} />
           </div>
         </div>
 
@@ -225,11 +225,11 @@ SMS Consents: Transactional=${form.transactionalSmsConsent}, Marketing=${form.ma
             ) : <div />}
 
             {step < STEPS.length ? (
-              <button onClick={next} className="flex items-center gap-2 px-6 py-2.5 rounded-lg font-semibold transition-colors" style={{ background: 'linear-gradient(135deg, #1A3586, #3D6B9E)', color: '#FFFFFF' }}>
+              <button onClick={next} className="flex items-center gap-2 px-6 py-2.5 rounded-lg font-semibold transition-colors" style={{ background: '#0C2340', color: '#FFFFFF' }}>
                 Continue <ChevronRight className="w-4 h-4" />
               </button>
             ) : (
-              <button onClick={handleSubmit} disabled={submitting} className="flex items-center gap-2 px-6 py-2.5 rounded-lg font-semibold disabled:opacity-60 transition-colors" style={{ background: 'linear-gradient(135deg, #1A3586, #3D6B9E)', color: '#FFFFFF' }}>
+              <button onClick={handleSubmit} disabled={submitting} className="flex items-center gap-2 px-6 py-2.5 rounded-lg font-semibold disabled:opacity-60 transition-colors" style={{ background: '#0C2340', color: '#FFFFFF' }}>
                 {submitting ? <><Loader2 className="w-4 h-4 animate-spin" /> Submitting...</> : <><FileText className="w-4 h-4" /> Submit Request</>}
               </button>
             )}

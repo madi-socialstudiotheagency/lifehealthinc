@@ -12,9 +12,9 @@ import IULReadinessQuiz from '../components/IULReadinessQuiz';
 import IULComparisonTool from '../components/IULComparisonTool';
 import ApplyOnlineBand from '@/components/ApplyOnlineBand';
 
-const DARK1 = '#081730';
-const DARK2 = '#1A3586';
-const DARK3 = '#3D6B9E';
+const DARK1 = '#0C2340';
+const DARK2 = '#0F4C81';
+const DARK3 = '#0F4C81';
 
 const SectionLabel = ({ children }) => (
   <div className="flex items-center justify-center gap-3 mb-4">
@@ -122,7 +122,7 @@ export default function IULStructuringPage() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative py-20 lg:py-32 overflow-hidden" style={{ background: 'linear-gradient(135deg, #081730 0%, #1A3586 100%)' }}>
+      <section className="relative py-20 lg:py-32 overflow-hidden" style={{ background: '#0C2340' }}>
         <div className="absolute inset-0 opacity-10">
           <div className="absolute inset-0" style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1511895426328-dc8714191300?w=1200)', backgroundSize: 'cover', backgroundPosition: 'center' }} />
         </div>
@@ -140,12 +140,12 @@ export default function IULStructuringPage() {
                 <p className="text-slate-600 mb-4">Enter your ZIP and a licensed IUL specialist will run real carrier numbers for your age and goals — no cost, no obligation.</p>
                 <div className="flex gap-3">
                   <Input type="text" placeholder="ZIP Code" value={zipCode} onChange={e => setZipCode(e.target.value)} className="flex-1" maxLength={5} />
-                  <Button onClick={handleGetStarted} size="lg" className="font-semibold" style={{ backgroundColor: '#1A3586', color: '#FFFFFF' }}>
+                  <Button onClick={handleGetStarted} size="lg" className="font-semibold" style={{ backgroundColor: '#0F4C81', color: '#FFFFFF' }}>
                     Get Started <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
                 </div>
                 <p className="text-sm text-slate-500 mt-4 text-center">
-                  Or call <a href="tel:9545430853" className="font-semibold hover:underline" style={{ color: '#1A3586' }}>(954) 543-0853</a> for a quote
+                  Or call <a href="tel:9545430853" className="font-semibold hover:underline" style={{ color: '#0F4C81' }}>(954) 543-0853</a> for a quote
                 </p>
               </CardContent>
             </Card>
@@ -176,7 +176,7 @@ export default function IULStructuringPage() {
       </section>
 
       {/* Remaining content */}
-      <div style={{ background: `linear-gradient(180deg, ${DARK1} 0%, ${DARK2} 50%, ${DARK3} 100%)` }}>
+      <div style={{ background: DARK1 }}>
 
         {/* WHO SHOULD CONSIDER */}
         <section className="py-24">
@@ -196,7 +196,7 @@ export default function IULStructuringPage() {
                   style={{ background: 'linear-gradient(160deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.02) 100%)' }}>
                   <div className="absolute top-4 right-5 text-5xl font-black opacity-10 select-none text-white">{num}</div>
                   <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300"
-                    style={{ background: 'linear-gradient(135deg, #1A3586, #3D6B9E)', border: '1px solid rgba(255,255,255,0.3)' }}>
+                    style={{ background: '#0C2340', border: '1px solid rgba(255,255,255,0.3)' }}>
                     <Icon className="w-6 h-6 text-white" />
                   </div>
                   <h3 className="font-bold text-white text-lg mb-2">{title}</h3>
@@ -284,7 +284,7 @@ export default function IULStructuringPage() {
                   </div>
                 </div>
                 <Button asChild className="mt-6 w-full font-bold rounded-xl py-6 hover:scale-105 transition-all duration-300"
-                  style={{ background: 'linear-gradient(135deg, #1A3586, #3D6B9E)', color: '#FFFFFF' }}>
+                  style={{ background: '#0C2340', color: '#FFFFFF' }}>
                   <a href="https://calendar.app.google/4MY9jEzUPVwT17t27" target="_blank" rel="noopener noreferrer">
                     Get Real Numbers <ChevronRight className="w-4 h-4 ml-1" />
                   </a>
@@ -330,13 +330,13 @@ export default function IULStructuringPage() {
         {/* GOT A DECLINE */}
         <section className="py-12">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="rounded-2xl overflow-hidden" style={{ border: '1px solid rgba(255,255,255,0.2)', background: 'linear-gradient(135deg, rgba(255,255,255,0.05), rgba(61,107,158,0.8))' }}>
+            <div className="rounded-2xl overflow-hidden" style={{ border: '1px solid rgba(255,255,255,0.2)', background: 'linear-gradient(135deg, rgba(255,255,255,0.05), rgba(15,76,129,0.55))' }}>
               <Accordion type="single" collapsible>
                 <AccordionItem value="surrogate" className="border-none">
                   <AccordionTrigger className="text-white hover:no-underline px-8 py-7">
                     <div className="flex items-center gap-5">
                       <div className="w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0"
-                        style={{ background: 'linear-gradient(135deg, #1A3586, #3D6B9E)' }}>
+                        style={{ background: '#0C2340' }}>
                         <UserCheck className="w-7 h-7 text-white" />
                       </div>
                       <div className="text-left">
@@ -362,7 +362,7 @@ export default function IULStructuringPage() {
                               </div>
                             ) : (
                               <div key={i} className="text-center">
-                                <div className="w-20 h-20 rounded-2xl flex items-center justify-center mb-3" style={{ background: 'linear-gradient(135deg, #1A3586, #3D6B9E)' }}>
+                                <div className="w-20 h-20 rounded-2xl flex items-center justify-center mb-3" style={{ background: '#0C2340' }}>
                                   <item.icon className="w-10 h-10 text-white" />
                                 </div>
                                 <p className="text-sm font-semibold text-white">{item.label}</p>
@@ -370,7 +370,7 @@ export default function IULStructuringPage() {
                               </div>
                             ))}
                           </div>
-                          <div className="rounded-xl p-4 border border-blue-700/40" style={{ background: 'rgba(26,53,134,0.2)' }}>
+                          <div className="rounded-xl p-4 border border-blue-700/40" style={{ background: 'rgba(15,76,129,0.18)' }}>
                             <p className="text-sm text-blue-200 text-center"><strong>Insurable Interest Required:</strong> You can own a policy on someone whose death would cause you financial loss.</p>
                           </div>
                         </div>
@@ -393,7 +393,7 @@ export default function IULStructuringPage() {
                             </div>
                           ))}
                           <Button asChild size="lg" className="w-full mt-2 font-bold rounded-xl py-6 hover:scale-105 transition-all duration-300"
-                            style={{ background: 'linear-gradient(135deg, #1A3586, #3D6B9E)', color: '#FFFFFF' }}>
+                            style={{ background: '#0C2340', color: '#FFFFFF' }}>
                             <a href="https://calendar.app.google/4MY9jEzUPVwT17t27" target="_blank" rel="noopener noreferrer">
                               Schedule My Free Risk Assessment
                             </a>
@@ -428,7 +428,7 @@ export default function IULStructuringPage() {
                   style={{ background: 'linear-gradient(160deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.02) 100%)', border: '1px solid rgba(255,255,255,0.1)' }}>
                   <div className="absolute top-0 left-0 right-0 h-1 rounded-t-2xl" style={{ background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent)' }} />
                   <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform"
-                    style={{ background: 'linear-gradient(135deg, #1A3586, #3D6B9E)' }}>
+                    style={{ background: '#0C2340' }}>
                     <Icon className="w-7 h-7 text-white" />
                   </div>
                   <h3 className="text-xl font-bold text-white mb-3">{title}</h3>
@@ -440,7 +440,7 @@ export default function IULStructuringPage() {
         </section>
 
         {/* HOW IT WORKS */}
-        <section className="py-24 relative overflow-hidden" style={{ background: `linear-gradient(135deg, ${DARK1}, ${DARK2})` }}>
+        <section className="py-24 relative overflow-hidden" style={{ background: DARK1 }}>
           <div className="absolute inset-0 pointer-events-none"
             style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative">
@@ -460,7 +460,7 @@ export default function IULStructuringPage() {
                     style={{ background: gold ? 'linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.05))' : 'linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02))' }}>
                     {gold && <div className="absolute top-0 left-0 right-0 h-1 rounded-t-2xl" style={{ background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent)' }} />}
                     <div className="w-10 h-10 rounded-full flex items-center justify-center mx-auto mb-3 font-black text-sm"
-                      style={{ background: gold ? 'linear-gradient(135deg, #1A3586, #3D6B9E)' : `${accent}30`, color: gold ? '#FFFFFF' : accent, border: `1px solid ${accent}50` }}>
+                      style={{ background: gold ? '#0C2340' : `${accent}30`, color: gold ? '#FFFFFF' : accent, border: `1px solid ${accent}50` }}>
                       {step}
                     </div>
                     <h3 className="font-bold text-white text-sm mb-1">{title}</h3>
@@ -507,7 +507,7 @@ export default function IULStructuringPage() {
         <Divider />
 
         {/* IUL READINESS QUIZ */}
-        <section className="py-24" style={{ background: `linear-gradient(135deg, ${DARK1}F5, ${DARK2}F5)` }}>
+        <section className="py-24" style={{ background: DARK1 }}>
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-14">
               <SectionLabel>Find Out Now</SectionLabel>
@@ -561,7 +561,7 @@ export default function IULStructuringPage() {
                     {['fixed', 'variable'].map((view) => (
                       <Button key={view} onClick={() => setAccountView(view)}
                         className={`py-4 rounded-lg font-bold transition-all duration-300 ${accountView !== view ? 'bg-transparent text-slate-400 hover:bg-white/10' : ''}`}
-                        style={accountView === view ? { background: 'linear-gradient(135deg, #1A3586, #3D6B9E)', color: '#FFFFFF', border: '1px solid rgba(255,255,255,0.3)', transform: 'scale(1.03)' } : {}}>
+                        style={accountView === view ? { background: '#0C2340', color: '#FFFFFF', border: '1px solid rgba(255,255,255,0.3)', transform: 'scale(1.03)' } : {}}>
                         {view === 'fixed' ? 'Fixed Interest Account' : 'Variable Index Account'}
                       </Button>
                     ))}
@@ -605,7 +605,7 @@ export default function IULStructuringPage() {
         </section>
 
         {/* WHY INDEXED STRATEGIES */}
-        <section className="py-24 relative overflow-hidden" style={{ background: `linear-gradient(135deg, ${DARK1}, ${DARK2})` }}>
+        <section className="py-24 relative overflow-hidden" style={{ background: DARK1 }}>
           <div className="absolute inset-0 pointer-events-none"
             style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)', backgroundSize: '60px 60px' }} />
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
@@ -649,7 +649,7 @@ export default function IULStructuringPage() {
                   </div>
                 ))}
                 <Button asChild size="lg" className="w-full font-bold rounded-xl py-6 hover:scale-105 transition-all duration-300 mt-2"
-                  style={{ background: 'linear-gradient(135deg, #1A3586, #3D6B9E)', color: '#FFFFFF' }}>
+                  style={{ background: '#0C2340', color: '#FFFFFF' }}>
                   <a href="https://calendar.app.google/4MY9jEzUPVwT17t27" target="_blank" rel="noopener noreferrer">
                     See If You Qualify Today <ChevronRight className="w-5 h-5 ml-1" />
                   </a>
@@ -672,7 +672,7 @@ export default function IULStructuringPage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr style={{ background: 'linear-gradient(90deg, rgba(26,53,134,0.4), rgba(26,53,134,0.2))', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
+                    <tr style={{ background: 'linear-gradient(90deg, rgba(12,35,64,0.45), rgba(15,76,129,0.18))', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
                       <th className="text-left py-4 px-6 font-bold text-white">Year</th>
                       <th className="text-right py-4 px-6 font-bold text-white">Market Return</th>
                       <th className="text-right py-4 px-6 font-bold text-white">IUL Credited</th>
@@ -720,7 +720,7 @@ export default function IULStructuringPage() {
         <Divider />
 
         {/* FAQ */}
-        <section className="py-24" style={{ background: `linear-gradient(135deg, ${DARK2}F0, ${DARK3}F0)` }}>
+        <section className="py-24" style={{ background: DARK2 }}>
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16">
               <SectionLabel>Common Questions</SectionLabel>
@@ -746,7 +746,7 @@ export default function IULStructuringPage() {
         {/* FINAL CTA */}
         <section className="py-28 relative overflow-hidden">
           <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute inset-0" style={{ background: `linear-gradient(180deg, ${DARK1}, ${DARK2})` }} />
+            <div className="absolute inset-0" style={{ background: DARK1 }} />
             <div className="absolute bottom-0 right-1/3 w-[400px] h-[400px] rounded-full opacity-10" style={{ background: 'radial-gradient(circle, #7c3aed, transparent)', transform: 'translateY(40%)' }} />
           </div>
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
@@ -763,7 +763,7 @@ export default function IULStructuringPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button asChild size="lg" className="text-lg px-12 py-7 font-black rounded-full shadow-2xl hover:scale-105 transition-all duration-300"
-                style={{ background: 'linear-gradient(135deg, #1A3586, #3D6B9E)', color: '#FFFFFF' }}>
+                style={{ background: '#0C2340', color: '#FFFFFF' }}>
                 <a href="https://calendar.app.google/4MY9jEzUPVwT17t27" target="_blank" rel="noopener noreferrer">
                   <Calculator className="w-5 h-5 mr-2" /> Get a Carrier Illustration
                 </a>

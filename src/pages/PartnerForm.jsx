@@ -264,11 +264,11 @@ export default function PartnerFormPage() {
                       className="text-sm leading-relaxed cursor-pointer"
                     >
                       I agree to be contacted by LifeHealthInc regarding partnership opportunities via phone and email. Consent is not a condition of partnership. See our{' '}
-                      <Link to={createPageUrl("Privacy")} className="underline hover:opacity-80" style={{ color: '#60A5FA' }}>
+                      <Link to={createPageUrl("Privacy")} className="underline hover:opacity-80" style={{ color: '#0F4C81' }}>
                         Privacy Policy
                       </Link>
                       {' '}and{' '}
-                      <Link to={createPageUrl("Terms")} className="underline hover:opacity-80" style={{ color: '#60A5FA' }}>
+                      <Link to={createPageUrl("Terms")} className="underline hover:opacity-80" style={{ color: '#0F4C81' }}>
                         Terms & Conditions
                       </Link>
                       . *
@@ -302,7 +302,7 @@ export default function PartnerFormPage() {
                       htmlFor="marketingSmsConsent" 
                       className="text-xs leading-relaxed cursor-pointer"
                     >
-                      I agree to receive <strong>marketing and promotional SMS messages</strong> from <strong>First Class</strong> at the phone number provided. These messages may include offers, follow ups, and promotional communications. Message frequency may vary. Message and data rates may apply. Reply <strong>HELP</strong> for help or <strong>STOP</strong> to opt out. <Link to={createPageUrl("Privacy")} className="underline" style={{ color: '#60A5FA' }}>Privacy Policy</Link>, <Link to={createPageUrl("Terms")} className="underline" style={{ color: '#60A5FA' }}>Terms & Conditions</Link>
+                      I agree to receive <strong>marketing and promotional SMS messages</strong> from <strong>First Class</strong> at the phone number provided. These messages may include offers, follow ups, and promotional communications. Message frequency may vary. Message and data rates may apply. Reply <strong>HELP</strong> for help or <strong>STOP</strong> to opt out. <Link to={createPageUrl("Privacy")} className="underline" style={{ color: '#0F4C81' }}>Privacy Policy</Link>, <Link to={createPageUrl("Terms")} className="underline" style={{ color: '#0F4C81' }}>Terms & Conditions</Link>
                     </Label>
                   </div>
                 </div>
@@ -319,7 +319,7 @@ export default function PartnerFormPage() {
                   disabled={isSubmitting || !formData.consent} 
                   className="w-full" 
                   size="lg" 
-                  style={{ background: 'linear-gradient(135deg, #1A3586, #3D6B9E)', color: '#FFFFFF' }}
+                  style={{ background: '#0C2340', color: '#FFFFFF' }}
                 >
                   {isSubmitting ? (
                     <>
