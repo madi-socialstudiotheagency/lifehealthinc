@@ -6,6 +6,7 @@
 // Needs RESEND_API_KEY (secret Netlify env var). Never hard-code the key here.
 
 import { connectLambda, getStore } from '../../server/blobs.js';
+import { looksLikeSpam, isValidEmail, isValidUsPhone, isValidUsState } from '../../server/anti-spam.mjs';
 import { createHmac } from 'node:crypto';
 
 const SITE = 'https://www.lifehealthinc.org';
@@ -111,6 +112,11 @@ export const handler = async (event) => {
     const payload = JSON.parse(event.body || '{}').payload || {};
     if (payload.form_name !== 'lhi-intake') return { statusCode: 200, body: 'skipped' };
     const d = payload.data || {};
+    // Last line of defense: never email or persist a lead that still looks like spam.
+    if (looksLikeSpam(d) || (d.email && !isValidEmail(d.email)) || (d.phone && !isValidUsPhone(d.phone)) || (d.state && !isValidUsState(d.state))) {
+      console.error('submission-created blocked a suspicious payload');
+      return { statusCode: 200, body: 'blocked' };
+    }
     await trackApplication(event, d);
     await notifyMatthew(d);
     const to = String(d.email || '').trim();

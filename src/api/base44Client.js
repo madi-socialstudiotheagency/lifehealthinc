@@ -13,6 +13,7 @@
 
 import { createClient } from '@base44/sdk';
 import { appParams } from '@/lib/app-params';
+import { getGuardFields } from '@/lib/formGuard';
 
 const { appId, serverUrl, token, functionsVersion } = appParams;
 
@@ -26,41 +27,24 @@ const rawClient = createClient({
   requiresAuth: false,
 });
 
-// Whenever a form creates a Lead or Newsletter record, also email Matthew
-// (netlify/functions/lead-alert.js) so a lead is never only sitting in Base44.
-const ALERT_ENTITIES = new Set(['Lead', 'Newsletter']);
-
 export function sendLeadAlert(kind, data) {
   try {
-    fetch('/.netlify/functions/lead-alert', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ kind, data, sourceUrl: window.location.href }),
-      keepalive: true,
-    }).catch(() => {});
+    getGuardFields()
+      .then((guard) => fetch('/.netlify/functions/lead-alert', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ kind, data: { ...data, ...guard }, sourceUrl: window.location.href, ...guard }),
+        keepalive: true,
+      }))
+      .catch(() => {});
   } catch (e) {
     /* alerting must never break the form */
   }
 }
 
-const entitiesWithAlerts = new Proxy(rawClient.entities, {
-  get(target, entityName, receiver) {
-    const handler = Reflect.get(target, entityName, receiver);
-    if (!ALERT_ENTITIES.has(entityName) || !handler || typeof handler.create !== 'function') return handler;
-    return new Proxy(handler, {
-      get(t, prop, r) {
-        const value = Reflect.get(t, prop, r);
-        if (typeof value !== 'function') return value;
-        if (prop !== 'create') return value.bind(t);
-        return async (...args) => {
-          const result = await value.apply(t, args);
-          sendLeadAlert(entityName, args[0]);
-          return result;
-        };
-      },
-    });
-  },
-});
+// Lead emails now go through the protected lead-intake / lead-alert path.
+// Creating a Base44 record must not send a second, unguarded alert.
+const entitiesWithAlerts = rawClient.entities;
 
 export const base44 = new Proxy(rawClient, {
   get(target, prop, receiver) {

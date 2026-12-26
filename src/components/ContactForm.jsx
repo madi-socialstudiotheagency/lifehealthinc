@@ -7,6 +7,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Mail, Send, CheckCircle, Loader2 } from 'lucide-react';
 import { handleLeadSubmission, submitLeadToGHL } from './lead-submission-handler';
+import FormGuardFields from './FormGuardFields';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 
@@ -67,10 +68,12 @@ export default function ContactForm({ variant = 'default' }) {
         status: 'new'
       };
 
-      // Use unified submission handler (saves to Base44 + syncs to GHL)
-      await handleLeadSubmission(leadData);
+      const result = await handleLeadSubmission(leadData);
+      if (!result.success) {
+        setErrors({ submit: result.error || 'Failed to submit form. Please try again or call us directly.' });
+        return;
+      }
 
-      // Also send direct webhook as backup
       submitLeadToGHL(leadData);
 
       // Success!
@@ -125,6 +128,7 @@ export default function ContactForm({ variant = 'default' }) {
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-6">
+          <FormGuardFields idPrefix="contact" />
           <div className="grid md:grid-cols-2 gap-6">
             <div className="space-y-2">
               <Label htmlFor="firstName" style={{ color: variant === 'embedded' ? '#F4F6FA' : '#334155' }}>

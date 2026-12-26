@@ -11,6 +11,8 @@ import MobileApplyBar from "./components/MobileApplyBar";
 import BrandLogo from "./components/BrandLogo";
 import { Button } from "@/components/ui/button";
 
+import FormGuardFields from "./components/FormGuardFields";
+
 const NewsletterSignup = lazy(() => import("./components/NewsletterSignup"));
 const AIAssistant = lazy(() => import("./components/AIAssistant"));
 
@@ -485,9 +487,7 @@ export default function Layout({ children, currentPageName }) {
         </div>
       </footer>
 
-
-
-
+      <FormGuardFields idPrefix="layout" />
     </div>
   );
 }

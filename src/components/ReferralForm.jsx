@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { X, UserPlus, CheckCircle2, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { base44 } from '@/api/base44Client';
+import FormGuardFields from './FormGuardFields';
+import { submitProtectedLead } from '@/lib/formGuard';
 
 const GOLD = '#FFFFFF';
 const DARK1 = '#081730';
@@ -45,6 +47,18 @@ export default function ReferralForm({ open, onClose }) {
     setLoading(true);
     setError('');
     try {
+    const guarded = await submitProtectedLead('referral', {
+      firstName: form.refFirstName,
+      lastName: form.refLastName,
+      email: form.refEmail || form.referrerEmail,
+      phone: form.refPhone,
+      name: `${form.refFirstName} ${form.refLastName}`.trim(),
+    });
+    if (!guarded.ok) {
+      setError(guarded.message);
+      setLoading(false);
+      return;
+    }
     await base44.entities.Lead.create({
       firstName: form.refFirstName,
       lastName: form.refLastName,
@@ -112,6 +126,7 @@ export default function ReferralForm({ open, onClose }) {
             </div>
           ) : (
             <div className="space-y-6">
+              <FormGuardFields idPrefix="referral" />
 
               {/* Your Info */}
               <div>
