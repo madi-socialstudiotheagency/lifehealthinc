@@ -4,7 +4,7 @@ import { Input } from '@/components/ui/input';
 import { base44, sendLeadAlert } from '@/api/base44Client';
 import {
   Heart, Shield, Activity, Stethoscope,
-  ChevronRight, ChevronLeft, CheckCircle, DollarSign, Star
+  ChevronRight, ChevronLeft, CheckCircle, Star
 } from 'lucide-react';
 
 const DARK1 = '#081730';

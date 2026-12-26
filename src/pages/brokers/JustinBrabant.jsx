@@ -9,7 +9,7 @@ const justin = {
   phone: '(863) 380-1008',
   phoneHref: 'tel:8633801008',
   email: 'jbrabant01@gmail.com',
-  image: 'https://media.base44.com/images/public/68c1ca7c80a1472f1eb4424c/b61dc8d67_image.png',
+  image: '/assets/img/justin-brabant.webp',
   objectPosition: 'object-top',
   bg: '#e8edf5',
   bio: "Justin is a licensed insurance broker based out of New York, bringing a sharp, client-focused approach to every consultation. Born and raised in the Empire State, he understands the unique financial pressures and coverage needs facing New York families and professionals.",

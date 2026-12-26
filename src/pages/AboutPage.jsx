@@ -13,7 +13,7 @@ const TEAM = [
     name: 'Matthew Anderson',
     title: 'Founder & Licensed Broker',
     npn: '20770864',
-    image: 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68c1ca7c80a1472f1eb4424c/98348aea7_D2X_8468.jpg',
+    image: '/assets/img/matthew-anderson.webp',
     objectPosition: 'object-top',
     bg: undefined,
     bio: "Matthew founded LifeHealthInc to make life and health insurance simple, fast and honest. Over the last five years he has personally written about 500 insurance applications, which means he has seen almost every situation a family or business owner can bring to the table and knows exactly which carrier will say yes. That volume is why he built LifeHealthInc to work online: you share your details once, and Matthew does the shopping, the paperwork and the follow-up for you.",
@@ -25,7 +25,7 @@ const TEAM = [
     name: 'Justin Brabant',
     title: 'Licensed Broker',
     npn: '22223194',
-    image: 'https://media.base44.com/images/public/68c1ca7c80a1472f1eb4424c/b61dc8d67_image.png',
+    image: '/assets/img/justin-brabant.webp',
     objectPosition: 'object-top',
     bg: '#e8edf5',
     bio: "Justin is a licensed insurance broker based out of New York, bringing a sharp, client-focused approach to every consultation. Whether you're protecting your family with life insurance, planning for retirement, or securing your mortgage, Justin provides clear, honest guidance with no pressure — ever.",
@@ -124,7 +124,7 @@ export default function AboutPage() {
                 <div className="w-full md:w-2/5 flex-shrink-0">
                   <div className="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/5]"
                     style={{ background: bg || '#e8edf5' }}>
-                    <img src={image} alt={name}
+                    <img src={image} alt={name} loading="lazy" decoding="async"
                       className={`w-full h-full object-cover ${objectPosition}`} />
                     {/* NPN badge */}
                     <div className="absolute bottom-4 left-4 px-3 py-1.5 rounded-lg text-xs font-bold text-white"

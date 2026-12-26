@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, Legend, LineChart, Line } from 'recharts';
+import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, Legend } from 'recharts';
 import { Slider } from '@/components/ui/slider';
 import { Button } from '@/components/ui/button';
 import { TrendingUp, Shield, PiggyBank, Trophy, Info, ChevronRight } from 'lucide-react';

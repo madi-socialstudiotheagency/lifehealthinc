@@ -77,7 +77,7 @@
     alternateName: ['Life, Health & Everything, Incorporated', 'Life Health Inc', 'LifeHealth Inc', 'LifeHealth', 'Life Health Inc Insurance', 'Matthew Anderson Insurance'],
     legalName: 'LifeHealthInc LLC',
     url: SITE,
-    logo: SITE + '/assets/img/6bb5a4d12_Untitleddesign.png',
+    logo: SITE + '/brand/lhi-shield-512.png',
     image: OG_IMAGE,
     description: 'Independent insurance brokerage licensed in all 50 states. Life, health, Medicare, annuities, final expense and mortgage protection from top-rated carriers. We represent you, not the carrier.',
     telephone: '+1-954-543-0853',

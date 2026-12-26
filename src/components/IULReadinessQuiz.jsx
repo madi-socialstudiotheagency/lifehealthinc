@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { CheckCircle, ArrowRight, ArrowLeft, Target, TrendingUp, DollarSign, Shield, Sparkles, Calendar, RotateCcw } from 'lucide-react';
+import { CheckCircle, ArrowRight, ArrowLeft, Target, TrendingUp, DollarSign, Sparkles, Calendar, RotateCcw } from 'lucide-react';
 
 const questions = [
   {

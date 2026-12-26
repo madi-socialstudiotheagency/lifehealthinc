@@ -1,4 +1,4 @@
-import { Calendar, Mail, Phone, User, Loader2 } from 'lucide-react';
+import { Calendar, Mail, Phone, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const DARK1 = '#081730';
@@ -47,7 +47,7 @@ export default function BrokerCard({ agent, loading }) {
       {/* Avatar + Name */}
       <div className="flex items-center gap-4 mb-5">
         {agent.photoUrl ? (
-          <img src={agent.photoUrl} alt={agent.name}
+          <img src={agent.photoUrl} alt={agent.name} loading="lazy" decoding="async"
             className="w-14 h-14 rounded-full object-cover border-2 border-slate-100 flex-shrink-0" />
         ) : (
           <div className="w-14 h-14 rounded-full flex items-center justify-center flex-shrink-0 text-white text-xl font-black"

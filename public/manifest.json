@@ -1,0 +1,13 @@
+{
+  "name": "LifeHealthInc",
+  "short_name": "LifeHealthInc",
+  "description": "Independent insurance brokerage for life, health, Medicare, and retirement.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#081730",
+  "theme_color": "#081730",
+  "icons": [
+    { "src": "/brand/lhi-shield-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/brand/lhi-shield-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

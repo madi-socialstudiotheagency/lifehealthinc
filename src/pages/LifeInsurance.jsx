@@ -5,7 +5,6 @@ import { Input } from '@/components/ui/input';
 import { Shield, Heart, TrendingUp, DollarSign, CheckCircle, ArrowRight, Users, UserCheck, Info, Award } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Alert, AlertDescription } from '@/components/ui/alert';
-import { createPageUrl } from '@/utils';
 import CalendlyModal from '../components/CalendlyModal';
 import ApplyOnlineBand from '@/components/ApplyOnlineBand';
 

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { Button } from '@/components/ui/button';
@@ -235,6 +235,8 @@ export default function WholeLifePage() {
                 src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800"
                 alt="Family Financial Planning"
                 className="rounded-2xl shadow-xl"
+                loading="lazy"
+                decoding="async"
               />
             </div>
 

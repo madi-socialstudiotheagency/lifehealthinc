@@ -7,7 +7,7 @@ export const BROKERS = [
     phone: '(954) 543-0853',
     phoneHref: 'tel:9545430853',
     email: 'matthew@lifehealthinc.org',
-    image: 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68c1ca7c80a1472f1eb4424c/98348aea7_D2X_8468.jpg',
+    image: '/assets/img/matthew-anderson.webp',
     objectPosition: 'object-top',
     bg: '#e8edf5',
     bio: "Matthew founded LifeHealthInc with one mission: make life and health insurance simple, honest, and accessible for every American family. With years of experience in the field, he's helped hundreds of clients find the right coverage at the right price — without the runaround.",

@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { Calendar, ExternalLink, CreditCard, FileText, UserCheck, Users, ChevronRight, Phone, Shield } from 'lucide-react';
+import { Calendar, CreditCard, FileText, UserCheck, Users, ChevronRight, Phone, Shield } from 'lucide-react';
 import CarrierCard from '../components/CarrierCard';
 import { carriers } from '../components/carriersData';
 import NewsletterSignup from '../components/NewsletterSignup';

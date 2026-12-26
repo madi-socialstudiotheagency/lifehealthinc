@@ -403,7 +403,7 @@ function IntakeForm({ form }) {
           <div className="flex items-center gap-3 rounded-xl bg-white/10 border border-white/20 px-4 py-3 mb-6">
             <span className="w-9 h-9 rounded-lg bg-white flex items-center justify-center flex-shrink-0 overflow-hidden">
               {carrierInfo && logoFor(carrierInfo.domain)
-                ? <img src={logoFor(carrierInfo.domain)} alt="" className="w-6 h-6 object-contain" />
+                ? <img src={logoFor(carrierInfo.domain)} alt="" className="w-6 h-6 object-contain" loading="lazy" decoding="async" />
                 : <span className="font-black" style={{ color: BLUE }}>{carrier[0]}</span>}
             </span>
             <p className="text-sm text-white">Applying with <strong>{carrier}</strong>. Matthew submits your application to the carrier for you.</p>

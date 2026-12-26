@@ -129,7 +129,7 @@ export default function AIAssistant() {
     };
     window.addEventListener('pagehide', handlePageHide);
     return () => window.removeEventListener('pagehide', handlePageHide);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [messages]);
 
   const closeChat = () => {
