@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Download, Mail, MessageSquare, Phone, Search, ShieldCheck, X } from 'lucide-react';
+import { Download, Mail, MessageSquare, Phone, ShieldCheck, X } from 'lucide-react';
 import {
   BOOKING_URL,
   MATTHEW_EMAIL,
@@ -11,12 +11,6 @@ import {
   VCARD_FILENAME,
   VCARD_PATH,
 } from '@/data/contact';
-import {
-  DESIGNATED_CARRIERS,
-  DESIGNATED_FILTERS,
-  carrierPlanLabel,
-  matchesCarrier,
-} from '@/data/designatedCarriers';
 import { BLUE, BRASS, HAIRLINE, NAVY, PAPER, PORTRAIT, SLATE } from '@/lib/brand';
 
 const STEPS = [
@@ -26,7 +20,19 @@ const STEPS = [
 ];
 
 const COVERAGE = ['Life', 'Health', 'Medicare', 'Annuities'];
-const DEFAULT_STATUS = 'Matched directly with your licensed broker — never a call center.';
+
+const SCAN_COPY = [
+  'Searching appointed carriers & plans',
+  'Comparing plan options…',
+  'Designated · Matthew Anderson',
+];
+
+const RADAR_NODES = [
+  { label: 'Life', x: 200, y: 72 },
+  { label: 'Health', x: 322, y: 200 },
+  { label: 'Medicare', x: 200, y: 328 },
+  { label: 'Annuities', x: 78, y: 200 },
+];
 
 export function DesignatedStatusPill({ className = '' }) {
   return (
@@ -40,114 +46,102 @@ export function DesignatedStatusPill({ className = '' }) {
   );
 }
 
-function CarrierSearchPanel({
-  compact = false,
-  query,
-  filter,
-  scanning,
-  selectedName,
-  onQuery,
-  onFilter,
-  onSelect,
-}) {
-  const results = useMemo(
-    () => DESIGNATED_CARRIERS.filter((carrier) => matchesCarrier(carrier, query, filter)),
-    [query, filter],
-  );
+function BrokerRadar({ compact = false }) {
+  const [copyIndex, setCopyIndex] = useState(0);
+
+  useEffect(() => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) return undefined;
+    const timer = window.setInterval(() => {
+      setCopyIndex((current) => (current + 1) % SCAN_COPY.length);
+    }, 2800);
+    return () => window.clearInterval(timer);
+  }, []);
 
   return (
     <div
-      className={`flex min-h-0 flex-col ${compact ? 'h-[248px]' : 'h-[312px] lg:h-full'}`}
+      className={`relative flex flex-col overflow-hidden ${compact ? 'h-[300px]' : 'h-[368px] lg:h-full'}`}
       style={{ background: NAVY }}
     >
-      <div className="px-4 pt-4 sm:px-5 sm:pt-5">
+      <div className="absolute left-4 top-4 z-10 sm:left-5 sm:top-5">
         <span
           className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[11px] font-semibold tracking-[0.03em]"
           style={{ background: 'rgba(12,35,64,0.88)', color: '#FFFFFF', border: `1px solid ${BRASS}` }}
         >
           <span className="designated-live-dot" aria-hidden="true" />
-          Designated · Carrier & Plan Match
+          Designated · Broker Match
         </span>
+      </div>
 
-        <label className="mt-3 flex items-center gap-2 rounded-full bg-white px-3.5 py-2.5 shadow-lg">
-          <Search className="h-4 w-4 flex-shrink-0" style={{ color: BLUE }} />
-          <input
-            type="search"
-            value={query}
-            onChange={(event) => onQuery(event.target.value)}
-            placeholder="Search carriers or plans (Life, IUL, Medicare, Mutual of Omaha…)"
-            className="w-full bg-transparent text-[13px] outline-none placeholder:text-slate-400"
-            style={{ color: NAVY }}
-            aria-label="Search carriers or plans"
-          />
-        </label>
+      <div className="relative flex flex-1 items-center justify-center px-4 pt-10 pb-2">
+        <svg
+          className={`designated-radar ${compact ? 'h-[196px] w-[196px]' : 'h-[248px] w-[248px] lg:h-[340px] lg:w-[340px]'}`}
+          viewBox="0 0 400 400"
+          role="img"
+          aria-label="Searching appointed carriers and plans across Life, Health, Medicare, and Annuities"
+        >
+          <circle cx="200" cy="200" r="168" fill="none" stroke="#0F4C81" strokeWidth="1" opacity="0.55" />
+          <circle cx="200" cy="200" r="124" fill="none" stroke="#B8965A" strokeWidth="1" opacity="0.45" />
+          <circle cx="200" cy="200" r="80" fill="none" stroke="#0F4C81" strokeWidth="1" opacity="0.7" />
+          <circle className="designated-radar-halo" cx="200" cy="200" r="54" fill="none" stroke="#B8965A" strokeWidth="1.2" />
 
-        <div className="mt-3 flex gap-1.5 overflow-x-auto pb-1" role="tablist" aria-label="Plan categories">
-          {DESIGNATED_FILTERS.map((item) => {
-            const active = filter === item;
-            return (
-              <button
-                key={item}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => onFilter(item)}
-                className="flex-shrink-0 rounded-full px-3 py-1 text-[11px] font-semibold"
-                style={
-                  active
-                    ? { background: BRASS, color: NAVY }
-                    : { background: 'rgba(255,255,255,0.08)', color: '#FFFFFF', border: '1px solid rgba(255,255,255,0.16)' }
-                }
+          {RADAR_NODES.map((node) => (
+            <line
+              key={`line-${node.label}`}
+              x1="200"
+              y1="200"
+              x2={node.x}
+              y2={node.y}
+              stroke="#B8965A"
+              strokeWidth="0.8"
+              opacity="0.35"
+            />
+          ))}
+
+          <g className="designated-radar-sweep">
+            <path d="M200 200 L200 36 A164 164 0 0 1 318 92 Z" fill="url(#designated-sweep-fill)" opacity="0.55" />
+          </g>
+
+          <defs>
+            <linearGradient id="designated-sweep-fill" x1="200" y1="200" x2="280" y2="60" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#B8965A" stopOpacity="0" />
+              <stop offset="100%" stopColor="#B8965A" stopOpacity="0.28" />
+            </linearGradient>
+          </defs>
+
+          {RADAR_NODES.map((node) => (
+            <g key={node.label}>
+              <circle cx={node.x} cy={node.y} r="5" fill="#0C2340" stroke="#B8965A" strokeWidth="1.4" />
+              <text
+                x={node.x}
+                y={node.y + (node.y < 200 ? -12 : node.y > 200 ? 18 : 0)}
+                dx={node.x > 200 ? 12 : node.x < 200 ? -12 : 0}
+                textAnchor={node.x > 200 ? 'start' : node.x < 200 ? 'end' : 'middle'}
+                fill="#F8F6F1"
+                fontSize="13"
+                fontFamily="Plus Jakarta Sans, sans-serif"
+                fontWeight="600"
               >
-                {item}
-              </button>
-            );
-          })}
+                {node.label}
+              </text>
+            </g>
+          ))}
+        </svg>
+
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center pt-8">
+          <span className="designated-radar-core relative inline-flex h-14 w-14 items-center justify-center rounded-full lg:h-16 lg:w-16" style={{ background: '#0C2340', border: `1px solid ${BRASS}` }}>
+            <img src="/brand/lhi-shield-192.png" alt="" className="h-8 w-auto lg:h-9" />
+          </span>
         </div>
       </div>
 
-      <div className={`relative mt-3 min-h-0 flex-1 overflow-y-auto px-3 pb-4 sm:px-4 ${scanning ? 'designated-scan' : ''}`}>
-        {results.length === 0 ? (
-          <p className="px-2 py-6 text-center text-sm text-white/70">
-            No appointed carriers match that search.
-          </p>
-        ) : (
-          <ul className="space-y-1.5">
-            {results.map((carrier) => {
-              const selected = selectedName === carrier.name;
-              return (
-                <li key={carrier.name}>
-                  <button
-                    type="button"
-                    onClick={() => onSelect(carrier)}
-                    className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors"
-                    style={{
-                      background: selected ? 'rgba(184,150,90,0.16)' : 'rgba(255,255,255,0.05)',
-                      border: `1px solid ${selected ? BRASS : 'rgba(255,255,255,0.08)'}`,
-                    }}
-                  >
-                    <span
-                      className="inline-flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full text-[11px] font-semibold"
-                      style={{ background: 'rgba(15,76,129,0.9)', color: '#FFFFFF' }}
-                    >
-                      {carrier.name.slice(0, 2).toUpperCase()}
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-semibold text-white">{carrier.name}</span>
-                      <span className="mt-0.5 block truncate text-[11px] text-white/65">{carrierPlanLabel(carrier)}</span>
-                    </span>
-                    <span
-                      className="flex-shrink-0 text-[10px] font-semibold uppercase tracking-[0.12em]"
-                      style={{ color: selected ? BRASS : 'rgba(255,255,255,0.55)' }}
-                    >
-                      {selected ? 'Matched' : 'Appointed'}
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        )}
+      <div className={`px-5 ${compact ? 'pb-8' : 'pb-9 lg:pb-6'}`}>
+        <div className="designated-scan-track mb-2 h-[2px] overflow-hidden rounded-full" style={{ background: 'rgba(255,255,255,0.12)' }}>
+          <span className="designated-scan-bar block h-full w-1/3 rounded-full" style={{ background: `linear-gradient(90deg, transparent, ${BRASS}, transparent)` }} />
+        </div>
+        <p className="text-center text-[12px] font-semibold tracking-[0.02em] text-white/85" aria-live="polite">
+          {SCAN_COPY[copyIndex]}
+        </p>
       </div>
     </div>
   );
@@ -203,7 +197,7 @@ function ActionDock() {
   );
 }
 
-function MatchSheet({ compact = false, statusLine, reviewing = false }) {
+function MatchSheet({ compact = false }) {
   return (
     <div className={`relative bg-white ${compact ? 'rounded-t-[28px] px-5 pb-4 pt-2.5' : 'px-6 pb-7 pt-5 lg:px-7 lg:py-7'}`}>
       {compact && (
@@ -222,15 +216,9 @@ function MatchSheet({ compact = false, statusLine, reviewing = false }) {
         </span>
       </div>
       <p className="mt-2 text-[12px] leading-snug sm:text-[13px]" style={{ color: SLATE }}>
-        {reviewing ? (
-          statusLine
-        ) : (
-          <>
-            Matched directly with your licensed broker —
-            <br className="lg:hidden" />
-            never a call center.
-          </>
-        )}
+        Matched directly with your licensed broker —
+        <br className="lg:hidden" />
+        never a call center.
       </p>
 
       <div className="mt-4">
@@ -305,49 +293,25 @@ function MatchSheet({ compact = false, statusLine, reviewing = false }) {
 
 export default function DesignatedBrokerScreen({ onClose, variant = 'page' }) {
   const isSheet = variant === 'sheet';
-  const [query, setQuery] = useState('');
-  const [filter, setFilter] = useState('All');
-  const [selected, setSelected] = useState(null);
-  const [scanning, setScanning] = useState(false);
-
-  const statusLine = selected
-    ? `Reviewing: ${selected.name} · ${selected.lines.join(' & ')}`
-    : DEFAULT_STATUS;
-
-  const handleFilter = (next) => {
-    setFilter(next);
-    setScanning(true);
-    window.setTimeout(() => setScanning(false), 420);
-  };
-
-  const searchProps = {
-    query,
-    filter,
-    scanning,
-    selectedName: selected?.name,
-    onQuery: setQuery,
-    onFilter: handleFilter,
-    onSelect: setSelected,
-  };
 
   if (isSheet) {
     return (
       <article className="overflow-hidden bg-white" aria-labelledby="designated-broker-title">
         <div className="relative">
-          <CarrierSearchPanel compact {...searchProps} />
+          <BrokerRadar compact />
           {onClose && (
             <button
               type="button"
               onClick={onClose}
-              className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full text-white/85 hover:bg-white/10"
+              className="absolute right-3 top-3 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full text-white/85 hover:bg-white/10"
               aria-label="Close designated broker screen"
             >
               <X className="h-5 w-5" />
             </button>
           )}
         </div>
-        <div className="-mt-5">
-          <MatchSheet compact statusLine={statusLine} reviewing={Boolean(selected)} />
+        <div className="-mt-4">
+          <MatchSheet compact />
         </div>
       </article>
     );
@@ -359,13 +323,13 @@ export default function DesignatedBrokerScreen({ onClose, variant = 'page' }) {
       style={{ borderColor: HAIRLINE }}
       aria-labelledby="designated-broker-title"
     >
-      <CarrierSearchPanel {...searchProps} />
-      <div className="-mt-6 lg:mt-0 lg:overflow-y-auto lg:border-l" style={{ borderColor: HAIRLINE }}>
+      <BrokerRadar />
+      <div className="-mt-5 lg:mt-0 lg:overflow-y-auto lg:border-l" style={{ borderColor: HAIRLINE }}>
         <div className="lg:hidden">
-          <MatchSheet compact statusLine={statusLine} reviewing={Boolean(selected)} />
+          <MatchSheet compact />
         </div>
         <div className="hidden lg:block">
-          <MatchSheet statusLine={statusLine} reviewing={Boolean(selected)} />
+          <MatchSheet />
         </div>
       </div>
     </article>
