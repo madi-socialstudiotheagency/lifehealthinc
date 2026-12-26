@@ -58,7 +58,7 @@ export default function AboutPage() {
             <Button asChild variant="outline" size="lg" className="font-semibold px-8 rounded-md"
               style={{ borderColor: 'rgba(255,255,255,0.4)', color: '#FFFFFF', background: 'transparent' }}>
               <a href="tel:9545430853">
-                <Phone className="w-5 h-5 mr-2" /> (954) 543-0853
+                <Phone className="w-5 h-5 mr-2" /> Call (954) 543-0853
               </a>
             </Button>
           </div>
@@ -96,15 +96,15 @@ export default function AboutPage() {
                     style={{ background: bg || '#E8EFF6', borderColor: HAIRLINE }}>
                     <img src={image} alt={name}
                       className={`w-full h-full object-cover ${objectPosition}`} />
-                    <div className="absolute bottom-4 left-4 px-3 py-1.5 text-xs font-semibold text-white"
+                    <div className="absolute bottom-4 left-4 px-3 py-1.5 text-[13px] font-semibold text-white"
                       style={{ background: NAVY }}>
-                      NPN: {npn}
+                      NPN: {npn} · FL G017203
                     </div>
                   </div>
                 </div>
 
                 <div className="w-full md:w-3/5">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] mb-2" style={{ color: BLUE }}>{title}</p>
+                  <p className="text-[13px] font-semibold uppercase tracking-[0.12em] mb-2" style={{ color: BLUE }}>{title}</p>
                   <h3 className="text-3xl md:text-4xl font-medium mb-4" style={{ color: NAVY }}>{name}</h3>
                   <p className="leading-relaxed text-base mb-6" style={{ color: SLATE }}>{bio}</p>
 
@@ -114,10 +114,10 @@ export default function AboutPage() {
                   </blockquote>
 
                   <div className="mb-8">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.16em] mb-3" style={{ color: NAVY }}>Specialties</p>
+                    <p className="text-[13px] font-semibold uppercase tracking-[0.12em] mb-3" style={{ color: NAVY }}>Specialties</p>
                     <div className="flex flex-wrap gap-2">
                       {specialties.map(s => (
-                        <span key={s} className="px-3 py-1.5 text-xs font-medium border bg-white"
+                        <span key={s} className="px-3 py-2 text-[14px] font-medium border bg-white"
                           style={{ borderColor: HAIRLINE, color: NAVY }}>
                           {s}
                         </span>

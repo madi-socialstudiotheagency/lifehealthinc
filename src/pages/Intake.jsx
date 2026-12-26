@@ -25,7 +25,7 @@ const NATGEN_QUICK_QUOTE_URL =
 const INSTABRAIN_URL = 'https://matthewchristpheranderson.instabrain.io/';
 
 const fieldClass =
-  'w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500';
+  'w-full min-h-[48px] rounded-lg border border-slate-300 bg-white px-3 py-3 text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500';
 
 const visible = (field, answers) =>
   !field.showIf || answers[field.showIf.field] === field.showIf.equals;
@@ -163,13 +163,13 @@ function Field({ field, value, onChange, error }) {
   }
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-semibold text-slate-800 mb-1">
+      <label htmlFor={id} className="mb-1.5 block text-[15px] font-semibold text-[#0C2340]">
         {field.label}{field.required && <span className="text-red-600"> *</span>}
       </label>
       {control}
-      {field.help && <p className="text-xs text-slate-500 mt-1">{field.help}</p>}
-      {field.secure && <p className="text-xs text-slate-500 mt-1 flex items-center gap-1"><Lock className="w-3 h-3" /> Encrypted. Never emailed, shared only with the insurance carrier.</p>}
-      {error && <p className="text-xs text-red-600 mt-1">{error}</p>}
+      {field.help && <p className="mt-1 text-[14px] text-[#2B3D52]">{field.help}</p>}
+      {field.secure && <p className="mt-1 flex items-center gap-1 text-[14px] text-[#2B3D52]"><Lock className="w-3 h-3" /> Encrypted. Never emailed, shared only with the insurance carrier.</p>}
+      {error && <p className="mt-1 text-[14px] text-red-600">{error}</p>}
     </div>
   );
 }

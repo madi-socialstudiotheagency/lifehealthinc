@@ -129,6 +129,9 @@ export default function ContactForm({ variant = 'default' }) {
       <CardContent className={concierge ? 'p-6 pt-0' : ''}>
         <form onSubmit={handleSubmit} className={concierge ? 'space-y-4' : 'space-y-6'}>
           <FormGuardFields idPrefix="contact" />
+          <p className="text-[15px] leading-relaxed" style={{ color: '#2B3D52' }}>
+            Direct to Matthew — never sold to call centers.
+          </p>
           <div className={`grid md:grid-cols-2 ${concierge ? 'gap-4' : 'gap-6'}`}>
             <div className="space-y-2">
               <Label htmlFor="firstName" style={{ color: variant === 'embedded' ? '#F4F6FA' : '#334155' }}>

@@ -231,7 +231,7 @@ Reply the way a warm, quick person texting would: one or two SHORT paragraphs se
       {/* Floating Chat Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-[5.75rem] md:bottom-20 right-3 md:right-6 text-white rounded-full shadow-2xl focus:outline-none focus:ring-4 focus:ring-blue-500/40 transition-all hover:scale-105 z-50 w-11 h-11 md:w-14 md:h-14 md:p-4 flex items-center justify-center"
+        className="fixed bottom-[5.75rem] md:bottom-20 right-3 md:right-6 text-white rounded-full shadow-2xl focus:outline-none focus:ring-4 focus:ring-blue-500/40 transition-all hover:scale-105 z-50 h-12 w-12 md:w-14 md:h-14 md:p-4 flex items-center justify-center"
         style={{ background: NAVY }}
         aria-label={isOpen ? "Close chat" : "Chat with us"}
       >

@@ -12,10 +12,13 @@ export const PHONE_SCHEMA = `+1-${PUBLIC_PHONE_DIGITS.slice(0, 3)}-${PUBLIC_PHON
 
 export const MATTHEW_NAME = 'Matthew Anderson';
 export const MATTHEW_TITLE = 'Founder & Licensed Broker';
+export const FL_LICENSE = 'G017203';
 export const MATTHEW_ORG = 'LifeHealthInc';
 export const MATTHEW_EMAIL = 'matthew@lifehealthinc.org';
 export const SITE_URL = 'https://lifehealthinc.org';
 export const SITE_URL_WWW = 'https://www.lifehealthinc.org';
+export const EDUCATED_AGENT_HANDLE = '@educatedinsuranceagent';
+export const EDUCATED_AGENT_INSTAGRAM = 'https://www.instagram.com/educatedinsuranceagent/';
 
 export const BOOKING_URL = 'https://calendar.app.google/PPHmKuDkzyVvjcxN9';
 /** Embeddable Google Calendar appointment schedule (iframes cannot follow the short booking link). */

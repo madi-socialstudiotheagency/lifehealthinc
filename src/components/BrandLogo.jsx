@@ -2,9 +2,9 @@
 // background, public/brand/) plus the name set in live text, so it stays sharp
 // at every size and never depends on a third-party image host.
 
-export default function BrandLogo({ size = 40, tone = 'light', showName = true, className = '' }) {
+export default function BrandLogo({ size = 40, tone = 'light', showName = true, taglineClassName = 'hidden sm:block', className = '' }) {
   const text = tone === 'light' ? '#FFFFFF' : '#0C2340';
-  const sub = tone === 'light' ? 'rgba(255,255,255,0.65)' : '#5b6b85';
+  const sub = tone === 'light' ? '#F8F6F1' : '#2B3D52';
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <img
@@ -21,7 +21,7 @@ export default function BrandLogo({ size = 40, tone = 'light', showName = true, 
           <span className="block font-display font-medium tracking-tight whitespace-nowrap" style={{ color: text, fontSize: Math.max(17, size * 0.48) }}>
             LifeHealthInc
           </span>
-          <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] mt-1 whitespace-nowrap" style={{ color: sub }}>
+          <span className={`mt-1 text-[12px] font-semibold uppercase tracking-[0.14em] whitespace-nowrap ${taglineClassName}`} style={{ color: sub }}>
             Independent Insurance Brokerage
           </span>
         </span>

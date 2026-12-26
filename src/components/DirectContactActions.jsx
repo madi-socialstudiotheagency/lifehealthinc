@@ -9,9 +9,9 @@ import {
 
 const ACTIONS = [
   { key: 'call', href: PHONE_TEL, label: `Call ${PHONE_DISPLAY}`, short: 'Call', Icon: Phone },
-  { key: 'text', href: PHONE_SMS, label: `Text ${PHONE_DISPLAY}`, short: 'Text', Icon: MessageSquare },
+  { key: 'text', href: PHONE_SMS, label: `Text Matthew`, short: 'Text Matthew', Icon: MessageSquare },
   { key: 'email', href: `mailto:${MATTHEW_EMAIL}`, label: MATTHEW_EMAIL, short: 'Email', Icon: Mail },
-  { key: 'book', href: BOOKING_URL, label: 'Book a Call', short: 'Book a Call', Icon: Calendar, external: true },
+  { key: 'book', href: BOOKING_URL, label: 'Book a Free Call', short: 'Book a Free Call', Icon: Calendar, external: true },
 ];
 
 export default function DirectContactActions({ tone = 'dark', compact = false }) {
@@ -23,8 +23,8 @@ export default function DirectContactActions({ tone = 'dark', compact = false })
           key={key}
           href={href}
           {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-          className={`inline-flex items-center justify-center gap-2 rounded-xl font-bold transition-colors ${
-            compact ? 'px-3 py-2 text-xs' : 'px-4 py-2.5 text-sm'
+          className={`inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl font-bold transition-colors ${
+            compact ? 'px-3 py-2 text-[13px]' : 'px-4 py-2.5 text-[15px]'
           }`}
           style={
             dark

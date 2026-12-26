@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import {
   ArrowRight, Linkedin, Instagram, Twitter, Youtube, Facebook,
-  Menu, X, Users, ChevronDown,
+  Menu, X, Users, ChevronDown, Phone,
   Heart, Shield, Activity, TrendingUp, Home as HomeIcon,
   Stethoscope, DollarSign, FileText
 } from 'lucide-react';
@@ -11,10 +11,11 @@ import QuickContactBar from "./components/QuickContactBar";
 import BrandLogo from "./components/BrandLogo";
 import DirectContactActions from "./components/DirectContactActions";
 import FormGuardFields from "./components/FormGuardFields";
+import EducatedAgentHandle from "./components/EducatedAgentHandle";
 import { Button } from "@/components/ui/button";
 import { NAVY, BLUE, PAPER, HAIRLINE, BOOKING_URL } from "@/lib/brand";
 import {
-  PHONE_DISPLAY, PHONE_TEL, PHONE_SMS, MATTHEW_EMAIL, ADDRESS,
+  PHONE_DISPLAY, PHONE_TEL, PHONE_SMS, MATTHEW_EMAIL, ADDRESS, FL_LICENSE,
 } from "@/data/contact";
 
 const NewsletterSignup = lazy(() => import("./components/NewsletterSignup"));
@@ -39,7 +40,7 @@ function ServicesDropdown({ onClose }) {
       style={{ borderColor: HAIRLINE, boxShadow: '0 12px 32px rgba(12,35,64,0.12)' }}
     >
       <div className="p-5">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] mb-4" style={{ color: BLUE }}>
+        <p className="text-[13px] font-semibold uppercase tracking-[0.12em] mb-4" style={{ color: BLUE }}>
           All Services
         </p>
         <div className="grid grid-cols-2 gap-1">
@@ -57,8 +58,8 @@ function ServicesDropdown({ onClose }) {
                 <Icon className="w-4 h-4" style={{ color: BLUE }} />
               </div>
               <div>
-                <p className="text-sm font-semibold" style={{ color: NAVY }}>{label}</p>
-                <p className="text-xs text-slate-500">{desc}</p>
+                <p className="text-[15px] font-semibold" style={{ color: NAVY }}>{label}</p>
+                <p className="text-[14px]" style={{ color: '#2B3D52' }}>{desc}</p>
               </div>
             </Link>
           ))}
@@ -122,34 +123,35 @@ export default function Layout({ children, currentPageName }) {
         :root{--brand-primary:#0C2340;--brand-secondary:#0F4C81;--brand-accent:#FFFFFF;--brand-text-on-primary:#FFFFFF}
         .social-icon{width:32px;height:32px;border-radius:4px;background:rgba(255,255,255,0.08);color:white;transition:background .2s ease;display:flex;align-items:center;justify-content:center}
         .social-icon:hover{background:rgba(255,255,255,0.16);color:#FFFFFF}
-        .header-link{color:rgba(255,255,255,0.88);text-decoration:none;font-weight:500;font-size:14px;padding:.45rem .75rem;border-radius:4px;transition:color .15s ease,background .15s ease;display:flex;align-items:center;gap:4px;white-space:nowrap}
-        .header-link:hover,.header-link.active{background:rgba(255,255,255,0.08);color:#FFFFFF}
-        .header-logo{height:42px;width:auto}
+        .header-link{color:#FFFFFF;text-decoration:none;font-weight:600;font-size:15px;padding:.7rem .55rem;min-height:48px;border-radius:4px;transition:color .15s ease,background .15s ease;display:flex;align-items:center;gap:4px;white-space:nowrap}
+        .header-link:hover,.header-link.active{background:rgba(255,255,255,0.12);color:#FFFFFF}
+        @media (min-width:1024px) and (max-width:1279px){.header-link{padding:.7rem .4rem}}
+        .header-logo{height:44px;width:auto}
         [data-base44-id],[data-base44-tag],a[href*="base44"],a[href*="Base44"],div[class*="base44"],
         footer:has(a[href*="base44"]),[data-base44],.base44-powered,.powered-by-base44,
         div:has(a[href*="base44.com"]){display:none!important;visibility:hidden!important;opacity:0!important;position:absolute!important;left:-9999px!important;pointer-events:none!important}
       `}</style>
 
       <div
-        className="w-full text-center py-1.5 px-4 text-xs font-medium tracking-wide text-white/90"
+        className="w-full text-center py-2 px-4 text-[13px] font-semibold tracking-wide text-white"
         style={{ background: NAVY, borderBottom: '1px solid rgba(255,255,255,0.08)' }}
       >
-        <span className="sm:hidden">Independent Insurance Brokerage · NPN 20770864</span>
-        <span className="hidden sm:inline">Independent Insurance Brokerage · NPN 20770864 · Apply online · (954) 543-0853</span>
+        <span className="sm:hidden">Independent Insurance Brokerage · NPN 20770864 · FL {FL_LICENSE}</span>
+        <span className="hidden sm:inline">Independent Insurance Brokerage · NPN 20770864 · FL License {FL_LICENSE} · Apply online · (954) 543-0853</span>
       </div>
 
       <header
         className="sticky top-0 z-50 w-full py-3 text-white"
         style={{ background: NAVY, borderBottom: '1px solid rgba(255,255,255,0.08)' }}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-4 xl:px-8">
+          <div className="flex items-center justify-between gap-2 xl:gap-5">
 
-            <Link to={createPageUrl("Home")} className="flex items-center gap-2 flex-shrink-0">
-              <BrandLogo size={40} />
+            <Link to={createPageUrl("Home")} className="flex shrink-0 items-center gap-2">
+              <BrandLogo size={40} taglineClassName="hidden 2xl:block" />
             </Link>
 
-            <nav className="hidden lg:flex items-center gap-0.5" aria-label="Main">
+            <nav className="hidden lg:flex items-center gap-0.5 xl:ml-6" aria-label="Main">
               <Link to={createPageUrl("Home")} className={`header-link ${currentPageName === 'Home' ? 'active' : ''}`}>Home</Link>
 
               <div className="relative" ref={dropdownRef}>
@@ -174,11 +176,13 @@ export default function Layout({ children, currentPageName }) {
               <Link to={createPageUrl("Contact")} className={`header-link ${currentPageName === 'Contact' ? 'active' : ''}`}>Contact</Link>
             </nav>
 
-            <div className="hidden lg:flex items-center gap-2.5 flex-shrink-0">
+            <div className="hidden lg:flex items-center gap-1.5 xl:gap-2.5 flex-shrink-0">
               <a
                 href={PHONE_TEL}
-                className="hidden xl:inline-flex items-center whitespace-nowrap text-sm font-semibold text-white/90 hover:text-white"
+                className="inline-flex min-h-[48px] items-center gap-1.5 whitespace-nowrap rounded-md px-2 text-[15px] font-semibold text-white hover:bg-white/10 xl:px-2.5"
+                aria-label={`Call ${PHONE_DISPLAY}`}
               >
+                <Phone className="h-4 w-4" aria-hidden="true" />
                 {PHONE_DISPLAY}
               </a>
               <Button
@@ -217,13 +221,21 @@ export default function Layout({ children, currentPageName }) {
               </div>
             </div>
 
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-md hover:bg-white/10 transition-colors"
-              aria-label="Toggle menu"
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
+            <div className="flex flex-shrink-0 items-center gap-1 lg:hidden">
+              <a
+                href={PHONE_TEL}
+                className="inline-flex min-h-[48px] items-center whitespace-nowrap rounded-md px-2 text-[13px] font-semibold text-white"
+              >
+                {PHONE_DISPLAY}
+              </a>
+              <button
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="inline-flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-md hover:bg-white/10 transition-colors"
+                aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+              >
+                {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              </button>
+            </div>
           </div>
 
           {mobileMenuOpen && (
@@ -252,7 +264,7 @@ export default function Layout({ children, currentPageName }) {
                       <Link
                         key={page}
                         to={createPageUrl(page)}
-                        className="flex items-center gap-2 px-3 py-2 rounded-md text-sm text-slate-300 hover:text-white hover:bg-white/10"
+                        className="flex min-h-[48px] items-center gap-2 px-3 py-2 rounded-md text-base text-white hover:bg-white/10"
                         onClick={() => { setMobileMenuOpen(false); setMobileServicesOpen(false); }}
                       >
                         <Icon className="w-4 h-4 text-white/80" />
@@ -273,7 +285,7 @@ export default function Layout({ children, currentPageName }) {
                   <a
                     href={PHONE_TEL}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center justify-center rounded-md py-3 font-semibold text-sm"
+                    className="flex min-h-[48px] items-center justify-center rounded-md py-3 font-semibold text-base"
                     style={{ background: 'rgba(255,255,255,0.12)', color: '#FFFFFF' }}
                   >
                     Call {PHONE_DISPLAY}
@@ -281,15 +293,15 @@ export default function Layout({ children, currentPageName }) {
                   <a
                     href={PHONE_SMS}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center justify-center rounded-md py-3 font-semibold text-sm"
+                    className="flex min-h-[48px] items-center justify-center rounded-md py-3 font-semibold text-base"
                     style={{ background: 'rgba(255,255,255,0.12)', color: '#FFFFFF' }}
                   >
-                    Text {PHONE_DISPLAY}
+                    Text Matthew
                   </a>
                   <a
                     href={`mailto:${MATTHEW_EMAIL}`}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center justify-center rounded-md py-3 font-semibold text-sm"
+                    className="flex min-h-[48px] items-center justify-center rounded-md py-3 font-semibold text-base"
                     style={{ background: 'rgba(255,255,255,0.12)', color: '#FFFFFF' }}
                   >
                     Email {MATTHEW_EMAIL}
@@ -335,14 +347,14 @@ export default function Layout({ children, currentPageName }) {
       </header>
 
       <main className="flex-grow">{children}</main>
-      <Suspense fallback={null}><AIAssistant hidden={mobileMenuOpen} /></Suspense>
-      <QuickContactBar hidden={mobileMenuOpen} />
+      <Suspense fallback={null}><AIAssistant hidden={mobileMenuOpen || currentPageName === 'Connect'} /></Suspense>
+      <QuickContactBar hidden={mobileMenuOpen || currentPageName === 'Connect'} />
 
       {currentPageName !== 'Clients' && (
         <div className="py-12" style={{ background: NAVY }}>
           <div className="max-w-6xl mx-auto px-4 text-center">
             <h3 className="text-2xl md:text-3xl font-medium mb-2 text-white">Already a Client?</h3>
-            <p className="text-slate-300 mb-6 text-sm max-w-xl mx-auto">
+            <p className="text-[#F8F6F1] mb-6 text-base max-w-xl mx-auto">
               Access your policy, update beneficiaries, or manage your coverage through your carrier's portal.
             </p>
             <Button asChild size="lg" style={{ backgroundColor: '#FFFFFF', color: NAVY }} className="font-semibold rounded-md">
@@ -359,8 +371,8 @@ export default function Layout({ children, currentPageName }) {
         <div className="py-8" style={{ background: '#0A1C33', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
           <div className="max-w-6xl mx-auto px-4 text-center flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-8">
             <div>
-              <p className="text-sm font-semibold text-slate-200">Are you a CPA, Attorney, Financial Advisor, or Realtor?</p>
-              <p className="text-xs text-slate-400 mt-0.5">Earn referral income by sending clients our way.</p>
+              <p className="text-base font-semibold text-white">Are you a CPA, Attorney, Financial Advisor, or Realtor?</p>
+              <p className="text-[15px] text-[#F8F6F1] mt-0.5">Earn referral income by sending clients our way.</p>
             </div>
             <Button asChild style={{ backgroundColor: BLUE, color: '#FFFFFF' }} className="font-semibold whitespace-nowrap rounded-md">
               <Link to={createPageUrl("Partners")}>
@@ -383,9 +395,10 @@ export default function Layout({ children, currentPageName }) {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
             <div className="col-span-2 md:col-span-1">
               <BrandLogo size={44} className="mb-4" />
-              <p className="text-xs text-slate-400 leading-relaxed">
+              <p className="text-[15px] text-[#F8F6F1] leading-relaxed">
                 Licensed insurance brokerage serving clients nationwide. We shop top-rated carriers to find the best coverage at the best price.
               </p>
+              <p className="mt-3 text-[14px] font-semibold text-white">NPN 20770864 · FL License {FL_LICENSE}</p>
               <div className="flex gap-2 mt-4">
                 {[
                   { href: 'https://www.linkedin.com/in/matthew-anderson-797939296/', Icon: Linkedin },
@@ -402,8 +415,8 @@ export default function Layout({ children, currentPageName }) {
             </div>
 
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] mb-3 text-white/70">Services</p>
-              <ul className="space-y-1.5 text-sm text-slate-400">
+              <p className="text-[13px] font-semibold uppercase tracking-[0.12em] mb-3 text-white">Services</p>
+              <ul className="space-y-2 text-[15px] text-[#F8F6F1]">
                 {serviceLinks.map(({ label, page }) => (
                   <li key={page}>
                     <Link to={createPageUrl(page)} className="hover:text-white transition-colors">{label}</Link>
@@ -413,8 +426,8 @@ export default function Layout({ children, currentPageName }) {
             </div>
 
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] mb-3 text-white/70">Company</p>
-              <ul className="space-y-1.5 text-sm text-slate-400">
+              <p className="text-[13px] font-semibold uppercase tracking-[0.12em] mb-3 text-white">Company</p>
+              <ul className="space-y-2 text-[15px] text-[#F8F6F1]">
                 {[
                   { label: 'About Us', page: 'About' },
                   { label: 'Blog & Resources', page: 'Blog' },
@@ -430,8 +443,8 @@ export default function Layout({ children, currentPageName }) {
             </div>
 
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] mb-3 text-white/70">Contact</p>
-              <ul className="space-y-2 text-sm text-slate-400">
+              <p className="text-[13px] font-semibold uppercase tracking-[0.12em] mb-3 text-white">Contact</p>
+              <ul className="space-y-2 text-[15px] text-[#F8F6F1]">
                 <li>
                   <a href={PHONE_TEL} className="hover:text-white transition-colors text-white">
                     Call {PHONE_DISPLAY}
@@ -447,7 +460,7 @@ export default function Layout({ children, currentPageName }) {
                     {MATTHEW_EMAIL}
                   </a>
                 </li>
-                <li className="leading-relaxed text-xs pt-1">
+                <li className="leading-relaxed text-[15px] pt-1 text-white">
                   {ADDRESS.street}<br />
                   {ADDRESS.city}, {ADDRESS.region} {ADDRESS.postal}
                 </li>
@@ -466,18 +479,21 @@ export default function Layout({ children, currentPageName }) {
             </div>
           </div>
 
-          <div className="pt-6 flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-slate-500" style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}>
+          <div className="pt-6 flex flex-col md:flex-row justify-between items-center gap-3 text-[14px] text-[#F8F6F1]" style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}>
             <p>© {new Date().getFullYear()} LifeHealthInc LLC. All rights reserved. Licensed Insurance Brokerage.</p>
+            <EducatedAgentHandle tone="dark" showSite />
             <div className="flex gap-4">
-              <Link to={createPageUrl("Privacy")} className="hover:text-slate-300 transition-colors">Privacy Policy</Link>
-              <Link to={createPageUrl("Terms")} className="hover:text-slate-300 transition-colors">Terms of Use</Link>
+              <Link to={createPageUrl("Privacy")} className="hover:text-white transition-colors">Privacy Policy</Link>
+              <Link to={createPageUrl("Terms")} className="hover:text-white transition-colors">Terms of Use</Link>
             </div>
           </div>
         </div>
       </footer>
 
       <FormGuardFields idPrefix="layout" />
-      <div className="h-[calc(6.5rem+env(safe-area-inset-bottom))] md:h-40" style={{ background: NAVY }} aria-hidden="true" />
+      {currentPageName !== 'Connect' && (
+        <div className="h-[calc(6.5rem+env(safe-area-inset-bottom))] md:h-40" style={{ background: NAVY }} aria-hidden="true" />
+      )}
     </div>
   );
 }
