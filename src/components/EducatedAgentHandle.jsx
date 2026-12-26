@@ -7,7 +7,7 @@ export default function EducatedAgentHandle({ tone = 'light', showSite = false, 
   const siteColor = tone === 'dark' ? 'rgba(255,255,255,0.62)' : NAVY;
 
   return (
-    <span className={`inline-flex items-center gap-1.5 text-[12px] font-semibold ${className}`}>
+    <span className={`inline-flex max-w-full flex-wrap items-center gap-x-1.5 gap-y-1 text-[12px] font-semibold ${className}`}>
       {showSite && (
         <>
           <a href="https://lifehealthinc.org" className="hover:underline underline-offset-2" style={{ color: siteColor }}>
@@ -22,6 +22,7 @@ export default function EducatedAgentHandle({ tone = 'light', showSite = false, 
         rel="noopener noreferrer"
         className="inline-flex items-center gap-1 hover:underline underline-offset-2"
         style={{ color }}
+        aria-label="Your Educated Insurance Agent on Instagram"
       >
         <Instagram className="h-3.5 w-3.5" aria-hidden="true" />
         {EDUCATED_AGENT_HANDLE}

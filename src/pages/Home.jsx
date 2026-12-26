@@ -8,11 +8,10 @@ import {
   ChevronRight, ArrowRight
 } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import DirectContactActions from '../components/DirectContactActions';
 import DesignatedBrokerSheet from '../components/DesignatedBrokerSheet';
-import { DesignatedStatusPill } from '../components/DesignatedBrokerScreen';
 import EducatedAgentHandle from '../components/EducatedAgentHandle';
 import { NAVY, BLUE, PAPER, HAIRLINE, SLATE, BRASS, PORTRAIT, BOOKING_URL } from '@/lib/brand';
+import { MATTHEW_EMAIL, PHONE_DISPLAY, PHONE_SMS, PHONE_TEL } from '@/data/contact';
 
 const NewsletterModal = lazy(() => import('../components/NewsletterModal'));
 const TestimonialSlider = lazy(() => import('../components/TestimonialSlider'));
@@ -88,16 +87,20 @@ export default function Home() {
           }}
           aria-hidden="true"
         />
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 lg:py-[5.25rem] grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           <div className="lg:col-span-7">
             <p className="section-kicker">Private-client insurance brokerage</p>
-            <div className="h-px w-16 mb-6" style={{ background: BRASS }} />
-            <h1 className="text-[2.4rem] sm:text-5xl md:text-[3.55rem] font-medium leading-[1.08] mb-5" style={{ color: NAVY }}>
-              Coverage, designated
+            <div className="h-px w-16 mb-7" style={{ background: BRASS }} />
+            <h1
+              className="font-display text-[2.55rem] sm:text-[3.2rem] md:text-[3.85rem] font-medium leading-[1.04] mb-6"
+              style={{ color: NAVY, letterSpacing: '-0.025em' }}
+            >
+              Coverage,{' '}
+              <em className="italic font-medium" style={{ color: BLUE }}>designated</em>
               <br />
               with a licensed broker.
             </h1>
-            <p className="max-w-xl text-[16px] md:text-lg leading-relaxed mb-8" style={{ color: SLATE }}>
+            <p className="max-w-xl text-[16px] md:text-[1.125rem] leading-[1.7] mb-9" style={{ color: SLATE }}>
               Life, health, Medicare and annuity options from appointed carriers. One application, reviewed by Matthew Anderson — no phone call required unless you want one.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
@@ -111,8 +114,22 @@ export default function Home() {
                 </a>
               </Button>
             </div>
-            <div className="mt-5">
-              <DirectContactActions tone="light" />
+            <div className="mt-8 border-t pt-5" style={{ borderColor: 'rgba(184,150,90,0.42)' }}>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] font-semibold tracking-[-0.01em]">
+                <a href={PHONE_TEL} className="underline-offset-4 hover:underline" style={{ color: NAVY }}>
+                  Call {PHONE_DISPLAY}
+                </a>
+                <span aria-hidden="true" style={{ color: BRASS }}>·</span>
+                <a href={PHONE_SMS} className="underline-offset-4 hover:underline" style={{ color: NAVY }}>
+                  Text
+                </a>
+                <span aria-hidden="true" style={{ color: BRASS }}>·</span>
+                <a href={`mailto:${MATTHEW_EMAIL}`} className="underline-offset-4 hover:underline" style={{ color: NAVY }}>
+                  {MATTHEW_EMAIL}
+                </a>
+                <span aria-hidden="true" style={{ color: BRASS }}>·</span>
+                <EducatedAgentHandle />
+              </div>
             </div>
             <p className="mt-6 text-xs tracking-wide" style={{ color: SLATE }}>
               Independent Insurance Brokerage · NPN 20770864 · Apply online in minutes
@@ -120,12 +137,27 @@ export default function Home() {
           </div>
 
           <div className="lg:col-span-5">
-            <figure className="bg-white border p-3 md:p-4" style={{ borderColor: HAIRLINE }}>
+            <figure
+              className="bg-white p-3 md:p-3.5"
+              style={{
+                border: `1px solid ${HAIRLINE}`,
+                boxShadow: '0 22px 54px rgba(12,35,64,0.10), 0 2px 8px rgba(12,35,64,0.04)',
+              }}
+            >
+              <div className="flex items-center justify-between px-1 pb-3">
+                <span className="inline-flex items-center gap-2 text-[10px] font-semibold tracking-[0.16em] uppercase" style={{ color: NAVY }}>
+                  <span className="designated-live-dot" aria-hidden="true" />
+                  Designated Broker
+                </span>
+                <span className="text-[10px] font-semibold tracking-[0.16em] uppercase" style={{ color: BRASS }}>
+                  Direct
+                </span>
+              </div>
               <button
                 type="button"
                 onClick={() => setDesignatedOpen(true)}
                 className="relative block w-full overflow-hidden text-left"
-                style={{ border: `1px solid ${BRASS}` }}
+                style={{ border: `1px solid ${HAIRLINE}` }}
                 aria-haspopup="dialog"
                 aria-expanded={designatedOpen}
                 aria-label="Open designated broker screen for Matthew Anderson"
@@ -135,23 +167,20 @@ export default function Home() {
                   alt="Matthew Anderson, Founder and Licensed Broker"
                   className="w-full aspect-[4/5] object-cover object-top"
                 />
-                <span className="absolute top-3 left-3">
-                  <DesignatedStatusPill />
-                </span>
               </button>
-              <figcaption className="pt-4 pb-1 px-1">
-                <p className="font-display text-xl font-medium" style={{ color: NAVY }}>Matthew Anderson</p>
-                <p className="text-xs tracking-[0.12em] uppercase mt-1" style={{ color: BRASS }}>
+              <figcaption className="px-1 pt-4 pb-1">
+                <p className="font-display text-[1.45rem] font-medium tracking-[-0.02em]" style={{ color: NAVY }}>Matthew Anderson</p>
+                <p className="text-[11px] tracking-[0.14em] uppercase mt-1.5" style={{ color: BRASS }}>
                   Founder & Licensed Broker · NPN 20770864
                 </p>
-                <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t pt-3" style={{ borderColor: HAIRLINE }}>
                   <button
                     type="button"
                     onClick={() => setDesignatedOpen(true)}
                     className="text-xs font-semibold tracking-wide underline-offset-4 hover:underline"
                     style={{ color: BLUE }}
                   >
-                    View designated broker
+                    View designated broker →
                   </button>
                   <EducatedAgentHandle />
                 </div>
