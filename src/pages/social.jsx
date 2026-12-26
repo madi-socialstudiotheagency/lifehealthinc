@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Facebook, Instagram, Linkedin, Twitter, Youtube } from 'lucide-react';
 
-const NAVY = '#081730';
-const BLUE = '#1A3586';
+const NAVY = '#0C2340';
+const BLUE = '#0F4C81';
 
 const CHANNELS = [
   { label: 'Instagram', handle: '@lifehealthinc', href: 'https://www.instagram.com/lifehealthinc', Icon: Instagram },

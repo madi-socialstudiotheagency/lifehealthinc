@@ -5,8 +5,8 @@ module.exports = {
   theme: {
   	extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
-        display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+        sans: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+        display: ['Newsreader', 'Georgia', 'Times New Roman', 'serif'],
       },
   		borderRadius: {
   			lg: 'var(--radius)',
@@ -14,6 +14,20 @@ module.exports = {
   			sm: 'calc(var(--radius) - 4px)'
   		},
   		colors: {
+        navy: {
+          DEFAULT: '#0C2340',
+          hover: '#0A3963',
+        },
+        trust: {
+          DEFAULT: '#0F4C81',
+          hover: '#0A3963',
+        },
+        paper: '#F8F6F1',
+        stone: '#F3F5F8',
+        hairline: '#E2DFD7',
+        brass: '#B8965A',
+        ink: '#0F172A',
+        tint: '#E8EFF6',
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {

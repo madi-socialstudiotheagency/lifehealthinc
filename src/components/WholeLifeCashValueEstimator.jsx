@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
@@ -93,7 +93,7 @@ export default function WholeLifeCashValueEstimator() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Calculator className="w-5 h-5" style={{ color: '#3B82F6' }} />
+            <Calculator className="w-5 h-5" style={{ color: '#0F4C81' }} />
             Cash Value Projection Calculator
           </CardTitle>
         </CardHeader>

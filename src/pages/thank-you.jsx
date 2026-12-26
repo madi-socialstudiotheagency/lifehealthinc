@@ -40,7 +40,7 @@ const formTypeConfig = {
     title: "Message Received!",
     subtitle: "Thank you for contacting LifeHealthInc. We'll respond promptly.",
     icon: MessageCircle,
-    iconColor: "#3B82F6",
+    iconColor: "#0F4C81",
     nextSteps: [
       "A team member will review your message within 4 business hours",
       "We'll respond via your preferred contact method",
@@ -59,7 +59,7 @@ const formTypeConfig = {
     title: "Partnership Application Submitted!",
     subtitle: "We're excited about the potential to work together.",
     icon: Users,
-    iconColor: "#8B5CF6",
+    iconColor: "#0F4C81",
     nextSteps: [
       "Our partnership team will review your application within 1 business day",
       "We'll schedule a discovery call to discuss collaboration opportunities",
@@ -79,7 +79,7 @@ const formTypeConfig = {
     title: "Chat Message Sent!",
     subtitle: "Thanks for reaching out through our live chat.",
     icon: MessageCircle,
-    iconColor: "#06B6D4",
+    iconColor: "#0F4C81",
     nextSteps: [
       "A licensed professional will respond within 30 minutes during business hours",
       "After hours? We'll get back to you first thing the next business day",
@@ -98,7 +98,7 @@ const formTypeConfig = {
     title: "Welcome to Our Newsletter!",
     subtitle: "You're now subscribed to weekly financial insights from LifeHealthInc.",
     icon: Mail,
-    iconColor: "#3B82F6",
+    iconColor: "#0F4C81",
     nextSteps: [
       "Check your email for a confirmation message",
       "You'll receive your first newsletter within a week",
@@ -225,7 +225,7 @@ export default function ThankYouPage() {
       <meta name="robots" content="noindex, nofollow" />
       <div
         className="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8"
-        style={{ background: 'linear-gradient(to bottom, #081730 0%, #1A3586 100%)' }}
+        style={{ background: '#0C2340' }}
       >
         <div className="thank-you-container w-full max-w-2xl">
           <Card className="bg-white/10 border-white/20 text-white shadow-2xl overflow-hidden">
@@ -282,7 +282,7 @@ export default function ThankYouPage() {
                   asChild
                   size="lg"
                   className="w-full font-bold text-lg transform hover:scale-105 transition-all duration-300"
-                  style={{ background: 'linear-gradient(135deg, #1A3586, #3D6B9E)', color: '#FFFFFF' }}
+                  style={{ background: '#0C2340', color: '#FFFFFF' }}
                 >
                   {config.primaryCTA.external ? (
                     <a
@@ -339,7 +339,7 @@ export default function ThankYouPage() {
                   <a
                     href="tel:9545430853"
                     className="flex items-center gap-2 hover:text-white transition-colors"
-                    style={{ color: '#60A5FA' }}
+                    style={{ color: '#0F4C81' }}
                   >
                     <Phone className="w-4 h-4" />
                     (954) 543-0853
@@ -348,7 +348,7 @@ export default function ThankYouPage() {
                   <a
                     href="mailto:info@lifehealthinc.org"
                     className="flex items-center gap-2 hover:text-white transition-colors"
-                    style={{ color: '#60A5FA' }}
+                    style={{ color: '#0F4C81' }}
                   >
                     <Mail className="w-4 h-4" />
                     info@lifehealthinc.org

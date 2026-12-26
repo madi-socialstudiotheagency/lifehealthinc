@@ -2,10 +2,12 @@ import { useState } from 'react';
 import { X, UserPlus, CheckCircle2, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { base44 } from '@/api/base44Client';
+import FormGuardFields from './FormGuardFields';
+import { submitProtectedLead } from '@/lib/formGuard';
 
 const GOLD = '#FFFFFF';
-const DARK1 = '#081730';
-const DARK2 = '#1A3586';
+const DARK1 = '#0C2340';
+const DARK2 = '#0F4C81';
 
 export default function ReferralForm({ open, onClose }) {
   const [submitted, setSubmitted] = useState(false);
@@ -45,6 +47,18 @@ export default function ReferralForm({ open, onClose }) {
     setLoading(true);
     setError('');
     try {
+    const guarded = await submitProtectedLead('referral', {
+      firstName: form.refFirstName,
+      lastName: form.refLastName,
+      email: form.refEmail || form.referrerEmail,
+      phone: form.refPhone,
+      name: `${form.refFirstName} ${form.refLastName}`.trim(),
+    });
+    if (!guarded.ok) {
+      setError(guarded.message);
+      setLoading(false);
+      return;
+    }
     await base44.entities.Lead.create({
       firstName: form.refFirstName,
       lastName: form.refLastName,
@@ -84,7 +98,7 @@ export default function ReferralForm({ open, onClose }) {
       style={{ background: 'rgba(0,0,0,0.80)' }}
       onClick={e => e.target === e.currentTarget && (onClose(), reset())}>
       <div className="w-full max-w-lg rounded-2xl overflow-hidden shadow-2xl my-4"
-        style={{ background: `linear-gradient(160deg, ${DARK1}, ${DARK2})`, border: `1px solid ${GOLD}30` }}>
+        style={{ background: DARK1, border: `1px solid ${GOLD}30` }}>
 
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b" style={{ borderColor: `${GOLD}25` }}>
@@ -106,12 +120,13 @@ export default function ReferralForm({ open, onClose }) {
                 Thank you! A licensed broker will reach out to your referral within 24 hours. We appreciate you helping protect the people you care about.
               </p>
               <Button onClick={() => { onClose(); reset(); }} className="w-full font-bold rounded-xl"
-                style={{ background: `linear-gradient(135deg, ${GOLD}, #C9D8FF)`, color: DARK1 }}>
+                style={{ background: DARK2, color: '#FFFFFF' }}>
                 Done
               </Button>
             </div>
           ) : (
             <div className="space-y-6">
+              <FormGuardFields idPrefix="referral" />
 
               {/* Your Info */}
               <div>
@@ -204,7 +219,7 @@ export default function ReferralForm({ open, onClose }) {
 
               {error && <p className="text-sm text-red-300 mb-3 text-center">{error}</p>}
               <Button onClick={handleSubmit} disabled={!canSubmit || loading} className="w-full font-bold rounded-xl py-6 text-base"
-                style={{ background: canSubmit ? `linear-gradient(135deg, ${GOLD}, #C9D8FF)` : 'rgba(255,255,255,0.1)', color: canSubmit ? DARK1 : '#64748b' }}>
+                style={{ background: canSubmit ? DARK2 : 'rgba(255,255,255,0.1)', color: canSubmit ? '#FFFFFF' : '#64748b' }}>
                 {loading ? 'Submitting…' : 'Submit Referral'} {!loading && <ChevronRight className="w-4 h-4 ml-1" />}
               </Button>
             </div>

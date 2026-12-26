@@ -18,7 +18,6 @@ export const LIFE_CARRIERS = [
   { name: 'Corebridge Financial', domain: 'corebridgefinancial.com', formId: 'life-insurance' },
   { name: 'Pacific Life', domain: 'pacificlife.com', formId: 'life-insurance' },
   { name: 'Prudential', domain: 'prudential.com', formId: 'life-insurance' },
-  { name: 'Americo', domain: 'americo.com', formId: 'final-expense' },
   { name: 'Aflac', domain: 'aflac.com', formId: 'life-insurance' },
 ];
 

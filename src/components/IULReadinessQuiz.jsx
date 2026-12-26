@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { CheckCircle, ArrowRight, ArrowLeft, Target, TrendingUp, DollarSign, Shield, Sparkles, Calendar, RotateCcw } from 'lucide-react';
+import { CheckCircle, ArrowRight, ArrowLeft, Target, TrendingUp, DollarSign, Sparkles, Calendar, RotateCcw } from 'lucide-react';
 
 const questions = [
   {
@@ -182,7 +182,7 @@ export default function IULReadinessQuiz() {
       {/* Question */}
       <div className="text-center mb-8">
         <div className="w-14 h-14 rounded-2xl mx-auto mb-5 flex items-center justify-center"
-          style={{ background: 'linear-gradient(135deg, #1A3586, #3D6B9E)' }}>
+          style={{ background: '#0C2340' }}>
           <Icon className="w-7 h-7 text-[#1C1B30]" />
         </div>
         <h3 className="text-2xl md:text-3xl font-bold text-white mb-2">{q.question}</h3>
@@ -229,7 +229,7 @@ export default function IULReadinessQuiz() {
         )}
         <Button onClick={handleNext} disabled={!selectedOption}
           className={`font-bold rounded-xl py-6 transition-all duration-300 ${currentStep > 0 ? 'flex-1' : 'w-full'} ${selectedOption ? 'hover:scale-105' : 'opacity-40 cursor-not-allowed'}`}
-          style={{ background: 'linear-gradient(135deg, #1A3586, #3D6B9E)', color: '#FFFFFF' }}>
+          style={{ background: '#0C2340', color: '#FFFFFF' }}>
           {isLast ? 'See My Results' : 'Next'} <ArrowRight className="w-4 h-4 ml-2" />
         </Button>
       </div>
@@ -282,7 +282,7 @@ function ResultView({ result, score, maxScore, onReset }) {
 
       <div className="flex flex-col sm:flex-row gap-3">
         <Button asChild size="lg" className="flex-1 font-bold rounded-xl py-6 hover:scale-105 transition-all duration-300"
-          style={{ background: 'linear-gradient(135deg, #1A3586, #3D6B9E)', color: '#FFFFFF' }}>
+          style={{ background: '#0C2340', color: '#FFFFFF' }}>
           <a href="https://calendar.app.google/4MY9jEzUPVwT17t27" target="_blank" rel="noopener noreferrer">
             {result.cta} <ArrowRight className="w-4 h-4 ml-2" />
           </a>

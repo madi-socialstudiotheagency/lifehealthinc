@@ -3,7 +3,6 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Link } from 'react-router-dom';
-import { createPageUrl } from '@/utils';
 import { Home, Shield, Heart, ArrowRight, CheckCircle, Users, Phone, Award } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import ApplyOnlineBand from '@/components/ApplyOnlineBand';
@@ -43,7 +42,7 @@ function MortgageProtectionPage() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative py-20 lg:py-32 overflow-hidden" style={{ background: 'linear-gradient(135deg, #081730 0%, #1A3586 100%)' }}>
+      <section className="relative py-20 lg:py-32 overflow-hidden" style={{ background: '#0C2340' }}>
         <div className="absolute inset-0 opacity-10">
           <div className="absolute inset-0" style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1511895426328-dc8714191300?w=1200)', backgroundSize: 'cover', backgroundPosition: 'center' }} />
         </div>
@@ -61,12 +60,12 @@ function MortgageProtectionPage() {
                 <p className="text-slate-600 mb-4">Enter your ZIP and a licensed broker will find the right plan for your mortgage amount.</p>
                 <div className="flex gap-3">
                   <Input type="text" placeholder="ZIP Code" value={zipCode} onChange={e => setZipCode(e.target.value)} className="flex-1" maxLength={5} />
-                  <Button onClick={handleGetStarted} size="lg" className="font-semibold" style={{ backgroundColor: '#1A3586', color: '#FFFFFF' }}>
+                  <Button onClick={handleGetStarted} size="lg" className="font-semibold" style={{ backgroundColor: '#0F4C81', color: '#FFFFFF' }}>
                     Get Started <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
                 </div>
                 <p className="text-sm text-slate-500 mt-4 text-center">
-                  Or call <a href="tel:9545430853" className="font-semibold hover:underline" style={{ color: '#1A3586' }}>(954) 543-0853</a> for a quote
+                  Or call <a href="tel:9545430853" className="font-semibold hover:underline" style={{ color: '#0F4C81' }}>(954) 543-0853</a> for a quote
                 </p>
               </CardContent>
             </Card>
@@ -109,8 +108,8 @@ function MortgageProtectionPage() {
               return (
                 <Card key={index} className="hover:shadow-lg transition-shadow">
                   <CardContent className="p-6 text-center">
-                    <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4" style={{ backgroundColor: 'rgba(26,53,134,0.12)' }}>
-                      <Icon className="w-8 h-8" style={{ color: '#1A3586' }} />
+                    <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4" style={{ backgroundColor: 'rgba(15,76,129,0.10)' }}>
+                      <Icon className="w-8 h-8" style={{ color: '#0F4C81' }} />
                     </div>
                     <h3 className="text-lg font-bold text-slate-900 mb-3">{type.title}</h3>
                     <p className="text-slate-600 text-sm mb-4">{type.description}</p>
@@ -165,12 +164,12 @@ function MortgageProtectionPage() {
       </section>
 
       {/* Final CTA */}
-      <section className="py-20" style={{ background: 'linear-gradient(135deg, #081730 0%, #1A3586 100%)' }}>
+      <section className="py-20" style={{ background: '#0C2340' }}>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-4xl font-bold text-white mb-4">Don't Let a Mortgage Be the Reason Your Family Loses Their Home</h2>
           <p className="text-xl text-slate-200 mb-8">Most policies are approved within days — no medical exam required. Get your free quote now and have peace of mind by the end of the week.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button asChild size="lg" className="font-bold text-lg px-8" style={{ backgroundColor: '#FFFFFF', color: '#1A3586' }}>
+            <Button asChild size="lg" className="font-bold text-lg px-8" style={{ backgroundColor: '#FFFFFF', color: '#0F4C81' }}>
               <Link to="/get-started/mortgage-protection">
                 Get My Free Quote <ArrowRight className="w-5 h-5 ml-2" />
               </Link>

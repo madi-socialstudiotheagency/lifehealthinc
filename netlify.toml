@@ -5,8 +5,46 @@
 [functions]
   directory = "netlify/functions"
 
+# Former agent profile URLs now belong to Matthew Anderson.
+[[redirects]]
+    from = "/brokers/justin-brabant"
+    to = "/brokers/matthew-anderson"
+    status = 301
+[[redirects]]
+    from = "/justin-brabant"
+    to = "/brokers/matthew-anderson"
+    status = 301
+[[redirects]]
+    from = "/brokers/payton-ferguson"
+    to = "/brokers/matthew-anderson"
+    status = 301
+[[redirects]]
+    from = "/payton-ferguson"
+    to = "/brokers/matthew-anderson"
+    status = 301
+[[redirects]]
+    from = "/brokers/christian-buot"
+    to = "/brokers/matthew-anderson"
+    status = 301
+[[redirects]]
+    from = "/christian-buot"
+    to = "/brokers/matthew-anderson"
+    status = 301
+[[redirects]]
+    from = "/brokers/demarco-carter"
+    to = "/brokers/matthew-anderson"
+    status = 301
+[[redirects]]
+    from = "/brokers/adam-phillips"
+    to = "/brokers/matthew-anderson"
+    status = 301
+[[redirects]]
+    from = "/brokers/luis-sierra"
+    to = "/brokers/matthew-anderson"
+    status = 301
+
 # Single-page app: every path serves index.html so /intake, /carriers etc. load.
 [[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+    from = "/*"
+    to = "/index.html"
+    status = 200

@@ -2,13 +2,15 @@ import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { base44, sendLeadAlert } from '@/api/base44Client';
+import FormGuardFields from './FormGuardFields';
+import { submitProtectedLead } from '@/lib/formGuard';
 import {
   Heart, Shield, Activity, Stethoscope,
-  ChevronRight, ChevronLeft, CheckCircle, DollarSign, Star
+  ChevronRight, ChevronLeft, CheckCircle, Star
 } from 'lucide-react';
 
-const DARK1 = '#081730';
-const DARK2 = '#1A3586';
+const DARK1 = '#0C2340';
+const DARK2 = '#0F4C81';
 const GOLD = '#FFFFFF';
 
 const PRODUCTS = [
@@ -22,7 +24,7 @@ const US_STATES = [
   'AL','AK','AZ','AR','CA','CO','CT','DE','FL','GA','HI','ID','IL','IN','IA',
   'KS','KY','LA','ME','MD','MA','MI','MN','MS','MO','MT','NE','NV','NH','NJ',
   'NM','NY','NC','ND','OH','OK','OR','PA','RI','SC','SD','TN','TX','UT','VT',
-  'VA','WA','WV','WI','WY'
+  'VA','WA','WV','WI','WY','DC'
 ];
 
 // Where each product's visitor goes next, and what it really costs. Every figure
@@ -117,6 +119,12 @@ export default function QuoteCalculator() {
       consentAt: new Date().toISOString(),
     };
     try {
+      const guarded = await submitProtectedLead('quote', lead);
+      if (!guarded.ok) {
+        setSubmitting(false);
+        window.alert(guarded.message);
+        return;
+      }
       await base44.entities.Lead.create(lead);
     } catch (err) {
       // The save can fail, but the lead must never be lost or the button left spinning.
@@ -234,6 +242,7 @@ export default function QuoteCalculator() {
                 <span className="font-bold text-sm" style={{ color: DARK2 }}>{product?.label}</span>
               </div>
               <h3 className="font-black text-lg mb-4" style={{ color: DARK2 }}>Your Information</h3>
+              <FormGuardFields idPrefix="quote" />
               <div className="space-y-3">
                 <div>
                   <label className="text-xs font-semibold text-slate-600 block mb-1">Full Name *</label>
@@ -303,7 +312,7 @@ export default function QuoteCalculator() {
                   onClick={handleSubmit}
                   disabled={submitting || !form.fullName || !form.phone || !form.email || !form.state}
                   className="w-full font-bold text-base py-5"
-                  style={{ background: `linear-gradient(135deg, ${DARK2}, #3D6B9E)`, color: '#fff' }}
+                  style={{ background: DARK2, color: '#fff' }}
                 >
                   {submitting ? 'Sending…' : 'Continue →'}
                 </Button>
@@ -315,7 +324,7 @@ export default function QuoteCalculator() {
         {/* RIGHT PANEL — what it costs, from published sources */}
         <div
           className="rounded-2xl p-6 flex flex-col"
-          style={{ background: `linear-gradient(135deg, ${DARK1}, ${DARK2})`, border: `2px solid ${GOLD}40` }}
+          style={{ background: DARK1, border: `2px solid ${GOLD}40` }}
         >
           <h3 className="text-center font-black text-lg mb-4" style={{ color: GOLD }}>{cost ? cost.title : 'What will it cost?'}</h3>
 

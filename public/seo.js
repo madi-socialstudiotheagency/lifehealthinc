@@ -14,12 +14,12 @@
     '/health-quote': { t: 'Apply for Health Insurance Online | Live Prices', d: 'Apply for health insurance online and see live, affordable plan prices in minutes. Enroll today with no phone call. Open Enrollment for 2027 starts November 1.' },
     '/employers': { t: 'Affordable Business Health Insurance | Small Group Plans', d: 'Affordable health insurance for small businesses and employers. Compare group health, dental, vision, level-funded and ICHRA plans and apply online. Free review.' },
     '/become-your-own-bank': { t: 'Become Your Own Bank | Cash Value Life Insurance Explained', d: 'How business owners use cash value life insurance to build accessible savings, with the real risks explained. Free, no-pressure illustration from a licensed broker.' },
-    '/about': { t: 'About LifeHealthInc | Full-Service Independent Insurance Brokers', d: 'Life, health and everything in between, under one roof. Brokers licensed in all 50 states who compare top-rated carriers and work for you, not the insurer.' },
+    '/about': { t: 'About LifeHealthInc | Full-Service Independent Insurance Brokers', d: 'Life, health and everything in between, under one roof. A multi-state licensed brokerage that compares top-rated carriers and works for you, not the insurer.' },
     '/lifeinsurance': { t: 'Life Insurance Quotes | Term, Whole & IUL | LifeHealthInc', d: 'Compare term, whole life and IUL from top-rated carriers. Coverage from $100K to $10M+, no-exam options, licensed brokers. Get your free quote in minutes.' },
     '/wholelife': { t: 'Whole Life Insurance Quotes & Guide | LifeHealthInc', d: 'Lifetime coverage with guaranteed cash value. See how whole life compares to term and IUL, what it costs at your age, and get a no-pressure quote from a licensed broker.' },
     '/healthinsurance': { t: 'Health Insurance: Apply Online | Cheap Plans', d: 'Apply for health insurance online in minutes. Compare cheap and affordable ACA, private and short-term plans during Open Enrollment, no phone call needed.' },
     '/medicare': { t: 'Affordable Medicare Plans for Seniors | Apply Online', d: 'Turning 65 or switching plans? Compare Medicare Advantage, Medigap and Part D from top carriers and apply online in minutes. Free help from licensed brokers.' },
-    '/annuities': { t: 'Annuity Rates Today: MYGA, Fixed & Indexed | LifeHealthInc', d: 'Compare dated MYGA, fixed and indexed annuity rates with AM Best ratings. Licensed in all 50 states. Apply online, no sales call required.' },
+    '/annuities': { t: 'Annuity Rates Today: MYGA, Fixed & Indexed | LifeHealthInc', d: 'Compare dated MYGA, fixed and indexed annuity rates with AM Best ratings. Multi-state licensed. Apply online, no sales call required.' },
     '/finalexpense': { t: 'Final Expense & Burial Insurance | $10K to $50K Quotes', d: 'Affordable final expense coverage with no-exam options and rates locked for life. Protect your family from funeral costs. Free quotes from a licensed broker.' },
     '/mortgageprotection': { t: 'Mortgage Protection Insurance | Keep Your Family in the Home', d: 'Pays off your home if you pass away, become disabled or lose income. Compare carriers, lock in your rate and protect the roof over your family. Free quote.' },
     '/iulstructuring': { t: 'IUL Structuring | Tax-Free Retirement Income | LifeHealthInc', d: 'Max-funded indexed universal life, structured right: tax-free income, market-linked growth with a 0% floor, plus a death benefit. Real carrier illustrations.' },
@@ -32,7 +32,8 @@
     '/calculator': { t: 'Life Insurance Calculator | How Much Coverage Do You Need?', d: 'Find your coverage number in 60 seconds with the DIME method: debt, income, mortgage and education. Free calculator, then real quotes from a licensed broker.' },
     '/retirementcalculator': { t: 'Retirement Income Calculator | Will Your Savings Last?', d: 'See how long a 401k or IRA lasts in retirement, and the guaranteed monthly income an annuity can produce from the same savings. Free calculator.' },
     '/results': { t: 'Your Coverage Estimate | LifeHealthInc', d: 'Your personalized coverage estimate. A licensed broker can turn it into real carrier quotes in one call — free, no obligation.' },
-    '/contact': { t: 'Contact LifeHealthInc | Talk to a Licensed Broker Today', d: 'Call (954) 543-0853, book a free consultation or meet us for coffee at our Miami Worldcenter office. Serving clients in all 50 states by phone and video.' },
+    '/contact': { t: 'Contact LifeHealthInc | Talk to a Licensed Broker Today', d: 'Call (954) 543-0853, book a free consultation, or reach Matthew Anderson directly. Independent Insurance Brokerage · NPN 20770864.' },
+    '/connect': { t: 'Save Matthew Anderson\'s Contact | LifeHealthInc', d: 'Call, text, email or book a call with Matthew Anderson, founder of LifeHealthInc. Save his contact card in one tap.' },
     '/faq': { t: 'Insurance FAQ | Straight Answers From Licensed Brokers', d: 'Is the consultation free? Do I need a medical exam? Medicare Advantage or Supplement? Term or whole life? Plain-English answers from independent brokers.' },
     '/resources': { t: 'Insurance Resources & Guides | LifeHealthInc', d: 'Guides, calculators and checklists on life insurance, Medicare, retirement income and health coverage — written by licensed brokers, free to use.' },
     '/blog': { t: 'Insurance Blog | Life, Health, Medicare & Retirement Guides', d: 'Guides by licensed brokers on life insurance, Medicare, annuities, IUL and health coverage. No jargon, no sales pitch, just what you need to decide well.' },
@@ -44,10 +45,8 @@
     '/terms': { t: 'Terms of Use | LifeHealthInc', d: 'Terms governing use of lifehealthinc.org and LifeHealthInc services.' },
     '/book': { t: 'Book a Free Consultation | LifeHealthInc', d: 'Pick a time that works and a licensed broker will call you. 20 minutes, no cost, no pressure — just clear answers about your coverage options.' },
     '/schedulerchat': { t: 'Book a Free Consultation | LifeHealthInc', d: 'Pick a time that works and a licensed broker will call you. 20 minutes, no cost, no pressure — just clear answers about your coverage options.' },
-    '/brokers/matthew-anderson': { t: 'Matthew Anderson, Founder & Licensed Broker | LifeHealthInc', d: 'Founder of LifeHealthInc, licensed in all 50 states (NPN 20770864). Life insurance, IUL, Medicare and annuities for hundreds of families. Book a free call.' },
-    '/matthew-anderson': { t: 'Matthew Anderson, Founder & Licensed Broker | LifeHealthInc', d: 'Founder of LifeHealthInc, licensed in all 50 states (NPN 20770864). Life insurance, IUL, Medicare and annuities for hundreds of families. Book a free call.' },
-    '/brokers/justin-brabant': { t: 'Justin Brabant, Licensed Broker | LifeHealthInc', d: 'Licensed insurance broker based in New York. Life, health, mortgage protection and final expense — clear guidance, zero pressure. Book a free consultation.' },
-    '/justin-brabant': { t: 'Justin Brabant, Licensed Broker | LifeHealthInc', d: 'Licensed insurance broker based in New York. Life, health, mortgage protection and final expense — clear guidance, zero pressure. Book a free consultation.' },
+    '/brokers/matthew-anderson': { t: 'Matthew Anderson, Founder & Licensed Broker | LifeHealthInc', d: 'Founder of LifeHealthInc, NPN 20770864. Life insurance, IUL, Medicare and annuities for hundreds of families. Book a free call.' },
+    '/matthew-anderson': { t: 'Matthew Anderson, Founder & Licensed Broker | LifeHealthInc', d: 'Founder of LifeHealthInc, NPN 20770864. Life insurance, IUL, Medicare and annuities for hundreds of families. Book a free call.' },
     '/thank-you': { t: 'Thank You | LifeHealthInc', d: 'We received your request. A licensed broker will reach out shortly.', noindex: true },
     '/quotecomplete': { t: 'Request Received | LifeHealthInc', d: 'We received your quote request. A licensed broker will reach out shortly.', noindex: true },
     '/loading': { t: BRAND, d: '', noindex: true },
@@ -77,13 +76,13 @@
     alternateName: ['Life, Health & Everything, Incorporated', 'Life Health Inc', 'LifeHealth Inc', 'LifeHealth', 'Life Health Inc Insurance', 'Matthew Anderson Insurance'],
     legalName: 'LifeHealthInc LLC',
     url: SITE,
-    logo: SITE + '/assets/img/6bb5a4d12_Untitleddesign.png',
+    logo: SITE + '/brand/lhi-shield-512.png',
     image: OG_IMAGE,
-    description: 'Independent insurance brokerage licensed in all 50 states. Life, health, Medicare, annuities, final expense and mortgage protection from top-rated carriers. We represent you, not the carrier.',
+    description: 'Independent Insurance Brokerage · NPN 20770864. Life, health, Medicare, annuities, final expense and mortgage protection from top-rated carriers. We represent you, not the carrier.',
     telephone: '+1-954-543-0853',
     email: 'info@lifehealthinc.org',
     priceRange: 'Free consultation',
-    address: { '@type': 'PostalAddress', streetAddress: '697 N Miami Ave', addressLocality: 'Miami', addressRegion: 'FL', postalCode: '33136', addressCountry: 'US' },
+    address: { '@type': 'PostalAddress', streetAddress: '18245 Paulson Dr Ste VP-2, #508', addressLocality: 'Port Charlotte', addressRegion: 'FL', postalCode: '33954', addressCountry: 'US' },
     geo: { '@type': 'GeoCoordinates', latitude: 25.7813, longitude: -80.1935 },
     hasMap: 'https://www.google.com/maps/search/?api=1&query=697+N+Miami+Ave+Miami+FL+33136',
     areaServed: { '@type': 'Country', name: 'United States' },
@@ -127,14 +126,14 @@
     var key = path.toLowerCase();
     var m = META[key] || null;
     var t = m ? m.t : (BRAND + ' | Independent Insurance Brokerage');
-    var d = m ? m.d : 'Independent insurance brokerage licensed in all 50 states. Life, health, Medicare and annuities from top-rated carriers. ' + PHONE;
-    var CANON = { '/matthew-anderson': '/brokers/matthew-anderson', '/justin-brabant': '/brokers/justin-brabant', '/schedulerchat': '/book', '/get-quote': '/quote', '/quotepage': '/quote', '/privacy-policy': '/privacy' };
+    var d = m ? m.d : 'Independent Insurance Brokerage · NPN 20770864. Life, health, Medicare and annuities from top-rated carriers. ' + PHONE;
+    var CANON = { '/matthew-anderson': '/brokers/matthew-anderson', '/schedulerchat': '/book', '/get-quote': '/quote', '/quotepage': '/quote', '/privacy-policy': '/privacy' };
     var canonical = SITE + (key === '/' ? '/' : (CANON[key] || key));
     var noindex = !!(m && m.noindex);
 
     document.title = t;
     meta('name', 'description', d);
-    meta('name', 'keywords', (key === '/' ? 'LifeHealthInc, Life Health Inc, LifeHealth Inc, LifeHealth, Matthew Anderson insurance, ' : '') + 'independent insurance broker, life insurance, health insurance, Medicare, annuities, IUL, final expense, mortgage protection, Miami FL, all 50 states');
+    meta('name', 'keywords', (key === '/' ? 'LifeHealthInc, Life Health Inc, LifeHealth Inc, LifeHealth, Matthew Anderson insurance, ' : '') + 'independent insurance broker, life insurance, health insurance, Medicare, annuities, IUL, final expense, mortgage protection, Port Charlotte FL');
     meta('name', 'robots', noindex ? 'noindex, nofollow' : 'index, follow, max-snippet:-1, max-image-preview:large');
     meta('property', 'og:site_name', 'LifeHealthInc');
     meta('property', 'og:type', m && m.article ? 'article' : 'website');

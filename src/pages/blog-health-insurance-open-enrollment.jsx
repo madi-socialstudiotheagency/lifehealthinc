@@ -2,7 +2,7 @@ import BlogPostLayout from '../components/Blog/BlogPostLayout';
 
 const post = {
     title: 'Health Insurance Open Enrollment: Your Complete Checklist',
-    author: 'Payton Ferguson',
+    author: 'Matthew Anderson',
     publishDate: 'November 20, 2024',
     readTime: '6 min read',
     category: 'Health Insurance'

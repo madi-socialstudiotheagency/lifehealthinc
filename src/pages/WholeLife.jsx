@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { Button } from '@/components/ui/button';
@@ -20,7 +20,7 @@ export default function WholeLifePage() {
     <div className="min-h-screen">
       {/* Hero Section */}
       <section className="relative py-20 lg:py-32 overflow-hidden" style={{
-        background: 'linear-gradient(135deg, #081730 0%, #1A3586 100%)'
+        background: '#0C2340'
       }}>
         <div className="absolute inset-0 opacity-10">
           <div className="absolute inset-0" style={{
@@ -61,13 +61,13 @@ export default function WholeLifePage() {
                     onClick={handleGetStarted}
                     size="lg"
                     className="font-semibold"
-                    style={{ backgroundColor: '#FFFFFF', color: '#1A3586' }}
+                    style={{ backgroundColor: '#FFFFFF', color: '#0F4C81' }}
                   >
                     Get Started <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
                 </div>
                 <p className="text-sm text-slate-500 mt-4 text-center">
-                  Or call <a href="tel:9545430853" className="font-semibold hover:underline" style={{ color: '#1A3586' }}>
+                  Or call <a href="tel:9545430853" className="font-semibold hover:underline" style={{ color: '#0F4C81' }}>
                     (954) 543-0853
                   </a> for a quote
                 </p>
@@ -235,6 +235,8 @@ export default function WholeLifePage() {
                 src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800"
                 alt="Family Financial Planning"
                 className="rounded-2xl shadow-xl"
+                loading="lazy"
+                decoding="async"
               />
             </div>
 
@@ -276,7 +278,7 @@ export default function WholeLifePage() {
               </div>
 
               {/* Cash Value Growth Illustration */}
-              <Card className="mt-6 border-2" style={{ borderColor: '#1A3586' }}>
+              <Card className="mt-6 border-2" style={{ borderColor: '#0F4C81' }}>
                 <CardContent className="p-6">
                   <h3 className="text-xl font-bold text-slate-900 mb-4">
                     Sample Cash Value Growth (3-4% annually)
@@ -442,7 +444,7 @@ export default function WholeLifePage() {
 
       {/* Final CTA Section */}
       <section className="py-20" style={{
-        background: 'linear-gradient(135deg, #081730 0%, #1A3586 100%)'
+        background: '#0C2340'
       }}>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-4xl font-bold text-white mb-4">
@@ -455,7 +457,7 @@ export default function WholeLifePage() {
             asChild
             size="lg"
             className="font-bold text-lg px-8"
-            style={{ backgroundColor: '#FFFFFF', color: '#1A3586' }}
+            style={{ backgroundColor: '#FFFFFF', color: '#0F4C81' }}
           >
             <Link to={createPageUrl("Calculator")}>
               Get Started <ArrowRight className="w-5 h-5 ml-2" />

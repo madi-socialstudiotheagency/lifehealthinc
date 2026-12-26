@@ -6,6 +6,7 @@
 // Needs RESEND_API_KEY (secret Netlify env var). Never hard-code the key here.
 
 import { connectLambda, getStore } from '../../server/blobs.js';
+import { looksLikeSpam, isValidEmail, isValidUsPhone, isValidUsState } from '../../server/anti-spam.mjs';
 import { createHmac } from 'node:crypto';
 
 const SITE = 'https://www.lifehealthinc.org';
@@ -52,7 +53,7 @@ async function notifyMatthew(d) {
       '<div style="font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Helvetica,Arial,sans-serif;max-width:640px;margin:0 auto;padding:16px">' +
       '<p style="font-size:17px;margin:0 0 4px"><strong>' + esc(d.name || 'New applicant') + '</strong> just applied and may be waiting on their screen for a price.</p>' +
       '<p style="color:#5b6b85;font-size:14px;margin:0 0 14px">' + esc(d.formTitle || '') + (d.carrier && d.carrier !== 'No preference' ? ' &middot; ' + esc(d.carrier) : '') + '<br>Ref ' + esc(d.reference) + '</p>' +
-      '<p style="margin:0 0 18px"><a href="' + link + '" style="display:inline-block;background:#1A3586;color:#fff;text-decoration:none;font-weight:700;padding:15px 28px;border-radius:10px">Review and send price</a></p>' +
+      '<p style="margin:0 0 18px"><a href="' + link + '" style="display:inline-block;background:#0F4C81;color:#fff;text-decoration:none;font-weight:700;padding:15px 28px;border-radius:10px">Review and send price</a></p>' +
       '<table role="presentation" width="100%" style="border-collapse:collapse;font-size:14px;margin-bottom:14px">' +
       [['Email', d.email], ['Phone', d.phone], ['State', d.state], ['Submitted from', d.sourceUrl]]
         .filter((r) => r[1])
@@ -78,10 +79,10 @@ function render(d) {
   const html =
     '<div style="background:#f3f5f9;padding:24px 12px;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Helvetica,Arial,sans-serif">' +
     '<table role="presentation" width="100%" style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:12px;overflow:hidden">' +
-    '<tr><td style="background:#081730;padding:22px 28px"><div style="color:#ffffff;font-size:20px;font-weight:800;letter-spacing:-0.3px">LifeHealthInc</div>' +
+    '<tr><td style="background:#0C2340;padding:22px 28px"><div style="color:#ffffff;font-size:20px;font-weight:800;letter-spacing:-0.3px">LifeHealthInc</div>' +
     '<div style="color:#9db4e0;font-size:12px;margin-top:2px">Independent insurance brokerage</div></td></tr>' +
     '<tr><td style="padding:28px;color:#0b1a33">' +
-    '<h1 style="margin:0 0 12px;font-size:22px;color:#081730">We received your request</h1>' +
+    '<h1 style="margin:0 0 12px;font-size:22px;color:#0C2340">We received your request</h1>' +
     '<p style="margin:0 0 12px;font-size:15px;line-height:1.6">Hi ' + esc(first) + ',</p>' +
     '<p style="margin:0 0 12px;font-size:15px;line-height:1.6">Thank you for applying for <strong>' + esc(d.formTitle || 'insurance') + '</strong>. ' +
     'Your application is complete. Matthew, a licensed advisor, submits it to the carrier for you from your answers. There is nothing you need to call about.</p>' +
@@ -92,17 +93,17 @@ function render(d) {
     '<li>He submits your application to the carrier for you.</li>' +
     '<li>If the carrier needs a signature, it arrives by email as a simple e-sign link.</li>' +
     '<li>Your approval, rate and secure payment link appear on your screen and in your email.</li></ol>' +
-    '<p style="margin:0;color:#5b6b85;font-size:13px;line-height:1.6">Questions? Just reply to this email. ' +
+    '<p style="margin:0;color:#5b6b85;font-size:13px;line-height:1.6">Questions? Call or text (954) 543-0853, or reply to this email. ' +
     'For your security, never send a Social Security, bank or card number by email.</p>' +
     '</td></tr>' +
     '<tr><td style="background:#f3f5f9;padding:16px 28px;color:#6b7a94;font-size:11px;line-height:1.5">' +
-    'LifeHealthInc, 18245 Paulson Dr Ste VP-2 #508, Port Charlotte, FL 33954. This message confirms we received your request. It is not an offer, quote or binder of coverage.</td></tr>' +
+    'LifeHealthInc, 697 N Miami Ave, Miami, FL 33136. This message confirms we received your request. It is not an offer, quote or binder of coverage.</td></tr>' +
     '</table></div>';
   const text =
     'Hi ' + first + ',\n\nThank you for applying for ' + (d.formTitle || 'insurance') + '. Your application is complete. Matthew, a licensed advisor, submits it to the carrier for you from your answers. There is nothing you need to call about.\n' +
     (ref ? '\nYour reference: ' + d.reference + '\n' : '') +
     '\nWhat happens next:\n1. Matthew reviews your answers and matches you with the best-fit carrier.\n2. He submits your application to the carrier for you.\n3. If the carrier needs a signature, it arrives by email as a simple e-sign link.\n4. Your approval, rate and secure payment link appear on your screen and in your email.\n' +
-    '\nQuestions? Just reply to this email. For your security, never send a Social Security, bank or card number by email.\n\nLifeHealthInc';
+    '\nQuestions? Call or text (954) 543-0853, or reply to this email. For your security, never send a Social Security, bank or card number by email.\n\nLifeHealthInc';
   return { html, text };
 }
 
@@ -111,6 +112,11 @@ export const handler = async (event) => {
     const payload = JSON.parse(event.body || '{}').payload || {};
     if (payload.form_name !== 'lhi-intake') return { statusCode: 200, body: 'skipped' };
     const d = payload.data || {};
+    // Last line of defense: never email or persist a lead that still looks like spam.
+    if (looksLikeSpam(d) || (d.email && !isValidEmail(d.email)) || (d.phone && !isValidUsPhone(d.phone)) || (d.state && !isValidUsState(d.state))) {
+      console.error('submission-created blocked a suspicious payload');
+      return { statusCode: 200, body: 'blocked' };
+    }
     await trackApplication(event, d);
     await notifyMatthew(d);
     const to = String(d.email || '').trim();

@@ -53,7 +53,7 @@ const blogPosts = [
     summary: 'Avoid these costly mistakes when buying life insurance. From underinsuring to waiting too long, here\'s what you need to know.',
     readTime: '6 min read',
     publishDate: 'December 8, 2024',
-    author: 'Payton Ferguson'
+    author: 'Matthew Anderson'
   },
   {
     id: 'life-insurance-for-new-parents',
@@ -71,7 +71,7 @@ const blogPosts = [
     summary: 'Compare the two main ways to enhance your Medicare coverage. We break down costs, benefits, and help you decide which option fits your needs.',
     readTime: '8 min read',
     publishDate: 'November 28, 2024',
-    author: 'Payton Ferguson'
+    author: 'Matthew Anderson'
   },
   {
     id: 'annuities-explained-simply',
@@ -89,7 +89,7 @@ const blogPosts = [
     summary: 'Make the most of open enrollment season. Our checklist covers everything from comparing plans to understanding subsidies and deadlines.',
     readTime: '6 min read',
     publishDate: 'November 20, 2024',
-    author: 'Payton Ferguson'
+    author: 'Matthew Anderson'
   }
 ];
 

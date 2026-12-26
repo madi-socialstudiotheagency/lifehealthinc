@@ -1,12 +1,12 @@
 import QuoteCalculator from '@/components/QuoteCalculator';
 import { Shield, Clock, DollarSign, CheckCircle, Calendar, Star } from 'lucide-react';
 
-const DARK1 = '#081730';
-const DARK2 = '#1A3586';
+const DARK1 = '#0C2340';
+const DARK2 = '#0F4C81';
 const GOLD = '#FFFFFF';
 
 const trustBadges = [
-  { icon: Shield,       text: 'Licensed in All 50 States' },
+  { icon: Shield,       text: 'Independent Brokerage · NPN 20770864' },
   { icon: DollarSign,   text: '$0 Cost — Ever' },
   { icon: Clock,        text: 'Quote in 60 Seconds' },
   { icon: CheckCircle,  text: 'No Obligation Required' },
@@ -18,14 +18,14 @@ export default function QuotePage() {
       {/* SEO meta via document title */}
       <title>Free Insurance Quote Calculator | LifeHealthInc — Compare Top Carriers</title>
 
-      <div className="min-h-screen py-16 px-4" style={{ background: `linear-gradient(135deg, ${DARK1} 0%, ${DARK2} 100%)` }}>
+      <div className="min-h-screen py-16 px-4" style={{ background: DARK1 }}>
         <div className="max-w-4xl mx-auto">
 
           {/* Hero copy — SEO + psychological triggers */}
           <div className="text-center mb-10">
             <div className="inline-block rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-widest mb-4"
               style={{ background: 'rgba(255,255,255,0.15)', color: GOLD, border: `1px solid ${GOLD}40` }}>
-              Independent Brokerage · Licensed in All 50 States
+              Independent Insurance Brokerage · NPN 20770864
             </div>
             <h1 className="text-4xl md:text-5xl font-black text-white mb-4 leading-tight">
               How Much Are You <span style={{ color: GOLD }}>Overpaying</span> for Insurance?
@@ -69,7 +69,7 @@ export default function QuotePage() {
           {/* SEO-rich bottom section */}
           <div className="mt-12 text-center">
             <p className="text-xs text-slate-500 max-w-2xl mx-auto leading-relaxed">
-              LifeHealthInc is an independent insurance brokerage licensed in all 50 states. We compare life insurance, health insurance,
+              LifeHealthInc is a multi-state licensed independent insurance brokerage. We compare life insurance, health insurance,
               Medicare plans, annuities, mortgage protection, and final expense coverage from top-rated carriers including Mutual of Omaha,
               Aetna, Allianz, Athene, and more — at no cost to you. NPN on file. No spam. No hard sell.
             </p>

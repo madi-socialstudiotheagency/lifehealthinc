@@ -2,7 +2,7 @@ import BlogPostLayout from '../components/Blog/BlogPostLayout';
 
 const post = {
     title: '7 Common Life Insurance Mistakes That Could Cost You',
-    author: 'Payton Ferguson',
+    author: 'Matthew Anderson',
     publishDate: 'December 8, 2024',
     readTime: '6 min read',
     category: 'Tips & Advice'

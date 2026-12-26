@@ -55,6 +55,8 @@ export default function BlogPage() {
                   src={featuredPost.image} 
                   alt={featuredPost.title}
                   className="absolute inset-0 w-full h-full object-cover"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <div className="absolute top-4 left-4">
                   <Badge className="bg-blue-600 text-white font-semibold">
@@ -87,7 +89,7 @@ export default function BlogPage() {
                   asChild 
                   size="lg"
                   className="w-fit"
-                  style={{ background: 'linear-gradient(135deg, #1A3586, #3D6B9E)', color: '#FFFFFF' }}
+                  style={{ background: '#0C2340', color: '#FFFFFF' }}
                 >
                   <Link to={createPageUrl(featuredPost.id)}>
                     Read Full Article
@@ -113,6 +115,8 @@ export default function BlogPage() {
                       src={post.image} 
                       alt={post.title}
                       className="w-full h-full object-cover"
+                      loading="lazy"
+                      decoding="async"
                     />
                   </div>
                   <CardHeader>
@@ -141,7 +145,7 @@ export default function BlogPage() {
                       asChild 
                       variant="outline"
                       className="w-full border-2"
-                      style={{ borderColor: '#1A3586', color: '#1A3586' }}
+                      style={{ borderColor: '#0F4C81', color: '#0F4C81' }}
                     >
                       <Link to={createPageUrl(post.id)}>
                         Read Article
@@ -156,7 +160,7 @@ export default function BlogPage() {
         )}
 
         {/* Categories Section */}
-        <div className="mt-16 p-8 rounded-2xl" style={{ background: 'linear-gradient(135deg, #081730 0%, #1A3586 100%)' }}>
+        <div className="mt-16 p-8 rounded-2xl" style={{ background: '#0C2340' }}>
           <h2 className="text-2xl font-bold text-center mb-8 text-white">
             Browse by Topic
           </h2>
@@ -187,7 +191,7 @@ export default function BlogPage() {
                   asChild 
                   size="lg"
                   className="text-lg px-8 py-6"
-                  style={{ background: 'linear-gradient(135deg, #1A3586, #3D6B9E)', color: '#FFFFFF' }}
+                  style={{ background: '#0C2340', color: '#FFFFFF' }}
                 >
                   <Link to={createPageUrl("Calculator")}>
                     Get Free Quote

@@ -72,7 +72,7 @@ export default function CarrierCard({ name, href, logo, mono = false }) {
         <Button
           asChild
           className="btn-primary w-full font-semibold text-sm"
-          style={{ background: 'linear-gradient(135deg, #1A3586, #3D6B9E)', color: '#FFFFFF' }}
+          style={{ background: '#0C2340', color: '#FFFFFF' }}
           onClick={handleCarrierClick}
         >
           <a 

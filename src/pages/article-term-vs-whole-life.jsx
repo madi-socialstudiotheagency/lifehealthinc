@@ -31,7 +31,7 @@ export default function ArticleTermVsWholeLifePage() {
   ];
 
   return (
-    <div className="min-h-screen" style={{ background: '#f8f7f4' }}>
+    <div className="min-h-screen" style={{ background: '#F7F8FA' }}>
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Back Button */}
         <div className="mb-8">
@@ -67,7 +67,7 @@ export default function ArticleTermVsWholeLifePage() {
         <div className="prose prose-lg max-w-none space-y-8">
           {/* Introduction */}
           <section>
-            <h2 className="text-2xl font-bold mb-4" style={{color: '#081730'}}>The Great Life Insurance Question</h2>
+            <h2 className="text-2xl font-bold mb-4" style={{color: '#0C2340'}}>The Great Life Insurance Question</h2>
             <p className="text-slate-700 leading-relaxed">
               When it comes to protecting your family's financial future, life insurance is a critical tool. But which type is right for you? The choice between term and whole life insurance is one of the most common questions we hear from clients.
             </p>
@@ -78,17 +78,17 @@ export default function ArticleTermVsWholeLifePage() {
 
           {/* Term Life Overview */}
           <section>
-            <h2 className="text-2xl font-bold mb-4" style={{color: '#081730'}}>Term Life Insurance Explained</h2>
+            <h2 className="text-2xl font-bold mb-4" style={{color: '#0C2340'}}>Term Life Insurance Explained</h2>
             <p className="text-slate-700 leading-relaxed">
               Term life insurance is the simplest and most affordable type of life insurance. You choose a "term"—typically 10, 15, 20, or 30 years—and pay a fixed monthly premium. If you pass away during that term, your beneficiaries receive the full death benefit. When the term expires, coverage ends.
             </p>
-            <div className="mt-4 p-4 bg-blue-50 border-l-4" style={{borderColor: '#1A3586'}}>
+            <div className="mt-4 p-4 bg-blue-50 border-l-4" style={{borderColor: '#0F4C81'}}>
               <p className="text-slate-700"><strong>Key Takeaway:</strong> Term life is pure protection—you're paying for death benefit only, with no cash value component.</p>
             </div>
             <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
               {termBenefits.map((benefit, idx) => (
                 <div key={idx} className="flex items-start gap-3 p-4 bg-white rounded-lg border border-slate-200">
-                  <CheckCircle className="w-5 h-5 flex-shrink-0 mt-0.5" style={{color: '#1A3586'}} />
+                  <CheckCircle className="w-5 h-5 flex-shrink-0 mt-0.5" style={{color: '#0F4C81'}} />
                   <span className="text-slate-700">{benefit}</span>
                 </div>
               ))}
@@ -97,7 +97,7 @@ export default function ArticleTermVsWholeLifePage() {
 
           {/* Whole Life Overview */}
           <section>
-            <h2 className="text-2xl font-bold mb-4" style={{color: '#081730'}}>Whole Life Insurance Explained</h2>
+            <h2 className="text-2xl font-bold mb-4" style={{color: '#0C2340'}}>Whole Life Insurance Explained</h2>
             <p className="text-slate-700 leading-relaxed">
               Whole life insurance is permanent protection that lasts your entire lifetime, no matter how long you live. Beyond the death benefit, whole life policies accumulate cash value—a savings component that grows tax-deferred.
             </p>
@@ -107,7 +107,7 @@ export default function ArticleTermVsWholeLifePage() {
             <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
               {wholeBenefits.map((benefit, idx) => (
                 <div key={idx} className="flex items-start gap-3 p-4 bg-white rounded-lg border border-slate-200">
-                  <CheckCircle className="w-5 h-5 flex-shrink-0 mt-0.5" style={{color: '#1A3586'}} />
+                  <CheckCircle className="w-5 h-5 flex-shrink-0 mt-0.5" style={{color: '#0F4C81'}} />
                   <span className="text-slate-700">{benefit}</span>
                 </div>
               ))}
@@ -116,11 +116,11 @@ export default function ArticleTermVsWholeLifePage() {
 
           {/* Comparison Table */}
           <section>
-            <h2 className="text-2xl font-bold mb-4" style={{color: '#081730'}}>Side-by-Side Comparison</h2>
+            <h2 className="text-2xl font-bold mb-4" style={{color: '#0C2340'}}>Side-by-Side Comparison</h2>
             <div className="overflow-x-auto">
               <table className="w-full border-collapse">
                 <thead>
-                  <tr style={{background: 'linear-gradient(135deg, #081730 0%, #1A3586 100%)', color: 'white'}}>
+                  <tr style={{background: '#0C2340', color: 'white'}}>
                     <th className="p-4 text-left font-semibold">Feature</th>
                     <th className="p-4 text-left font-semibold">Term Life</th>
                     <th className="p-4 text-left font-semibold">Whole Life</th>
@@ -141,20 +141,20 @@ export default function ArticleTermVsWholeLifePage() {
 
           {/* Cost Comparison */}
           <section>
-            <h2 className="text-2xl font-bold mb-4" style={{color: '#081730'}}>Understanding the Cost Difference</h2>
+            <h2 className="text-2xl font-bold mb-4" style={{color: '#0C2340'}}>Understanding the Cost Difference</h2>
             <p className="text-slate-700 leading-relaxed mb-4">
               The biggest difference between term and whole life is price. A 35-year-old in excellent health might pay:
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-              <div className="bg-white p-6 rounded-lg border-2" style={{borderColor: '#1A3586'}}>
-                <DollarSign className="w-8 h-8 mb-3" style={{color: '#1A3586'}} />
+              <div className="bg-white p-6 rounded-lg border-2" style={{borderColor: '#0F4C81'}}>
+                <DollarSign className="w-8 h-8 mb-3" style={{color: '#0F4C81'}} />
                 <h3 className="font-bold text-slate-900 mb-2">$500K Term (30-year)</h3>
-                <p className="text-2xl font-bold" style={{color: '#1A3586'}}>$35-50/month</p>
+                <p className="text-2xl font-bold" style={{color: '#0F4C81'}}>$35-50/month</p>
               </div>
-              <div className="bg-white p-6 rounded-lg border-2" style={{borderColor: '#1A3586'}}>
-                <TrendingUp className="w-8 h-8 mb-3" style={{color: '#1A3586'}} />
+              <div className="bg-white p-6 rounded-lg border-2" style={{borderColor: '#0F4C81'}}>
+                <TrendingUp className="w-8 h-8 mb-3" style={{color: '#0F4C81'}} />
                 <h3 className="font-bold text-slate-900 mb-2">$500K Whole Life</h3>
-                <p className="text-2xl font-bold" style={{color: '#1A3586'}}>$350-450/month</p>
+                <p className="text-2xl font-bold" style={{color: '#0F4C81'}}>$350-450/month</p>
               </div>
             </div>
             <p className="text-slate-700 leading-relaxed">
@@ -164,7 +164,7 @@ export default function ArticleTermVsWholeLifePage() {
 
           {/* Life Stages */}
           <section>
-            <h2 className="text-2xl font-bold mb-4" style={{color: '#081730'}}>Which Type Fits Your Life Stage?</h2>
+            <h2 className="text-2xl font-bold mb-4" style={{color: '#0C2340'}}>Which Type Fits Your Life Stage?</h2>
             <div className="space-y-4">
               <div className="bg-white p-6 rounded-lg border border-slate-200">
                 <h3 className="font-bold text-slate-900 mb-2">Young Families (Age 25-40)</h3>
@@ -189,7 +189,7 @@ export default function ArticleTermVsWholeLifePage() {
 
           {/* Real Scenarios */}
           <section>
-            <h2 className="text-2xl font-bold mb-4" style={{color: '#081730'}}>Real-World Scenarios</h2>
+            <h2 className="text-2xl font-bold mb-4" style={{color: '#0C2340'}}>Real-World Scenarios</h2>
             <div className="space-y-4">
               <div className="bg-gradient-to-r from-slate-50 to-blue-50 p-6 rounded-lg">
                 <h3 className="font-bold text-slate-900 mb-2">Sarah, Age 32, New Parent</h3>
@@ -207,8 +207,8 @@ export default function ArticleTermVsWholeLifePage() {
           </section>
 
           {/* The Bottom Line */}
-          <section className="bg-white p-8 rounded-lg border-l-4" style={{borderColor: '#1A3586'}}>
-            <h2 className="text-2xl font-bold mb-4" style={{color: '#081730'}}>The Bottom Line</h2>
+          <section className="bg-white p-8 rounded-lg border-l-4" style={{borderColor: '#0F4C81'}}>
+            <h2 className="text-2xl font-bold mb-4" style={{color: '#0C2340'}}>The Bottom Line</h2>
             <p className="text-slate-700 leading-relaxed mb-4">
               <strong>Choose Term Life if:</strong> You need affordable protection for a specific period, you're young and building wealth, or you prefer simplicity.
             </p>
@@ -222,14 +222,14 @@ export default function ArticleTermVsWholeLifePage() {
 
           {/* CTA */}
           <section className="bg-white p-8 rounded-lg border border-slate-200 text-center">
-            <h3 className="text-xl font-bold mb-3" style={{color: '#081730'}}>Ready to Get Covered?</h3>
+            <h3 className="text-xl font-bold mb-3" style={{color: '#0C2340'}}>Ready to Get Covered?</h3>
             <p className="text-slate-600 mb-6">
               Our licensed insurance professionals can help you compare quotes, understand your options, and design a strategy that fits your family's unique needs.
             </p>
             <Button 
               asChild 
               size="lg"
-              style={{background: 'linear-gradient(135deg, #1A3586, #3D6B9E)', color: '#FFFFFF'}}
+              style={{background: '#0C2340', color: '#FFFFFF'}}
             >
               <Link to={createPageUrl("Calculator")}>
                 Get Your Free Comparison
@@ -240,7 +240,7 @@ export default function ArticleTermVsWholeLifePage() {
       </div>
 
       {/* Bottom CTA Section */}
-      <div className="mt-16" style={{ background: 'linear-gradient(135deg, #081730 0%, #1A3586 100%)' }}>
+      <div className="mt-16" style={{ background: '#0C2340' }}>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="text-center text-white">
             <Users className="w-12 h-12 mx-auto mb-4 opacity-80" />
@@ -251,7 +251,7 @@ export default function ArticleTermVsWholeLifePage() {
             <Button 
               asChild 
               size="lg"
-              style={{backgroundColor: '#FFFFFF', color: '#1A3586'}}
+              style={{backgroundColor: '#FFFFFF', color: '#0F4C81'}}
               className="font-bold"
             >
               <Link to={createPageUrl("Clients")}>

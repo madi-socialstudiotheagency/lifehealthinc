@@ -1,7 +1,8 @@
-// Emails Matthew when a website form creates a lead or newsletter signup
-// through the Base44 entities (referral form, quote calculator, health widget,
-// annuities form, newsletter). Base44 stores the record; this makes sure a
-// human sees it. Needs RESEND_API_KEY (secret Netlify env var).
+// Emails Matthew when a website form creates a lead or newsletter signup.
+// Every call is checked by the same anti-spam layers as the intake form, so a
+// bot cannot use this endpoint to flood Matthew's inbox.
+
+import { clientIp, evaluateSubmission, stripGuardFields } from '../../server/anti-spam.mjs';
 
 const FROM = 'LifeHealthInc <info@lifehealthinc.org>';
 const TO = 'matthew@lifehealthinc.org';
@@ -17,22 +18,37 @@ const esc = (s) =>
 // Matthew's inbox from elsewhere.
 const okOrigin = (h) => {
   const o = h.origin || h.referer || '';
-  return /^https:\/\/([a-z0-9-]+\.)?lifehealthinc\.org(\/|$)/.test(o) || /^https:\/\/[a-z0-9-]*lifehealthinc\.netlify\.app(\/|$)/.test(o);
+  return /^https:\/\/([a-z0-9-]+\.)?lifehealthinc\.org(\/|$)/.test(o) || /^https:\/\/[a-z0-9-]*lifehealthinc\.netlify\.app(\/|$)/.test(o) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/.test(o);
 };
 
 export const handler = async (event) => {
   try {
     if (event.httpMethod !== 'POST' || !okOrigin(event.headers || {})) return { statusCode: 403, body: 'forbidden' };
     if ((event.body || '').length > 10000) return { statusCode: 413, body: 'too large' };
-    const { kind, data, sourceUrl } = JSON.parse(event.body || '{}');
+    const parsed = JSON.parse(event.body || '{}');
+    const { kind, data, sourceUrl } = parsed;
     if (!data || typeof data !== 'object') return { statusCode: 400, body: 'bad request' };
+
+    const ip = event.clientIp || clientIp(event.headers || {});
+    const verdict = await evaluateSubmission({ ...data, ...parsed }, {
+      ip,
+      requireEmail: Boolean(data.email),
+      requirePhone: Boolean(data.phone),
+      requireState: Boolean(data.state),
+    });
+    if (verdict.action === 'drop') return { statusCode: 200, body: 'ok' };
+    if (verdict.action === 'reject') {
+      return { statusCode: 400, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(verdict.body) };
+    }
+
     if (!process.env.RESEND_API_KEY) {
       console.error('RESEND_API_KEY is not set');
       return { statusCode: 200, body: 'not configured' };
     }
 
-    const entries = Object.entries(data).filter(([, v]) => v !== '' && v != null && typeof v !== 'object');
-    const who = data.name || data.fullName || [data.firstName, data.lastName].filter(Boolean).join(' ') || data.email || 'Website visitor';
+    const clean = stripGuardFields(data);
+    const entries = Object.entries(clean).filter(([, v]) => v !== '' && v != null && typeof v !== 'object');
+    const who = clean.name || clean.fullName || [clean.firstName, clean.lastName].filter(Boolean).join(' ') || clean.email || 'Website visitor';
     const label = kind === 'Newsletter' ? 'Newsletter signup' : 'New website lead';
     const rows = entries
       .map(
@@ -44,7 +60,7 @@ export const handler = async (event) => {
     const html =
       '<div style="background:#f3f5f9;padding:24px 12px;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Helvetica,Arial,sans-serif">' +
       '<table role="presentation" width="100%" style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:12px;overflow:hidden">' +
-      '<tr><td style="background:#081730;padding:20px 26px"><div style="color:#ffffff;font-size:18px;font-weight:800">' + label + '</div>' +
+      '<tr><td style="background:#0C2340;padding:20px 26px"><div style="color:#ffffff;font-size:18px;font-weight:800">' + label + '</div>' +
       '<div style="color:#9db4e0;font-size:12px;margin-top:2px">' + esc(sourceUrl || '') + '</div></td></tr>' +
       '<tr><td><table role="presentation" width="100%" style="border-collapse:collapse">' + rows + '</table></td></tr></table></div>';
     const text = entries.map(([k, v]) => k + ': ' + v).join('\n');
