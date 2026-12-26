@@ -7,9 +7,9 @@ import { ALL_CARRIERS, logoFor } from '@/data/carriers';
 import TestimonialSlider from '@/components/TestimonialSlider';
 import GroupCostPanel from '@/components/GroupCostPanel';
 
-const NAVY = '#081730';
-const BLUE = '#1A3586';
-const SKY = '#3D6B9E';
+const NAVY = '#0C2340';
+const BLUE = '#0F4C81';
+const SKY = '#0F4C81';
 
 // Matthew's producer link into the carrier's own instant-quote and enrollment
 // system (National General / NatGenHealth). No login required, so it is safe
@@ -31,7 +31,7 @@ const visible = (field, answers) =>
 // ── Hub: every form, grouped by who it is for ───────────────────────────────
 function IntakeHub() {
   return (
-    <div className="min-h-screen" style={{ background: `linear-gradient(180deg, ${NAVY} 0%, ${BLUE} 60%, ${SKY} 100%)` }}>
+    <div className="min-h-screen" style={{ background: NAVY }}>
       <div className="max-w-5xl mx-auto px-4 py-16 text-white">
         <p className="text-xs font-bold uppercase tracking-widest text-blue-200 text-center mb-3">Get started</p>
         <h1 className="text-4xl md:text-5xl font-black text-center mb-4">Apply for coverage online</h1>
@@ -91,7 +91,7 @@ function IntakeHub() {
         })}
       </div>
 
-      <section className="py-16" style={{ background: 'linear-gradient(180deg,#1A3586 0%,#081730 100%)' }}>
+      <section className="py-16" style={{ background: '#0C2340' }}>
         <div className="max-w-6xl mx-auto px-4">
           <h2 className="text-3xl font-black text-white text-center mb-2">What our clients say</h2>
           <p className="text-center text-blue-200 text-sm mb-8">Verified Google reviews</p>
@@ -203,7 +203,7 @@ function WaitingScreen({ reference, statusKey, formId }) {
   const money = result.amount ? `$${Number(result.amount).toFixed(2).replace(/\.00$/, '')}` : '';
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-10" style={{ background: `linear-gradient(180deg, ${NAVY}, ${BLUE})` }}>
+    <div className="min-h-screen flex items-center justify-center px-4 py-10" style={{ background: NAVY }}>
       <div className="w-full max-w-lg bg-white rounded-2xl p-7 md:p-9 text-center shadow-2xl">
         {result.status === 'pending' && (
           <>
@@ -391,7 +391,7 @@ function IntakeForm({ form }) {
   }
 
   return (
-    <div className="min-h-screen py-10 px-4" style={{ background: `linear-gradient(180deg, ${NAVY} 0%, ${BLUE} 100%)` }}>
+    <div className="min-h-screen py-10 px-4" style={{ background: NAVY }}>
       <div className="max-w-2xl mx-auto">
         <Link to="/get-started" className="text-blue-200 text-sm inline-flex items-center gap-1 mb-4">
           <ChevronLeft className="w-4 h-4" /> All forms

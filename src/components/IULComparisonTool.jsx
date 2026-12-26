@@ -5,8 +5,8 @@ import { Button } from '@/components/ui/button';
 import { TrendingUp, Shield, PiggyBank, Trophy, Info, ChevronRight } from 'lucide-react';
 
 const GOLD = '#FFFFFF';
-const DARK1 = '#081730';
-const DARK2 = '#1A3586';
+const DARK1 = '#0C2340';
+const DARK2 = '#0F4C81';
 
 // ── Model assumptions ──────────────────────────────────────────────────────
 const IUL_AVG_RATE     = 0.0600; // 6% avg credited (0% floor, 13.3% cap)
@@ -17,7 +17,7 @@ const INCOME_TAX_RATE  = 0.22;   // 22% marginal tax on savings interest
 const CAP_GAINS_RATE   = 0.15;   // 15% long-term capital gains on market
 
 const SCENARIOS = [
-  { key: 'iul',     label: 'IUL Policy',          color: GOLD,      stroke: GOLD,      icon: Shield,    textColor: '#081730' },
+  { key: 'iul',     label: 'IUL Policy',          color: GOLD,      stroke: GOLD,      icon: Shield,    textColor: '#0C2340' },
   { key: 'market',  label: 'Market Portfolio',    color: '#818cf8', stroke: '#818cf8', icon: TrendingUp, textColor: 'white'  },
   { key: 'savings', label: 'Savings Account',     color: '#34d399', stroke: '#34d399', icon: PiggyBank,  textColor: '#1C1B30' },
 ];
@@ -265,7 +265,7 @@ export default function IULComparisonTool() {
           <p className="text-slate-400 text-sm">These projections use fixed assumptions. Request a personalized carrier illustration for precise numbers.</p>
         </div>
         <Button asChild className="flex-shrink-0 font-bold rounded-xl px-6 py-5 hover:scale-105 transition-all"
-          style={{ background: 'linear-gradient(135deg, #1A3586, #3D6B9E)', color: '#FFFFFF' }}>
+          style={{ background: '#0C2340', color: '#FFFFFF' }}>
           <a href="https://calendar.app.google/4MY9jEzUPVwT17t27" target="_blank" rel="noopener noreferrer">
             Get My Illustration <ChevronRight className="w-4 h-4 ml-1" />
           </a>

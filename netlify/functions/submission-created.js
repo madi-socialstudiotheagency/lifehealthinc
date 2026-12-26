@@ -52,7 +52,7 @@ async function notifyMatthew(d) {
       '<div style="font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Helvetica,Arial,sans-serif;max-width:640px;margin:0 auto;padding:16px">' +
       '<p style="font-size:17px;margin:0 0 4px"><strong>' + esc(d.name || 'New applicant') + '</strong> just applied and may be waiting on their screen for a price.</p>' +
       '<p style="color:#5b6b85;font-size:14px;margin:0 0 14px">' + esc(d.formTitle || '') + (d.carrier && d.carrier !== 'No preference' ? ' &middot; ' + esc(d.carrier) : '') + '<br>Ref ' + esc(d.reference) + '</p>' +
-      '<p style="margin:0 0 18px"><a href="' + link + '" style="display:inline-block;background:#1A3586;color:#fff;text-decoration:none;font-weight:700;padding:15px 28px;border-radius:10px">Review and send price</a></p>' +
+      '<p style="margin:0 0 18px"><a href="' + link + '" style="display:inline-block;background:#0F4C81;color:#fff;text-decoration:none;font-weight:700;padding:15px 28px;border-radius:10px">Review and send price</a></p>' +
       '<table role="presentation" width="100%" style="border-collapse:collapse;font-size:14px;margin-bottom:14px">' +
       [['Email', d.email], ['Phone', d.phone], ['State', d.state], ['Submitted from', d.sourceUrl]]
         .filter((r) => r[1])
@@ -78,10 +78,10 @@ function render(d) {
   const html =
     '<div style="background:#f3f5f9;padding:24px 12px;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Helvetica,Arial,sans-serif">' +
     '<table role="presentation" width="100%" style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:12px;overflow:hidden">' +
-    '<tr><td style="background:#081730;padding:22px 28px"><div style="color:#ffffff;font-size:20px;font-weight:800;letter-spacing:-0.3px">LifeHealthInc</div>' +
+    '<tr><td style="background:#0C2340;padding:22px 28px"><div style="color:#ffffff;font-size:20px;font-weight:800;letter-spacing:-0.3px">LifeHealthInc</div>' +
     '<div style="color:#9db4e0;font-size:12px;margin-top:2px">Independent insurance brokerage</div></td></tr>' +
     '<tr><td style="padding:28px;color:#0b1a33">' +
-    '<h1 style="margin:0 0 12px;font-size:22px;color:#081730">We received your request</h1>' +
+    '<h1 style="margin:0 0 12px;font-size:22px;color:#0C2340">We received your request</h1>' +
     '<p style="margin:0 0 12px;font-size:15px;line-height:1.6">Hi ' + esc(first) + ',</p>' +
     '<p style="margin:0 0 12px;font-size:15px;line-height:1.6">Thank you for applying for <strong>' + esc(d.formTitle || 'insurance') + '</strong>. ' +
     'Your application is complete. Matthew, a licensed advisor, submits it to the carrier for you from your answers. There is nothing you need to call about.</p>' +

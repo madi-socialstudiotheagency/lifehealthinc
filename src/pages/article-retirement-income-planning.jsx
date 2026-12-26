@@ -20,7 +20,7 @@ export default function ArticleRetirementIncomePlanningPage() {
   ];
 
   return (
-    <div className="min-h-screen" style={{ background: '#f8f7f4' }}>
+    <div className="min-h-screen" style={{ background: '#F7F8FA' }}>
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Back Button */}
         <div className="mb-8">
@@ -56,7 +56,7 @@ export default function ArticleRetirementIncomePlanningPage() {
         <div className="prose prose-lg max-w-none space-y-8">
           {/* Introduction Section */}
           <section>
-            <h2 className="text-2xl font-bold mb-4" style={{color: '#081730'}}>Why Life Insurance for Retirement?</h2>
+            <h2 className="text-2xl font-bold mb-4" style={{color: '#0C2340'}}>Why Life Insurance for Retirement?</h2>
             <p className="text-slate-700 leading-relaxed">
               Many people overlook permanent life insurance as a retirement income strategy. While traditionally viewed as death benefit protection, modern permanent life insurance policies like Whole Life, Universal Life, and Indexed Universal Life can accumulate substantial cash values that serve as a supplemental retirement income source.
             </p>
@@ -67,11 +67,11 @@ export default function ArticleRetirementIncomePlanningPage() {
 
           {/* Key Benefits */}
           <section>
-            <h2 className="text-2xl font-bold mb-4" style={{color: '#081730'}}>Key Benefits of Life Insurance in Retirement</h2>
+            <h2 className="text-2xl font-bold mb-4" style={{color: '#0C2340'}}>Key Benefits of Life Insurance in Retirement</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {benefits.map((benefit, idx) => (
                 <div key={idx} className="flex items-start gap-3 p-4 bg-white rounded-lg border border-slate-200">
-                  <CheckCircle className="w-5 h-5 flex-shrink-0 mt-0.5" style={{color: '#1A3586'}} />
+                  <CheckCircle className="w-5 h-5 flex-shrink-0 mt-0.5" style={{color: '#0F4C81'}} />
                   <span className="text-slate-700">{benefit}</span>
                 </div>
               ))}
@@ -80,7 +80,7 @@ export default function ArticleRetirementIncomePlanningPage() {
 
           {/* Types of Policies */}
           <section>
-            <h2 className="text-2xl font-bold mb-4" style={{color: '#081730'}}>Types of Permanent Life Insurance</h2>
+            <h2 className="text-2xl font-bold mb-4" style={{color: '#0C2340'}}>Types of Permanent Life Insurance</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {strategies.map((strategy, idx) => (
                 <div key={idx} className="bg-white p-6 rounded-lg border border-slate-200 hover:shadow-lg transition-shadow">
@@ -93,8 +93,8 @@ export default function ArticleRetirementIncomePlanningPage() {
 
           {/* Cash Value How It Works */}
           <section>
-            <h2 className="text-2xl font-bold mb-4" style={{color: '#081730'}}>How Cash Value Grows</h2>
-            <div className="bg-slate-50 p-6 rounded-lg border-l-4" style={{borderColor: '#1A3586'}}>
+            <h2 className="text-2xl font-bold mb-4" style={{color: '#0C2340'}}>How Cash Value Grows</h2>
+            <div className="bg-slate-50 p-6 rounded-lg border-l-4" style={{borderColor: '#0F4C81'}}>
               <p className="text-slate-700 mb-4">
                 In permanent life insurance policies, cash value accumulates on a tax-deferred basis. A portion of your premium goes toward:
               </p>
@@ -111,7 +111,7 @@ export default function ArticleRetirementIncomePlanningPage() {
 
           {/* Tax Advantages */}
           <section>
-            <h2 className="text-2xl font-bold mb-4" style={{color: '#081730'}}>Tax Advantages in Retirement</h2>
+            <h2 className="text-2xl font-bold mb-4" style={{color: '#0C2340'}}>Tax Advantages in Retirement</h2>
             <div className="space-y-4">
               <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
                 <h3 className="font-semibold text-slate-900 mb-2">Tax-Deferred Growth</h3>
@@ -130,7 +130,7 @@ export default function ArticleRetirementIncomePlanningPage() {
 
           {/* Real Example */}
           <section>
-            <h2 className="text-2xl font-bold mb-4" style={{color: '#081730'}}>Example Strategy</h2>
+            <h2 className="text-2xl font-bold mb-4" style={{color: '#0C2340'}}>Example Strategy</h2>
             <div className="bg-gradient-to-r from-slate-50 to-blue-50 p-6 rounded-lg">
               <p className="text-slate-700 mb-4">
                 <strong>Scenario:</strong> A 45-year-old professional with $200,000 annual income wants to fund a retirement income strategy.
@@ -146,14 +146,14 @@ export default function ArticleRetirementIncomePlanningPage() {
 
           {/* CTA Section */}
           <section className="bg-white p-8 rounded-lg border border-slate-200 text-center">
-            <h3 className="text-xl font-bold mb-3" style={{color: '#081730'}}>Ready to Explore This Strategy?</h3>
+            <h3 className="text-xl font-bold mb-3" style={{color: '#0C2340'}}>Ready to Explore This Strategy?</h3>
             <p className="text-slate-600 mb-6">
               Life insurance retirement strategies require careful planning and personalized analysis. Our financial professionals can help you determine if this approach aligns with your retirement goals.
             </p>
             <Button 
               asChild 
               size="lg"
-              style={{background: 'linear-gradient(135deg, #1A3586, #3D6B9E)', color: '#FFFFFF'}}
+              style={{background: '#0C2340', color: '#FFFFFF'}}
             >
               <Link to={createPageUrl("Calculator")}>
                 Get Your Free Consultation
@@ -164,7 +164,7 @@ export default function ArticleRetirementIncomePlanningPage() {
       </div>
 
       {/* Bottom CTA Section */}
-      <div className="mt-16" style={{ background: 'linear-gradient(135deg, #081730 0%, #1A3586 100%)' }}>
+      <div className="mt-16" style={{ background: '#0C2340' }}>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="text-center text-white">
             <Users className="w-12 h-12 mx-auto mb-4 opacity-80" />
@@ -175,7 +175,7 @@ export default function ArticleRetirementIncomePlanningPage() {
             <Button 
               asChild 
               size="lg"
-              style={{backgroundColor: '#FFFFFF', color: '#1A3586'}}
+              style={{backgroundColor: '#FFFFFF', color: '#0F4C81'}}
               className="font-bold"
             >
               <Link to={createPageUrl("Clients")}>

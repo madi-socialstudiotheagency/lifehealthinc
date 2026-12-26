@@ -150,24 +150,24 @@ export default function TestimonialSlider() {
             }}
             className="absolute w-full"
           >
-            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 md:p-12 shadow-2xl border border-white/20">
-              <Quote className="w-12 h-12 mb-6 mx-auto" style={{color: '#FFFFFF'}} />
+            <div className="bg-white p-8 md:p-12 border" style={{ borderColor: 'rgba(255,255,255,0.12)' }}>
+              <Quote className="w-10 h-10 mb-6 mx-auto" style={{color: '#0F4C81'}} />
               
               <div className="flex justify-center mb-4">
                 {[...Array(testimonials[currentIndex].rating)].map((_, i) => (
-                  <Star key={i} className="w-5 h-5 fill-current" style={{color: '#FFFFFF'}} />
+                  <Star key={i} className="w-4 h-4 fill-current" style={{color: '#0F4C81'}} />
                 ))}
               </div>
 
-              <p className="text-white text-lg md:text-xl text-center mb-6 italic leading-relaxed">
+              <p className="text-lg md:text-xl text-center mb-6 italic leading-relaxed" style={{ color: '#334155' }}>
                 "{testimonials[currentIndex].text}"
               </p>
 
               <div className="text-center">
-                <p className="font-bold text-xl text-white">
+                <p className="font-semibold text-lg" style={{ color: '#0C2340' }}>
                   {testimonials[currentIndex].name}
                 </p>
-                <p className="text-slate-300 text-sm mt-1">Verified Google Review</p>
+                <p className="text-slate-500 text-sm mt-1">Verified Google Review</p>
               </div>
             </div>
           </motion.div>
@@ -179,7 +179,7 @@ export default function TestimonialSlider() {
         onClick={() => paginate(-1)}
         variant="ghost"
         size="icon"
-        className="absolute left-0 top-1/2 -translate-y-1/2 text-white hover:bg-white/10 rounded-full"
+        className="absolute left-0 top-1/2 -translate-y-1/2 text-white hover:bg-white/10 rounded-md"
         aria-label="Previous testimonial"
       >
         <ChevronLeft className="w-8 h-8" />
@@ -189,7 +189,7 @@ export default function TestimonialSlider() {
         onClick={() => paginate(1)}
         variant="ghost"
         size="icon"
-        className="absolute right-0 top-1/2 -translate-y-1/2 text-white hover:bg-white/10 rounded-full"
+        className="absolute right-0 top-1/2 -translate-y-1/2 text-white hover:bg-white/10 rounded-md"
         aria-label="Next testimonial"
       >
         <ChevronRight className="w-8 h-8" />
@@ -204,10 +204,10 @@ export default function TestimonialSlider() {
               setDirection(index > currentIndex ? 1 : -1);
               setCurrentIndex(index);
             }}
-            className={`w-2 h-2 rounded-full transition-all duration-300 ${
+            className={`h-1.5 transition-all duration-300 ${
               index === currentIndex 
                 ? 'w-8' 
-                : 'opacity-50 hover:opacity-75'
+                : 'w-1.5 opacity-50 hover:opacity-75'
             }`}
             style={{backgroundColor: '#FFFFFF'}}
             aria-label={`Go to testimonial ${index + 1}`}

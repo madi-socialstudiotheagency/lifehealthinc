@@ -3,9 +3,9 @@ import { Stethoscope, X, ChevronRight, ChevronLeft, CheckCircle2 } from 'lucide-
 import { Button } from '@/components/ui/button';
 import { base44 } from '@/api/base44Client';
 
-const GOLD = '#3B82F6';
-const DARK1 = '#1C1B30';
-const DARK2 = '#2C2B50';
+const GOLD = '#0F4C81';
+const DARK1 = '#0C2340';
+const DARK2 = '#0F4C81';
 
 export default function HealthQuoteWidget() {
   const [open, setOpen] = useState(false);
@@ -55,8 +55,8 @@ export default function HealthQuoteWidget() {
       {/* Floating trigger button - bottom left */}
       <button
         onClick={() => setOpen(true)}
-        className="fixed bottom-6 left-6 z-40 flex items-center gap-2 px-4 py-3 rounded-full font-bold text-sm shadow-2xl transition-all hover:scale-105"
-        style={{ background: 'linear-gradient(135deg, #10b981, #059669)', color: 'white', boxShadow: '0 4px 20px rgba(16,185,129,0.4)' }}
+        className="fixed bottom-6 left-6 z-40 flex items-center gap-2 px-4 py-3 rounded-md font-semibold text-sm transition-colors"
+        style={{ background: '#0F4C81', color: 'white' }}
         aria-label="Get a Free Health Insurance Quote"
       >
         <Stethoscope className="w-4 h-4" />
@@ -67,7 +67,7 @@ export default function HealthQuoteWidget() {
       {open && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4" style={{ background: 'rgba(0,0,0,0.75)' }}
           onClick={e => e.target === e.currentTarget && setOpen(false)}>
-          <div className="w-full max-w-md rounded-2xl overflow-hidden shadow-2xl" style={{ background: `linear-gradient(160deg, ${DARK1}, ${DARK2})`, border: `1px solid ${GOLD}30` }}>
+          <div className="w-full max-w-md rounded-2xl overflow-hidden shadow-2xl" style={{ background: DARK1, border: `1px solid ${GOLD}30` }}>
 
             {/* Header */}
             <div className="flex items-center justify-between px-6 py-4 border-b" style={{ borderColor: `${GOLD}20` }}>
@@ -86,7 +86,7 @@ export default function HealthQuoteWidget() {
                   <CheckCircle2 className="w-14 h-14 mx-auto mb-4" style={{ color: '#10b981' }} />
                   <h3 className="text-xl font-black text-white mb-2">You're All Set!</h3>
                   <p className="text-slate-400 text-sm mb-6">A licensed broker will reach out within 24 hours with your personalized health insurance options.</p>
-                  <Button onClick={() => { setOpen(false); reset(); }} className="w-full font-bold rounded-xl" style={{ background: `linear-gradient(135deg, #1A3586, #3D6B9E)`, color: '#FFFFFF' }}>
+                  <Button onClick={() => { setOpen(false); reset(); }} className="w-full font-bold rounded-xl" style={{ background: `#0C2340`, color: '#FFFFFF' }}>
                     Close
                   </Button>
                 </div>

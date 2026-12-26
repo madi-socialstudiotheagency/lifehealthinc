@@ -457,11 +457,11 @@ Get personalized quotes from top-rated carriers in minutes. Our independent brok
         
         <div dangerouslySetInnerHTML={{ __html: content.split('\n').map(line => {
           if (line.startsWith('# ')) {
-            return `<h1 class="text-4xl font-bold mt-12 mb-6" style="color: #081730;">${line.substring(2)}</h1>`;
+            return `<h1 class="text-4xl font-bold mt-12 mb-6" style="color: #0C2340;">${line.substring(2)}</h1>`;
           } else if (line.startsWith('## ')) {
-            return `<h2 class="text-3xl font-bold mt-10 mb-4" style="color: #081730;">${line.substring(3)}</h2>`;
+            return `<h2 class="text-3xl font-bold mt-10 mb-4" style="color: #0C2340;">${line.substring(3)}</h2>`;
           } else if (line.startsWith('### ')) {
-            return `<h3 class="text-2xl font-semibold mt-8 mb-3" style="color: #1A3586;">${line.substring(4)}</h3>`;
+            return `<h3 class="text-2xl font-semibold mt-8 mb-3" style="color: #0F4C81;">${line.substring(4)}</h3>`;
           } else if (line.startsWith('- **') || line.startsWith('- ')) {
             return `<li class="ml-6 mb-2">${line.substring(2).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')}</li>`;
           } else if (line.includes('**') && line.trim()) {
@@ -491,7 +491,7 @@ Get personalized quotes from top-rated carriers in minutes. Our independent brok
                     asChild 
                     size="lg"
                     className="font-semibold shadow-lg hover:shadow-xl transition-all"
-                    style={{ backgroundColor: '#1A3586', color: '#FFFFFF' }}
+                    style={{ backgroundColor: '#0F4C81', color: '#FFFFFF' }}
                   >
                     <Link to={createPageUrl("Calculator")}>
                       <Calculator className="w-5 h-5 mr-2" />
@@ -503,7 +503,7 @@ Get personalized quotes from top-rated carriers in minutes. Our independent brok
                     size="lg"
                     variant="outline"
                     className="border-2 font-semibold hover:bg-slate-50"
-                    style={{ borderColor: '#1A3586', color: '#1A3586' }}
+                    style={{ borderColor: '#0F4C81', color: '#0F4C81' }}
                   >
                     <Link to={createPageUrl("Book")}>
                       Speak to an Expert
@@ -520,7 +520,7 @@ Get personalized quotes from top-rated carriers in minutes. Our independent brok
         <Card className="my-12 bg-slate-50 border-2 border-slate-200">
           <CardContent className="p-8">
             <h3 className="text-2xl font-bold mb-6 flex items-center gap-3" style={{ color: '#1C1B30' }}>
-              <Shield className="w-8 h-8" style={{ color: '#3B82F6' }} />
+              <Shield className="w-8 h-8" style={{ color: '#0F4C81' }} />
               Key Takeaways
             </h3>
             <ul className="space-y-3">
@@ -623,7 +623,7 @@ Get personalized quotes from top-rated carriers in minutes. Our independent brok
               asChild 
               size="lg"
               className="text-lg px-8 py-6 font-bold shadow-2xl hover:shadow-3xl transition-all"
-              style={{ backgroundColor: '#1A3586', color: '#FFFFFF' }}
+              style={{ backgroundColor: '#0F4C81', color: '#FFFFFF' }}
             >
               <Link to={createPageUrl("Calculator")}>
                 <Calculator className="w-6 h-6 mr-2" />
@@ -635,7 +635,7 @@ Get personalized quotes from top-rated carriers in minutes. Our independent brok
               size="lg"
               variant="outline"
               className="text-lg px-8 py-6 font-bold border-2 hover:bg-white/10 transition-all"
-              style={{ borderColor: '#3B82F6', color: 'white' }}
+              style={{ borderColor: '#0F4C81', color: 'white' }}
             >
               <a href="tel:9545430853">
                 📞 Call (954) 543-0853

@@ -180,7 +180,7 @@ export default function NewsletterSignup({ variant, onSuccess }) {
           type="submit"
           disabled={isSubmitting || !formData.consent}
           className="w-full"
-          style={{ backgroundColor: '#1A3586', color: '#FFFFFF' }}
+          style={{ backgroundColor: '#0F4C81', color: '#FFFFFF' }}
         >
           {isSubmitting ? (
             <>

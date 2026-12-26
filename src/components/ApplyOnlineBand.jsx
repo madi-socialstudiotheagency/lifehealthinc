@@ -2,8 +2,8 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle, FileText, Mail, Zap } from 'lucide-react';
 import { applyFor } from '@/data/productApply';
 
-const NAVY = '#081730';
-const BLUE = '#1A3586';
+const NAVY = '#0C2340';
+const BLUE = '#0F4C81';
 
 // Placed near the top of every product page: the "do it online" path for that
 // exact product, so no one has to call to get started.
@@ -58,7 +58,7 @@ export default function ApplyOnlineBand({ page }) {
                 <Zap className="w-4 h-4" /> {cfg.instant.label}
               </a>
             ))}
-            <p className="text-xs text-slate-400 text-center">Free. No obligation. Licensed in all 50 states.</p>
+            <p className="text-xs text-slate-400 text-center">Free. No obligation. Independent Insurance Brokerage · NPN 20770864.</p>
           </div>
         </div>
       </div>

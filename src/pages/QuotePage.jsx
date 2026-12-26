@@ -1,8 +1,8 @@
 import QuoteCalculator from '@/components/QuoteCalculator';
 import { Shield, Clock, DollarSign, CheckCircle, Calendar, Star } from 'lucide-react';
 
-const DARK1 = '#081730';
-const DARK2 = '#1A3586';
+const DARK1 = '#0C2340';
+const DARK2 = '#0F4C81';
 const GOLD = '#FFFFFF';
 
 const trustBadges = [
@@ -18,7 +18,7 @@ export default function QuotePage() {
       {/* SEO meta via document title */}
       <title>Free Insurance Quote Calculator | LifeHealthInc — Compare Top Carriers</title>
 
-      <div className="min-h-screen py-16 px-4" style={{ background: `linear-gradient(135deg, ${DARK1} 0%, ${DARK2} 100%)` }}>
+      <div className="min-h-screen py-16 px-4" style={{ background: DARK1 }}>
         <div className="max-w-4xl mx-auto">
 
           {/* Hero copy — SEO + psychological triggers */}
@@ -69,7 +69,7 @@ export default function QuotePage() {
           {/* SEO-rich bottom section */}
           <div className="mt-12 text-center">
             <p className="text-xs text-slate-500 max-w-2xl mx-auto leading-relaxed">
-              LifeHealthInc is an independent insurance brokerage licensed in all 50 states. We compare life insurance, health insurance,
+              LifeHealthInc is a multi-state licensed independent insurance brokerage. We compare life insurance, health insurance,
               Medicare plans, annuities, mortgage protection, and final expense coverage from top-rated carriers including Mutual of Omaha,
               Aetna, Allianz, Athene, and more — at no cost to you. NPN on file. No spam. No hard sell.
             </p>

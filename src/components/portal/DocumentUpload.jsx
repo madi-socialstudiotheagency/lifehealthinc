@@ -4,9 +4,9 @@ import { Upload, FileText, Loader2, Download, Trash2, CheckCircle } from 'lucide
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 
-const DARK1 = '#081730';
-const DARK2 = '#1A3586';
-const DARK3 = '#3D6B9E';
+const DARK1 = '#0C2340';
+const DARK2 = '#0F4C81';
+const DARK3 = '#0F4C81';
 
 export default function DocumentUpload({ user, documents, loadingDocs, onRefresh }) {
   const [uploading, setUploading] = useState(false);
@@ -76,7 +76,7 @@ export default function DocumentUpload({ user, documents, loadingDocs, onRefresh
         ) : (
           <>
             <div className="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-3"
-              style={{ background: `linear-gradient(135deg, ${DARK1}, ${DARK2})` }}>
+              style={{ background: DARK1 }}>
               <Upload className="w-6 h-6 text-white" />
             </div>
             <p className="font-bold text-slate-700 mb-1">Drop files here or click to upload</p>
@@ -101,7 +101,7 @@ export default function DocumentUpload({ user, documents, loadingDocs, onRefresh
             <div key={doc.id}
               className="rounded-xl border border-slate-100 bg-white p-4 flex items-center gap-3 hover:border-slate-200 transition-all">
               <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
-                style={{ background: `linear-gradient(135deg, ${DARK1}, ${DARK2})` }}>
+                style={{ background: DARK1 }}>
                 <FileText className="w-4 h-4 text-white" />
               </div>
               <div className="flex-1 min-w-0">

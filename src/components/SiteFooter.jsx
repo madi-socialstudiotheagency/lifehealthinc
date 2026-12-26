@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom';
+import { NAVY } from '@/lib/brand';
 
 export default function SiteFooter() {
   return (
-    <footer className="bg-gray-900 text-gray-400 py-6">
+    <footer className="text-slate-400 py-6" style={{ background: NAVY }}>
       <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-        <span className="font-black text-white text-base">
-          Life<span className="text-blue-400">Health</span>Inc
+        <span className="font-display font-medium text-white text-base">
+          LifeHealthInc
         </span>
         <div className="flex gap-5">
           {['Privacy', 'Disclosures', 'Licensing', 'Contact'].map(l => (

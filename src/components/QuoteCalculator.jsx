@@ -7,8 +7,8 @@ import {
   ChevronRight, ChevronLeft, CheckCircle, DollarSign, Star
 } from 'lucide-react';
 
-const DARK1 = '#081730';
-const DARK2 = '#1A3586';
+const DARK1 = '#0C2340';
+const DARK2 = '#0F4C81';
 const GOLD = '#FFFFFF';
 
 const PRODUCTS = [
@@ -303,7 +303,7 @@ export default function QuoteCalculator() {
                   onClick={handleSubmit}
                   disabled={submitting || !form.fullName || !form.phone || !form.email || !form.state}
                   className="w-full font-bold text-base py-5"
-                  style={{ background: `linear-gradient(135deg, ${DARK2}, #3D6B9E)`, color: '#fff' }}
+                  style={{ background: DARK2, color: '#fff' }}
                 >
                   {submitting ? 'Sending…' : 'Continue →'}
                 </Button>
@@ -315,7 +315,7 @@ export default function QuoteCalculator() {
         {/* RIGHT PANEL — what it costs, from published sources */}
         <div
           className="rounded-2xl p-6 flex flex-col"
-          style={{ background: `linear-gradient(135deg, ${DARK1}, ${DARK2})`, border: `2px solid ${GOLD}40` }}
+          style={{ background: DARK1, border: `2px solid ${GOLD}40` }}
         >
           <h3 className="text-center font-black text-lg mb-4" style={{ color: GOLD }}>{cost ? cost.title : 'What will it cost?'}</h3>
 

@@ -10,9 +10,9 @@ import NewsletterSignup from '../components/NewsletterSignup';
 import { base44 } from '@/api/base44Client';
 import ClientPortalLogin from '../components/ClientPortalLogin';
 
-const DARK1 = '#081730';
-const DARK2 = '#1A3586';
-const DARK3 = '#3D6B9E';
+const DARK1 = '#0C2340';
+const DARK2 = '#0F4C81';
+const DARK3 = '#0F4C81';
 
 const SectionLabel = ({ children, light }) => (
   <div className="flex items-center justify-center gap-3 mb-4">
@@ -51,7 +51,7 @@ export default function ClientsPage() {
 
   if (isChecking) {
     return (
-      <div className="fixed inset-0 flex items-center justify-center" style={{ background: '#081730' }}>
+      <div className="fixed inset-0 flex items-center justify-center" style={{ background: '#0C2340' }}>
         <div className="w-8 h-8 border-4 border-slate-300 border-t-blue-500 rounded-full animate-spin"></div>
       </div>
     );
@@ -62,7 +62,7 @@ export default function ClientsPage() {
   }
 
   return (
-    <div className="min-h-screen" style={{ background: `linear-gradient(180deg, ${DARK1} 0%, ${DARK2} 100%)` }}>
+    <div className="min-h-screen" style={{ background: DARK1 }}>
       <style>{`
         .grid-carriers {
           display: grid;
@@ -108,15 +108,15 @@ export default function ClientsPage() {
 
         <div className="max-w-4xl mx-auto px-4 text-center relative">
           <div className="w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6"
-            style={{ background: 'linear-gradient(135deg, #1A3586, #3D6B9E)' }}>
+            style={{ background: '#0C2340' }}>
             <Shield className="w-10 h-10 text-white" />
           </div>
           <SectionLabel light>Client Portal</SectionLabel>
           <h1 className="text-5xl md:text-6xl font-black mt-2 mb-4 text-white">
             {firstName ? (
-              <>Welcome Back,<br /><span style={{ color: '#60A5FA' }}>{firstName}</span></>
+              <>Welcome Back,<br /><span style={{ color: '#0F4C81' }}>{firstName}</span></>
             ) : (
-              <>Welcome Back,<br /><span style={{ color: '#60A5FA' }}>Valued Client</span></>
+              <>Welcome Back,<br /><span style={{ color: '#0F4C81' }}>Valued Client</span></>
             )}
           </h1>
           {email && (
@@ -127,7 +127,7 @@ export default function ClientsPage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button asChild size="lg" className="font-bold rounded-xl px-8"
-              style={{ background: 'linear-gradient(135deg, #1A3586, #3D6B9E)', color: '#FFFFFF' }}>
+              style={{ background: '#0C2340', color: '#FFFFFF' }}>
               <a href="https://calendly.com/lifehealthinc/seminar" target="_blank" rel="noopener noreferrer">
                 <Calendar className="w-5 h-5 mr-2" /> Join a Client Seminar
               </a>
@@ -176,13 +176,13 @@ export default function ClientsPage() {
               <div key={i} className="rounded-2xl p-7 border border-white/10 hover:border-blue-400/30 transition-all duration-300 hover:-translate-y-1 group"
                 style={{ background: 'rgba(255,255,255,0.04)' }}>
                 <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"
-                  style={{ background: 'linear-gradient(135deg, #1A3586, #3D6B9E)' }}>
+                  style={{ background: '#0C2340' }}>
                   <Icon className="w-6 h-6 text-white" />
                 </div>
                 <h3 className="font-bold text-white mb-2">{title}</h3>
                 <p className="text-slate-400 text-sm mb-5 leading-relaxed">{desc}</p>
                 <Button asChild variant="outline" size="sm" className="w-full rounded-lg hover:bg-white/10 transition-all"
-                  style={{ borderColor: 'rgba(96,165,250,0.4)', color: '#60A5FA' }}>
+                  style={{ borderColor: 'rgba(96,165,250,0.4)', color: '#0F4C81' }}>
                   <Link to={href}>Get Help <ChevronRight className="w-4 h-4 ml-1" /></Link>
                 </Button>
               </div>
@@ -194,12 +194,12 @@ export default function ClientsPage() {
       {/* ─── SEMINAR SIGNUP ─── */}
       <section className="py-16 px-4">
         <div className="max-w-lg mx-auto rounded-2xl p-10 border relative overflow-hidden"
-          style={{ borderColor: 'rgba(96,165,250,0.2)', background: 'linear-gradient(135deg, rgba(26,53,134,0.4), rgba(61,107,158,0.3))' }}>
+          style={{ borderColor: 'rgba(96,165,250,0.2)', background: 'linear-gradient(135deg, rgba(12,35,64,0.45), rgba(15,76,129,0.22))' }}>
           <div className="absolute top-0 left-0 right-0 h-0.5 rounded-t-2xl"
             style={{ background: 'linear-gradient(90deg, transparent, rgba(96,165,250,0.5), transparent)' }} />
           <div className="flex items-center gap-3 mb-6">
             <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
-              style={{ background: 'linear-gradient(135deg, #1A3586, #3D6B9E)' }}>
+              style={{ background: '#0C2340' }}>
               <Users className="w-5 h-5 text-white" />
             </div>
             <div>

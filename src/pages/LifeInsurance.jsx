@@ -54,7 +54,7 @@ export default function LifeInsurancePage() {
       <CalendlyModal open={isCalendlyOpen} onClose={() => setIsCalendlyOpen(false)} url="https://api.leadconnectorhq.com/widget/booking/zAy1c6lp4SLPJspafNxY" />
 
       {/* Hero Section */}
-      <section className="relative py-20 lg:py-32 overflow-hidden" style={{ background: 'linear-gradient(135deg, #081730 0%, #1A3586 100%)' }}>
+      <section className="relative py-20 lg:py-32 overflow-hidden" style={{ background: '#0C2340' }}>
         <div className="absolute inset-0 opacity-10">
           <div className="absolute inset-0" style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1511895426328-dc8714191300?w=1200)', backgroundSize: 'cover', backgroundPosition: 'center' }} />
         </div>
@@ -72,12 +72,12 @@ export default function LifeInsurancePage() {
                 <p className="text-slate-600 mb-4">Enter your ZIP — a licensed broker will reach out with your exact quote. No pressure, no obligation.</p>
                 <div className="flex gap-3">
                   <Input type="text" placeholder="ZIP Code" value={zipCode} onChange={e => setZipCode(e.target.value)} className="flex-1" maxLength={5} />
-                  <Button onClick={handleGetStarted} size="lg" className="font-semibold" style={{ backgroundColor: '#1A3586', color: '#FFFFFF' }}>
+                  <Button onClick={handleGetStarted} size="lg" className="font-semibold" style={{ backgroundColor: '#0F4C81', color: '#FFFFFF' }}>
                     Get Started <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
                 </div>
                 <p className="text-sm text-slate-500 mt-4 text-center">
-                  Or call <a href="tel:9545430853" className="font-semibold hover:underline" style={{ color: '#1A3586' }}>(954) 543-0853</a> for a quote
+                  Or call <a href="tel:9545430853" className="font-semibold hover:underline" style={{ color: '#0F4C81' }}>(954) 543-0853</a> for a quote
                 </p>
               </CardContent>
             </Card>
@@ -126,8 +126,8 @@ export default function LifeInsurancePage() {
               return (
                 <Card key={index} className="hover:shadow-lg transition-shadow">
                   <CardHeader className="text-center">
-                    <div className="w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center" style={{ backgroundColor: 'rgba(26,53,134,0.12)' }}>
-                      <Icon className="w-8 h-8" style={{ color: '#1A3586' }} />
+                    <div className="w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center" style={{ backgroundColor: 'rgba(15,76,129,0.10)' }}>
+                      <Icon className="w-8 h-8" style={{ color: '#0F4C81' }} />
                     </div>
                     <CardTitle className="text-xl text-slate-900">{type.title}</CardTitle>
                   </CardHeader>
@@ -159,8 +159,8 @@ export default function LifeInsurancePage() {
             <AccordionItem value="surrogate" className="border rounded-xl px-6">
               <AccordionTrigger className="hover:no-underline py-6">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: 'rgba(26,53,134,0.12)' }}>
-                     <UserCheck className="w-6 h-6" style={{ color: '#1A3586' }} />
+                  <div className="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: 'rgba(15,76,129,0.10)' }}>
+                     <UserCheck className="w-6 h-6" style={{ color: '#0F4C81' }} />
                   </div>
                   <div className="text-left">
                     <h2 className="text-xl font-bold text-slate-900">Recently Declined? There's Another Way.</h2>
@@ -188,7 +188,7 @@ export default function LifeInsurancePage() {
                       <strong>Perfect For:</strong> Parents insuring children, adult children insuring aging parents, or anyone with health issues insuring healthy family members.
                     </AlertDescription>
                   </Alert>
-                  <Button onClick={() => setIsCalendlyOpen(true)} size="lg" className="font-semibold" style={{ backgroundColor: '#1A3586', color: '#FFFFFF' }}>
+                  <Button onClick={() => setIsCalendlyOpen(true)} size="lg" className="font-semibold" style={{ backgroundColor: '#0F4C81', color: '#FFFFFF' }}>
                     Learn About Surrogate Options
                   </Button>
                 </div>
@@ -279,11 +279,11 @@ export default function LifeInsurancePage() {
       </section>
 
       {/* Final CTA */}
-      <section className="py-20" style={{ background: 'linear-gradient(135deg, #081730 0%, #1A3586 100%)' }}>
+      <section className="py-20" style={{ background: '#0C2340' }}>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-4xl font-bold text-white mb-4">Don't Wait Until It's Too Late</h2>
           <p className="text-xl text-slate-200 mb-8">Life insurance gets more expensive every year you wait — and a health change can disqualify you entirely. Lock in your rate today. It's free to check.</p>
-          <Button onClick={() => setIsCalendlyOpen(true)} size="lg" className="font-bold text-lg px-8" style={{ backgroundColor: '#FFFFFF', color: '#1A3586' }}>
+          <Button onClick={() => setIsCalendlyOpen(true)} size="lg" className="font-bold text-lg px-8" style={{ backgroundColor: '#FFFFFF', color: '#0F4C81' }}>
             Get My Free Quote Now <ArrowRight className="w-5 h-5 ml-2" />
           </Button>
           <p className="text-slate-300 mt-6">Or call <a href="tel:9545430853" className="font-semibold hover:underline" style={{ color: '#FFFFFF' }}>(954) 543-0853</a> — a licensed broker answers, not a call center</p>

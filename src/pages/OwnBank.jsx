@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
 import { AlertTriangle, Briefcase, Landmark, Scale, TrendingUp, Users } from 'lucide-react';
 
-const NAVY = '#081730';
-const BLUE = '#1A3586';
-const SKY = '#3D6B9E';
+const NAVY = '#0C2340';
+const BLUE = '#0F4C81';
+const SKY = '#0F4C81';
 
 const faqs = [
   {
@@ -53,7 +53,7 @@ const uses = [
 
 export default function OwnBank() {
   return (
-    <div className="min-h-screen" style={{ background: `linear-gradient(180deg, ${NAVY} 0%, ${BLUE} 55%, ${SKY} 100%)` }}>
+    <div className="min-h-screen" style={{ background: NAVY }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <section className="max-w-4xl mx-auto px-4 pt-20 pb-12 text-center text-white">

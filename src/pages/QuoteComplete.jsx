@@ -91,7 +91,7 @@ export default function QuoteCompletePage() {
 
       <div
         className="min-h-screen flex items-center justify-center py-12 px-4"
-        style={{ background: 'linear-gradient(135deg, #081730 0%, #1A3586 100%)' }}
+        style={{ background: '#0C2340' }}
       >
         <div className="completion-container w-full max-w-3xl">
           <Card className="bg-white/10 border-white/20 text-white shadow-2xl">
@@ -137,7 +137,7 @@ export default function QuoteCompletePage() {
                 </h3>
                 <div className="space-y-4">
                   <div className="flex items-start gap-4 p-4 rounded-lg bg-white/5">
-                    <div className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: 'linear-gradient(135deg, #1A3586, #3D6B9E)', color: '#FFFFFF' }}>
+                    <div className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: '#0C2340', color: '#FFFFFF' }}>
                       <Clock className="w-5 h-5" />
                     </div>
                     <div>
@@ -151,7 +151,7 @@ export default function QuoteCompletePage() {
                   </div>
 
                   <div className="flex items-start gap-4 p-4 rounded-lg bg-white/5">
-                    <div className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: 'linear-gradient(135deg, #1A3586, #3D6B9E)', color: '#FFFFFF' }}>
+                    <div className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: '#0C2340', color: '#FFFFFF' }}>
                       <Phone className="w-5 h-5" />
                     </div>
                     <div>
@@ -165,7 +165,7 @@ export default function QuoteCompletePage() {
                   </div>
 
                   <div className="flex items-start gap-4 p-4 rounded-lg bg-white/5">
-                    <div className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: 'linear-gradient(135deg, #1A3586, #3D6B9E)', color: '#FFFFFF' }}>
+                    <div className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: '#0C2340', color: '#FFFFFF' }}>
                       <Shield className="w-5 h-5" />
                     </div>
                     <div>
@@ -194,7 +194,7 @@ export default function QuoteCompletePage() {
                     onClick={handleScheduleCall}
                     size="lg"
                     className="w-full font-bold text-lg"
-                    style={{ background: 'linear-gradient(135deg, #1A3586, #3D6B9E)', color: '#FFFFFF' }}
+                    style={{ background: '#0C2340', color: '#FFFFFF' }}
                   >
                     <Calendar className="w-5 h-5 mr-2" />
                     Schedule My Call Now

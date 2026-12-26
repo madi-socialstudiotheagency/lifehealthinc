@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Users } from 'lucide-react';
 
-const NAVY = '#081730';
-const BLUE = '#1A3586';
+const NAVY = '#0C2340';
+const BLUE = '#0F4C81';
 
 // National averages from the KFF 2025 Employer Health Benefits Survey, for firms
 // with 10 to 199 workers. They are a planning reference, never a quote.

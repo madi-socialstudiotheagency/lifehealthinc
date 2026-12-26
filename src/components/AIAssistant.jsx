@@ -5,8 +5,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { sendChatTranscript } from '@/api/chatClient';
 
-const NAVY = '#081730';
-const BLUE = '#1A3586';
+const NAVY = '#0C2340';
+const BLUE = '#0F4C81';
 
 const SYSTEM_CONTEXT = `You are the LifeHealthInc website assistant, representing a licensed independent insurance brokerage. Your job is to help visitors understand their options and move them into an application today, not just answer trivia.
 

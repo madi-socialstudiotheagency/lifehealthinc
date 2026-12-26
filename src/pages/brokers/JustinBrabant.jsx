@@ -11,7 +11,7 @@ const justin = {
   email: 'jbrabant01@gmail.com',
   image: 'https://media.base44.com/images/public/68c1ca7c80a1472f1eb4424c/b61dc8d67_image.png',
   objectPosition: 'object-top',
-  bg: '#e8edf5',
+  bg: '#E8EFF6',
   bio: "Justin is a licensed insurance broker based out of New York, bringing a sharp, client-focused approach to every consultation. Born and raised in the Empire State, he understands the unique financial pressures and coverage needs facing New York families and professionals.",
   bioExtended: "Justin joined LifeHealthInc with a passion for helping everyday people navigate the insurance landscape with confidence. Whether you're protecting your family with life insurance, planning for retirement, or securing your mortgage, Justin provides clear, honest guidance with no pressure — ever.",
   specialties: ['Life Insurance', 'Health Insurance', 'Mortgage Protection', 'Final Expense', 'Term Life'],

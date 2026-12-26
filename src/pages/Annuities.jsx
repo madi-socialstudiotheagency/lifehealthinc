@@ -9,9 +9,9 @@ import { ArrowRight, BadgeCheck, CalendarClock, CheckCircle2, FileText, Landmark
 // the methodology box). When rates are refreshed, update RATES_AS_OF, the two
 // rate tables, BENCHMARKS and UPDATED together. Never label a rate "best".
 
-const NAVY = '#081730';
-const BLUE = '#1A3586';
-const SKY = '#3B82F6';
+const NAVY = '#0C2340';
+const BLUE = '#0F4C81';
+const SKY = '#0F4C81';
 const APPLY = '/get-started/annuity-retirement';
 
 const UPDATED = 'September 28, 2026';
@@ -195,7 +195,7 @@ export default function AnnuitiesPage() {
   return (
     <div className="bg-slate-50">
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden" style={{ background: `linear-gradient(135deg, ${NAVY} 0%, ${BLUE} 100%)` }}>
+      <section className="relative overflow-hidden" style={{ background: NAVY }}>
         <div className="absolute inset-0 opacity-[0.07]" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, #fff 1px, transparent 0)', backgroundSize: '28px 28px' }} aria-hidden="true" />
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid lg:grid-cols-[1.15fr_1fr] gap-12 items-center">
           <div className="text-white">
@@ -290,7 +290,7 @@ export default function AnnuitiesPage() {
               <p className="font-display text-2xl font-extrabold" style={{ color: NAVY }}>Caps from 5.00% to 11.20%</p>
               <p className="mt-2 text-sm text-slate-600">Annual caps on S&amp;P 500 style index strategies, as of September 24, 2026. The highest, 11.20%, was Minnesota Life&apos;s 7-year contract, rated A+. Source: Annuity.org.</p>
             </div>
-            <div className="rounded-2xl p-6 text-white" style={{ background: `linear-gradient(135deg, ${NAVY}, ${BLUE})` }}>
+            <div className="rounded-2xl p-6 text-white" style={{ background: NAVY }}>
               <p className="text-xs font-bold uppercase tracking-wider mb-2 text-blue-200">Lock in a rate</p>
               <p className="font-display text-2xl font-extrabold">Apply online in about 12 minutes</p>
               <p className="mt-2 text-sm text-blue-100">Matthew compares carriers on rating, rate and access, then submits it for you.</p>
@@ -381,7 +381,7 @@ export default function AnnuitiesPage() {
       </section>
 
       {/* ── Numbers ──────────────────────────────────────────────────────── */}
-      <section className="py-20" style={{ background: `linear-gradient(135deg, ${NAVY} 0%, ${BLUE} 100%)` }}>
+      <section className="py-20" style={{ background: NAVY }}>
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-bold uppercase tracking-[0.18em] mb-3 text-blue-200">By the numbers</p>
           <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-10 max-w-3xl">Americans are choosing guaranteed growth in record numbers</h2>
@@ -490,7 +490,7 @@ export default function AnnuitiesPage() {
       </section>
 
       {/* ── Final CTA + disclosure ───────────────────────────────────────── */}
-      <section className="py-20" style={{ background: `linear-gradient(135deg, ${NAVY} 0%, ${BLUE} 100%)` }}>
+      <section className="py-20" style={{ background: NAVY }}>
         <div className="max-w-3xl mx-auto px-4 text-center text-white">
           <h2 className="text-3xl md:text-4xl font-extrabold">Guarantee the income your savings can give you</h2>
           <p className="mt-4 text-lg text-blue-100">Apply online in about 12 minutes. A licensed advisor reviews it and submits it to the carrier for you.</p>

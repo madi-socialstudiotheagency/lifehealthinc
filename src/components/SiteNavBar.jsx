@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Phone } from 'lucide-react';
+import { NAVY, BLUE, HAIRLINE } from '@/lib/brand';
 
 const LINKS = [
   { label: 'Home', to: '/HomePage' },
@@ -18,28 +19,26 @@ export default function SiteNavBar() {
 
   return (
     <>
-      {/* Alert bar */}
-      <div className="bg-blue-900 text-white text-xs px-4 py-2 flex items-center justify-between">
-        <span>🔒 Licensed Independent Brokerage — We work for YOU, not the carrier.</span>
-        <a href="tel:3057249840" className="font-semibold hover:text-blue-300 transition-colors whitespace-nowrap ml-4">(305) 724-9840</a>
+      <div className="text-white text-xs px-4 py-2 flex items-center justify-between" style={{ background: NAVY }}>
+        <span>Licensed Independent Brokerage — We work for YOU, not the carrier.</span>
+        <a href="tel:3057249840" className="font-semibold hover:text-white/80 transition-colors whitespace-nowrap ml-4">(305) 724-9840</a>
       </div>
 
-      {/* Navbar */}
-      <nav className="sticky top-0 z-50 bg-white shadow-sm border-b border-gray-100">
+      <nav className="sticky top-0 z-50 bg-white" style={{ borderBottom: `1px solid ${HAIRLINE}` }}>
         <div className="max-w-7xl mx-auto px-4 h-14 flex items-center justify-between">
-          <Link to="/HomePage" className="text-lg font-black tracking-tight text-gray-900">
-            Life<span className="text-blue-700">Health</span>Inc
+          <Link to="/HomePage" className="font-display text-lg font-medium tracking-tight" style={{ color: NAVY }}>
+            LifeHealthInc
           </Link>
 
-          {/* Desktop links */}
           <div className="hidden lg:flex items-center gap-1">
             {LINKS.map(({ label, to }) => (
               <Link
                 key={to}
                 to={to}
-                className={`px-3 py-1.5 rounded text-sm font-medium transition-colors ${
-                  pathname === to ? 'text-blue-700 bg-blue-50' : 'text-gray-600 hover:text-blue-700 hover:bg-blue-50'
+                className={`px-3 py-1.5 text-sm font-medium transition-colors ${
+                  pathname === to ? 'bg-[#E8EFF6]' : 'text-slate-600 hover:bg-[#E8EFF6]'
                 }`}
+                style={pathname === to ? { color: BLUE } : undefined}
               >
                 {label}
               </Link>
@@ -48,7 +47,8 @@ export default function SiteNavBar() {
 
           <a
             href="tel:3057249840"
-            className="hidden lg:flex items-center gap-2 bg-blue-700 text-white text-sm font-semibold px-4 py-2 rounded-lg hover:bg-blue-800 transition-colors"
+            className="hidden lg:flex items-center gap-2 text-white text-sm font-semibold px-4 py-2 rounded-md"
+            style={{ background: BLUE }}
           >
             <Phone className="w-3.5 h-3.5" /> (305) 724-9840
           </a>
@@ -58,23 +58,23 @@ export default function SiteNavBar() {
           </button>
         </div>
 
-        {/* Mobile menu */}
         {open && (
-          <div className="lg:hidden border-t border-gray-100 bg-white px-4 pb-4 pt-2 space-y-1">
+          <div className="lg:hidden bg-white px-4 pb-4 pt-2 space-y-1" style={{ borderTop: `1px solid ${HAIRLINE}` }}>
             {LINKS.map(({ label, to }) => (
               <Link
                 key={to}
                 to={to}
                 onClick={() => setOpen(false)}
-                className={`block px-3 py-2 rounded text-sm font-medium ${
-                  pathname === to ? 'text-blue-700 bg-blue-50' : 'text-gray-600'
+                className={`block px-3 py-2 text-sm font-medium ${
+                  pathname === to ? 'bg-[#E8EFF6]' : 'text-gray-600'
                 }`}
+                style={pathname === to ? { color: BLUE } : undefined}
               >
                 {label}
               </Link>
             ))}
-            <a href="tel:3057249840" className="block mt-2 bg-blue-700 text-white text-sm font-semibold px-4 py-2 rounded-lg text-center">
-              📞 (305) 724-9840
+            <a href="tel:3057249840" className="block mt-2 text-white text-sm font-semibold px-4 py-2 rounded-md text-center" style={{ background: BLUE }}>
+              (305) 724-9840
             </a>
           </div>
         )}

@@ -447,7 +447,7 @@ Cap: ${(illustrationParams.cap*100).toFixed(1)}% | Floor: ${(illustrationParams.
               type="submit"
               disabled={submitting}
               className="w-full sm:w-auto px-8 py-3 rounded-lg font-semibold text-sm flex items-center gap-2 justify-center disabled:opacity-60"
-              style={{ backgroundColor: '#1A3586', color: '#FFFFFF' }}
+              style={{ backgroundColor: '#0F4C81', color: '#FFFFFF' }}
             >
               {submitting ? <><Loader2 className="w-4 h-4 animate-spin" /> Submitting...</> : <><FileText className="w-4 h-4" /> Request Carrier Illustration</>}
             </button>

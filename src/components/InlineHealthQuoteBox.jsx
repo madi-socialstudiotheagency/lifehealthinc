@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Zap } from 'lucide-react';
 
-const NAVY = '#081730';
-const BLUE = '#1A3586';
+const NAVY = '#0C2340';
+const BLUE = '#0F4C81';
 
 export default function InlineHealthQuoteBox() {
   return (

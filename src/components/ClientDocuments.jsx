@@ -5,7 +5,7 @@ import { Loader2, Download, Upload, Trash2, FileText, AlertCircle } from 'lucide
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 
-const GOLD = '#3B82F6';
+const GOLD = '#0F4C81';
 
 export default function ClientDocuments({ documents, loading, onRefresh }) {
   const { user } = useAuth();
@@ -82,7 +82,7 @@ export default function ClientDocuments({ documents, loading, onRefresh }) {
         />
         <Button
           disabled={uploading}
-          style={{ backgroundColor: '#1A3586', color: '#FFFFFF' }}
+          style={{ backgroundColor: '#0F4C81', color: '#FFFFFF' }}
           className="font-bold"
         >
           {uploading ? (

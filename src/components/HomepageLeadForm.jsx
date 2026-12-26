@@ -13,7 +13,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 import { handleLeadSubmission, submitLeadToGHL } from './lead-submission-handler';
 import LiveQuoteEstimator from './LiveQuoteEstimator';
 
-const GOLD = '#3B82F6';
+const GOLD = '#0F4C81';
 const DARK = '#1C1B30';
 
 export default function HomepageLeadForm() {
@@ -321,7 +321,7 @@ Household Size: ${formData.householdSize || 'Not specified'}`;
             ← Back
           </button>
           <div className="flex items-center gap-2">
-            <ProductIcon className="w-5 h-5" style={{ color: '#3B82F6' }} />
+            <ProductIcon className="w-5 h-5" style={{ color: '#0F4C81' }} />
             <span className="font-bold text-slate-800">{productOptions.find(p => p.value === formData.productType)?.label}</span>
           </div>
         </div>
@@ -1018,7 +1018,7 @@ Household Size: ${formData.householdSize || 'Not specified'}`;
                 disabled={loading || !formData.consent}
                 size="lg"
                 className="w-full font-bold text-lg"
-                style={{ background: 'linear-gradient(135deg, #1A3586, #3D6B9E)', color: '#FFFFFF' }}
+                style={{ background: '#0C2340', color: '#FFFFFF' }}
               >
                 {loading ? (
                   <>
