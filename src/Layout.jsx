@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import {
   ArrowRight, Linkedin, Instagram, Twitter, Youtube, Facebook,
-  Menu, X, Users, ChevronDown,
+  Menu, X, Users, ChevronDown, Phone,
   Heart, Shield, Activity, TrendingUp, Home as HomeIcon,
   Stethoscope, DollarSign, FileText
 } from 'lucide-react';
@@ -123,8 +123,9 @@ export default function Layout({ children, currentPageName }) {
         :root{--brand-primary:#0C2340;--brand-secondary:#0F4C81;--brand-accent:#FFFFFF;--brand-text-on-primary:#FFFFFF}
         .social-icon{width:32px;height:32px;border-radius:4px;background:rgba(255,255,255,0.08);color:white;transition:background .2s ease;display:flex;align-items:center;justify-content:center}
         .social-icon:hover{background:rgba(255,255,255,0.16);color:#FFFFFF}
-        .header-link{color:#FFFFFF;text-decoration:none;font-weight:600;font-size:15px;padding:.7rem .8rem;min-height:48px;border-radius:4px;transition:color .15s ease,background .15s ease;display:flex;align-items:center;gap:4px;white-space:nowrap}
+        .header-link{color:#FFFFFF;text-decoration:none;font-weight:600;font-size:15px;padding:.7rem .55rem;min-height:48px;border-radius:4px;transition:color .15s ease,background .15s ease;display:flex;align-items:center;gap:4px;white-space:nowrap}
         .header-link:hover,.header-link.active{background:rgba(255,255,255,0.12);color:#FFFFFF}
+        @media (min-width:1024px) and (max-width:1279px){.header-link{padding:.7rem .4rem}}
         .header-logo{height:44px;width:auto}
         [data-base44-id],[data-base44-tag],a[href*="base44"],a[href*="Base44"],div[class*="base44"],
         footer:has(a[href*="base44"]),[data-base44],.base44-powered,.powered-by-base44,
@@ -143,14 +144,14 @@ export default function Layout({ children, currentPageName }) {
         className="sticky top-0 z-50 w-full py-3 text-white"
         style={{ background: NAVY, borderBottom: '1px solid rgba(255,255,255,0.08)' }}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-4 xl:px-8">
+          <div className="flex items-center justify-between gap-2 xl:gap-5">
 
-            <Link to={createPageUrl("Home")} className="flex min-w-0 items-center gap-2">
-              <BrandLogo size={40} />
+            <Link to={createPageUrl("Home")} className="flex shrink-0 items-center gap-2">
+              <BrandLogo size={40} taglineClassName="hidden 2xl:block" />
             </Link>
 
-            <nav className="hidden lg:flex items-center gap-0.5" aria-label="Main">
+            <nav className="hidden lg:flex items-center gap-0.5 xl:ml-6" aria-label="Main">
               <Link to={createPageUrl("Home")} className={`header-link ${currentPageName === 'Home' ? 'active' : ''}`}>Home</Link>
 
               <div className="relative" ref={dropdownRef}>
@@ -175,12 +176,14 @@ export default function Layout({ children, currentPageName }) {
               <Link to={createPageUrl("Contact")} className={`header-link ${currentPageName === 'Contact' ? 'active' : ''}`}>Contact</Link>
             </nav>
 
-            <div className="hidden lg:flex items-center gap-2.5 flex-shrink-0">
+            <div className="hidden lg:flex items-center gap-1.5 xl:gap-2.5 flex-shrink-0">
               <a
                 href={PHONE_TEL}
-                className="inline-flex min-h-[48px] items-center whitespace-nowrap rounded-md px-3 text-[15px] font-semibold text-white hover:bg-white/10"
+                className="inline-flex min-h-[48px] items-center gap-1.5 whitespace-nowrap rounded-md px-2 text-[15px] font-semibold text-white hover:bg-white/10 xl:px-2.5"
+                aria-label={`Call ${PHONE_DISPLAY}`}
               >
-                Call {PHONE_DISPLAY}
+                <Phone className="h-4 w-4" aria-hidden="true" />
+                {PHONE_DISPLAY}
               </a>
               <Button
                 asChild

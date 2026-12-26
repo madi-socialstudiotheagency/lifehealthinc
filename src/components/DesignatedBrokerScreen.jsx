@@ -86,9 +86,9 @@ function BrokerRadar({ compact = false }) {
         </p>
       </div>
 
-      <div className={`relative flex flex-1 items-center justify-center ${compact ? 'px-5 py-2' : 'px-6 py-2 lg:px-10 lg:py-2'}`}>
+      <div className={`relative flex flex-1 items-center justify-center ${compact ? 'px-3 py-2' : 'px-3 py-2 lg:px-10 lg:py-2'}`}>
         <div
-          className={`designated-radar-stage relative ${compact ? 'h-[180px] w-[180px]' : 'h-[188px] w-[188px] lg:h-[332px] lg:w-[332px]'}`}
+          className={`designated-radar-stage relative ${compact ? 'h-[228px] w-[228px]' : 'h-[236px] w-[236px] lg:h-[332px] lg:w-[332px]'}`}
         >
           <div className="designated-radar-glow pointer-events-none absolute inset-[-10%] rounded-full" aria-hidden="true" />
           <svg
@@ -120,17 +120,17 @@ function BrokerRadar({ compact = false }) {
 
           <div className="pointer-events-none absolute inset-0 z-[3] flex items-center justify-center">
             <span
-              className="designated-radar-core relative inline-flex h-[58px] w-[58px] items-center justify-center rounded-full bg-white lg:h-[68px] lg:w-[68px]"
+              className="designated-radar-core relative inline-flex h-[48px] w-[48px] items-center justify-center rounded-full bg-white lg:h-[68px] lg:w-[68px]"
               style={{ border: `1px solid ${BRASS}`, boxShadow: '0 8px 22px rgba(12,35,64,0.08)' }}
             >
-              <img src="/brand/lhi-shield-192.png" alt="" className="h-8 w-auto lg:h-9" />
+              <img src="/brand/lhi-shield-192.png" alt="" className="h-7 w-auto lg:h-9" />
             </span>
           </div>
 
           {RADAR_PILLS.map((pill) => (
             <span
               key={pill.label}
-              className={`absolute z-[4] rounded-full px-2.5 py-1 text-[12px] font-semibold tracking-[0.02em] ${pill.className}`}
+              className={`absolute z-[4] rounded-full px-2 py-0.5 text-[12px] font-semibold tracking-[0.02em] sm:px-2.5 sm:py-1 ${pill.className}`}
               style={{
                 background: '#FFFFFF',
                 color: NAVY,
