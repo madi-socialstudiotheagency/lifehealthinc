@@ -190,4 +190,18 @@
   .hairline {
     border-color: var(--hairline);
   }
+  .designated-live-dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 999px;
+    background: #B8965A;
+    box-shadow: 0 0 0 0 rgba(184, 150, 90, 0.55);
+    animation: designated-live 2.4s ease-out infinite;
+  }
+}
+
+@keyframes designated-live {
+  0% { box-shadow: 0 0 0 0 rgba(184, 150, 90, 0.5); }
+  70% { box-shadow: 0 0 0 7px rgba(184, 150, 90, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(184, 150, 90, 0); }
 }

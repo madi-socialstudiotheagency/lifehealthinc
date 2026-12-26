@@ -335,8 +335,8 @@ export default function Layout({ children, currentPageName }) {
       </header>
 
       <main className="flex-grow">{children}</main>
-      <Suspense fallback={null}><AIAssistant hidden={mobileMenuOpen} /></Suspense>
-      <QuickContactBar hidden={mobileMenuOpen} />
+      <Suspense fallback={null}><AIAssistant hidden={mobileMenuOpen || currentPageName === 'Connect'} /></Suspense>
+      <QuickContactBar hidden={mobileMenuOpen || currentPageName === 'Connect'} />
 
       {currentPageName !== 'Clients' && (
         <div className="py-12" style={{ background: NAVY }}>
@@ -477,7 +477,9 @@ export default function Layout({ children, currentPageName }) {
       </footer>
 
       <FormGuardFields idPrefix="layout" />
-      <div className="h-[calc(6.5rem+env(safe-area-inset-bottom))] md:h-40" style={{ background: NAVY }} aria-hidden="true" />
+      {currentPageName !== 'Connect' && (
+        <div className="h-[calc(6.5rem+env(safe-area-inset-bottom))] md:h-40" style={{ background: NAVY }} aria-hidden="true" />
+      )}
     </div>
   );
 }
