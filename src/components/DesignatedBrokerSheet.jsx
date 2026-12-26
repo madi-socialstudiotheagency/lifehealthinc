@@ -25,7 +25,7 @@ export default function DesignatedBrokerSheet({ open, onClose }) {
       <button
         type="button"
         className="absolute inset-0"
-        style={{ background: 'rgba(12,35,64,0.55)' }}
+        style={{ background: 'rgba(12,35,64,0.58)' }}
         aria-label="Close designated broker screen"
         onClick={onClose}
       />
@@ -33,7 +33,7 @@ export default function DesignatedBrokerSheet({ open, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="designated-broker-title"
-        className="relative z-10 w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-t-xl md:rounded-md shadow-2xl"
+        className="relative z-10 w-full max-w-[440px] max-h-[94vh] overflow-y-auto rounded-t-[28px] md:rounded-[24px] shadow-2xl"
         style={{ background: NAVY }}
       >
         <DesignatedBrokerScreen variant="sheet" onClose={onClose} />
