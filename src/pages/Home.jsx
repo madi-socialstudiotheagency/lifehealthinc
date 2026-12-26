@@ -390,42 +390,35 @@ export default function Home() {
                 className="mt-8 font-bold px-8 rounded-xl"
                 style={{ background:'linear-gradient(135deg, #1A3586, #3D6B9E)', color:'#FFFFFF' }}
               >
-                <Link to={createPageUrl("About")}>Meet the Team <ArrowRight className="w-4 h-4 ml-2" /></Link>
+                <Link to={createPageUrl("About")}>Meet Matthew <ArrowRight className="w-4 h-4 ml-2" /></Link>
               </Button>
             </div>
 
-            {/* Right — team snapshot */}
-            <div className="grid grid-cols-2 gap-4">
-              {[
-                { name: 'Matthew Anderson', title: 'Founder & Licensed Broker', img: '/assets/img/matthew-anderson.webp', npn: '20770864' },
-                { name: 'Justin Brabant',   title: 'Licensed Broker',           img: '/assets/img/justin-brabant.webp', npn: '22223194' },
-                { name: 'Christian Buot',   title: 'Licensed Broker',           img: '/assets/img/christian-buot.webp', npn: '21689453' },
-                { name: 'Demarco',          title: 'Client Team' },
-                { name: 'Luis',             title: 'Client Team' },
-                { name: 'Phoenix',          title: 'Client Team' },
-              ].map(({ name, title: role, img, npn }) => (
-                <div key={name} className="rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
-                  <div className="aspect-[3/4] overflow-hidden flex items-center justify-center" style={{ background: name === 'Christian Buot' ? '#4a6fa5' : '#e8edf5' }}>
-                    {img ? (
-                      <img src={img} alt={name} loading="lazy" decoding="async" className={`w-full h-full object-cover ${name === 'Christian Buot' ? 'object-center' : 'object-top'}`} />
-                    ) : (
-                      <span className="text-5xl font-black" style={{ color: DARK2 }}>{name[0]}</span>
-                    )}
-                  </div>
-                  <div className="p-4 bg-white">
-                    <p className="font-bold text-sm" style={{ color:DARK2 }}>{name}</p>
-                    <p className="text-xs text-slate-400">{role}</p>
-                    {npn && <p className="text-xs mt-1" style={{ color:'#1A3586' }}>NPN: {npn}</p>}
-                  </div>
+            {/* Right — featured broker */}
+            <div className="flex flex-col items-center gap-4">
+              <Link to="/brokers/matthew-anderson" className="w-full max-w-sm rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                <div className="aspect-[3/4] overflow-hidden flex items-center justify-center" style={{ background: '#e8edf5' }}>
+                  <img
+                    src="/assets/img/matthew-anderson.webp"
+                    alt="Matthew Anderson"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover object-top"
+                  />
                 </div>
-              ))}
-              <div className="col-span-2 rounded-2xl border border-slate-100 shadow-sm p-5 bg-white flex items-center gap-4">
+                <div className="p-5 bg-white text-center">
+                  <p className="font-bold text-base" style={{ color:DARK2 }}>Matthew Anderson</p>
+                  <p className="text-sm text-slate-400">Founder & Licensed Broker</p>
+                  <p className="text-xs mt-1" style={{ color:'#1A3586' }}>NPN: 20770864</p>
+                </div>
+              </Link>
+              <div className="w-full max-w-sm rounded-2xl border border-slate-100 shadow-sm p-5 bg-white flex items-center gap-4">
                 <div className="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: DARK2 }}>
                   <Sparkles className="w-6 h-6 text-white" />
                 </div>
                 <div>
                   <p className="font-bold text-sm" style={{ color: DARK2 }}>LifeHealthInc AI Assistant</p>
-                  <p className="text-xs text-slate-500">Answers coverage questions 24/7 and hands your request straight to our team. Tap the chat button to start.</p>
+                  <p className="text-xs text-slate-500">Answers coverage questions 24/7 and hands your request straight to Matthew. Tap the chat button to start.</p>
                 </div>
               </div>
             </div>

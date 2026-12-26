@@ -5,11 +5,6 @@ import { Button } from '@/components/ui/button';
 
 const testimonials = [
   {
-    name: "Harold Gothard",
-    text: "The best of the best. I spoke with both Matthew, and Payton on different occasions, and they are both very knowledgeable, and are looking to provide Information, and the best coverage for the best price.",
-    rating: 5
-  },
-  {
     name: "Bella Miller",
     text: "Matthew made life insurance simple and stress-free. He explained everything clearly, answered all my questions with patience, and genuinely cared about finding the right fit for me. I never felt pressured, only supported.",
     rating: 5

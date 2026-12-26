@@ -40,6 +40,31 @@ const SECURITY = {
 
 const fileCache = new Map();
 
+const MATTHEW_PROFILE = '/brokers/matthew-anderson';
+const FORMER_AGENT_PATHS = new Set([
+  '/brokers/justin-brabant',
+  '/justin-brabant',
+  '/brokers/payton-ferguson',
+  '/payton-ferguson',
+  '/brokers/christian-buot',
+  '/christian-buot',
+  '/brokers/demarco-carter',
+  '/demarco-carter',
+  '/brokers/adam-phillips',
+  '/adam-phillips',
+  '/brokers/luis-sierra',
+  '/luis-sierra',
+  '/brokers/phoenix',
+  '/phoenix',
+]);
+
+function formerAgentRedirect(pathname) {
+  const path = pathname.replace(/\/+$/, '') || '/';
+  if (FORMER_AGENT_PATHS.has(path)) return MATTHEW_PROFILE;
+  if (path.startsWith('/brokers/') && path !== MATTHEW_PROFILE) return MATTHEW_PROFILE;
+  return null;
+}
+
 function readBody(req) {
   return new Promise((resolve, reject) => {
     const chunks = [];
@@ -217,6 +242,12 @@ export function createServer() {
     try {
       const url = new URL(req.url, 'http://localhost');
       if (url.pathname === '/healthz') { res.writeHead(200, SECURITY); return res.end('ok'); }
+
+      const agentRedirect = formerAgentRedirect(url.pathname);
+      if (agentRedirect) {
+        res.writeHead(301, { ...SECURITY, Location: agentRedirect });
+        return res.end();
+      }
 
       const fn = url.pathname.match(/^\/\.netlify\/functions\/([^/]+)\/?$/);
       if (fn) {

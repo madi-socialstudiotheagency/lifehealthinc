@@ -46,8 +46,6 @@
     '/schedulerchat': { t: 'Book a Free Consultation | LifeHealthInc', d: 'Pick a time that works and a licensed broker will call you. 20 minutes, no cost, no pressure — just clear answers about your coverage options.' },
     '/brokers/matthew-anderson': { t: 'Matthew Anderson, Founder & Licensed Broker | LifeHealthInc', d: 'Founder of LifeHealthInc, licensed in all 50 states (NPN 20770864). Life insurance, IUL, Medicare and annuities for hundreds of families. Book a free call.' },
     '/matthew-anderson': { t: 'Matthew Anderson, Founder & Licensed Broker | LifeHealthInc', d: 'Founder of LifeHealthInc, licensed in all 50 states (NPN 20770864). Life insurance, IUL, Medicare and annuities for hundreds of families. Book a free call.' },
-    '/brokers/justin-brabant': { t: 'Justin Brabant, Licensed Broker | LifeHealthInc', d: 'Licensed insurance broker based in New York. Life, health, mortgage protection and final expense — clear guidance, zero pressure. Book a free consultation.' },
-    '/justin-brabant': { t: 'Justin Brabant, Licensed Broker | LifeHealthInc', d: 'Licensed insurance broker based in New York. Life, health, mortgage protection and final expense — clear guidance, zero pressure. Book a free consultation.' },
     '/thank-you': { t: 'Thank You | LifeHealthInc', d: 'We received your request. A licensed broker will reach out shortly.', noindex: true },
     '/quotecomplete': { t: 'Request Received | LifeHealthInc', d: 'We received your quote request. A licensed broker will reach out shortly.', noindex: true },
     '/loading': { t: BRAND, d: '', noindex: true },
@@ -128,7 +126,7 @@
     var m = META[key] || null;
     var t = m ? m.t : (BRAND + ' | Independent Insurance Brokerage');
     var d = m ? m.d : 'Independent insurance brokerage licensed in all 50 states. Life, health, Medicare and annuities from top-rated carriers. ' + PHONE;
-    var CANON = { '/matthew-anderson': '/brokers/matthew-anderson', '/justin-brabant': '/brokers/justin-brabant', '/schedulerchat': '/book', '/get-quote': '/quote', '/quotepage': '/quote', '/privacy-policy': '/privacy' };
+    var CANON = { '/matthew-anderson': '/brokers/matthew-anderson', '/schedulerchat': '/book', '/get-quote': '/quote', '/quotepage': '/quote', '/privacy-policy': '/privacy' };
     var canonical = SITE + (key === '/' ? '/' : (CANON[key] || key));
     var noindex = !!(m && m.noindex);
 

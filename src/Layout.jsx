@@ -290,7 +290,7 @@ export default function Layout({ children, currentPageName }) {
 
                 <Link to="/employers" className="header-link" onClick={() => setMobileMenuOpen(false)}>For Employers</Link>
                 <Link to="/carriers" className="header-link" onClick={() => setMobileMenuOpen(false)}>Our Carriers</Link>
-                <Link to={createPageUrl("About")} className="header-link" onClick={() => setMobileMenuOpen(false)}>About Us &amp; Our Team</Link>
+                <Link to={createPageUrl("About")} className="header-link" onClick={() => setMobileMenuOpen(false)}>About Us</Link>
                 <Link to={createPageUrl("Blog")} className="header-link" onClick={() => setMobileMenuOpen(false)}>Blog</Link>
                 <Link to={createPageUrl("Partners")} className="header-link" onClick={() => setMobileMenuOpen(false)}>Partners</Link>
                 <Link to={createPageUrl("Contact")} className="header-link" onClick={() => setMobileMenuOpen(false)}>Contact</Link>
@@ -433,7 +433,6 @@ export default function Layout({ children, currentPageName }) {
               <ul className="space-y-1.5 text-sm text-slate-400">
                 {[
                   { label: 'About Us', page: 'About' },
-                  { label: 'Our Team', page: 'About' },
                   { label: 'Blog & Resources', page: 'Blog' },
                   { label: 'Partner With Us', page: 'Partners' },
                   { label: 'Client Portal', page: 'Clients' },
