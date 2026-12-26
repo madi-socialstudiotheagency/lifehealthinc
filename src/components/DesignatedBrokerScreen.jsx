@@ -1,5 +1,6 @@
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Download, Mail, MessageSquare, Phone, ShieldCheck, X } from 'lucide-react';
+import { Download, Mail, MessageSquare, Phone, Search, ShieldCheck, X } from 'lucide-react';
 import {
   BOOKING_URL,
   MATTHEW_EMAIL,
@@ -10,6 +11,12 @@ import {
   VCARD_FILENAME,
   VCARD_PATH,
 } from '@/data/contact';
+import {
+  DESIGNATED_CARRIERS,
+  DESIGNATED_FILTERS,
+  carrierPlanLabel,
+  matchesCarrier,
+} from '@/data/designatedCarriers';
 import { BLUE, BRASS, HAIRLINE, NAVY, PAPER, PORTRAIT, SLATE } from '@/lib/brand';
 
 const STEPS = [
@@ -19,6 +26,7 @@ const STEPS = [
 ];
 
 const COVERAGE = ['Life', 'Health', 'Medicare', 'Annuities'];
+const DEFAULT_STATUS = 'Matched directly with your licensed broker — never a call center.';
 
 export function DesignatedStatusPill({ className = '' }) {
   return (
@@ -32,104 +40,114 @@ export function DesignatedStatusPill({ className = '' }) {
   );
 }
 
-function DesignatedMap({ compact = false }) {
-  return (
-    <div className={`relative overflow-hidden ${compact ? 'h-[172px]' : 'h-[280px] lg:h-full lg:min-h-[560px]'}`} style={{ background: NAVY }}>
-      <svg
-        className="absolute inset-0 h-full w-full"
-        viewBox="0 0 640 520"
-        preserveAspectRatio="xMidYMid slice"
-        aria-hidden="true"
-      >
-        <defs>
-          <linearGradient id="designated-water" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#0A1C33" />
-            <stop offset="100%" stopColor="#0C2340" />
-          </linearGradient>
-          <linearGradient id="designated-route" x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0%" stopColor="#0F4C81" />
-            <stop offset="55%" stopColor="#B8965A" />
-            <stop offset="100%" stopColor="#D4BC8A" />
-          </linearGradient>
-        </defs>
-        <rect width="640" height="520" fill="url(#designated-water)" />
-        <path
-          d="M430 0 C470 70 455 130 510 175 C575 228 640 210 640 210 L640 520 L455 520 C470 430 430 390 455 320 C478 255 430 210 448 140 C460 88 430 40 430 0 Z"
-          fill="#0A2744"
-          opacity="0.9"
-        />
-        <path
-          d="M448 18 C486 86 468 142 522 188 C586 240 640 228 640 228"
-          fill="none"
-          stroke="#1B4A73"
-          strokeWidth="1.4"
-          opacity="0.7"
-        />
-        <path
-          d="M468 0 C500 78 486 150 538 198 C590 244 640 236 640 236"
-          fill="none"
-          stroke="#163E63"
-          strokeWidth="1"
-          opacity="0.55"
-        />
-        <g fill="none" stroke="#1A446C" strokeWidth="1.05" opacity="0.62">
-          <path d="M0 92 C90 86 170 104 250 96 C330 88 390 108 448 102" />
-          <path d="M0 168 C110 176 190 154 280 166 C350 176 410 158 468 170" />
-          <path d="M0 254 C80 246 160 268 250 256 C340 244 400 266 462 252" />
-          <path d="M0 338 C100 348 180 326 270 340 C350 352 400 330 446 338" />
-          <path d="M0 424 C90 416 180 438 270 426 C350 416 400 434 430 428" />
-          <path d="M64 0 C70 90 52 170 68 260 C82 350 58 430 66 520" />
-          <path d="M148 0 C140 100 162 180 150 270 C140 360 158 440 150 520" />
-          <path d="M236 0 C248 80 226 170 240 250 C252 340 228 430 238 520" />
-          <path d="M328 0 C318 90 340 180 326 270 C314 360 336 440 328 500" />
-          <path d="M404 40 C396 120 418 190 406 270 C396 330 410 360 404 390" />
-        </g>
-        <g fill="none" stroke="#2A628F" strokeWidth="2.15" opacity="0.5">
-          <path d="M0 210 C120 198 220 224 330 208 C390 200 430 214 468 206" />
-          <path d="M196 0 C188 140 210 280 198 420 C194 470 200 500 198 520" />
-        </g>
-        <path d="M40 300 C90 286 130 310 168 292" fill="none" stroke="#1E527A" strokeWidth="1.3" opacity="0.45" />
-        <g fill="#123552" opacity="0.55">
-          <rect x="88" y="96" width="52" height="36" rx="2" />
-          <rect x="172" y="246" width="58" height="48" rx="2" />
-          <rect x="266" y="164" width="54" height="46" rx="2" />
-          <rect x="92" y="330" width="48" height="42" rx="2" />
-          <rect x="268" y="330" width="52" height="44" rx="2" />
-          <rect x="354" y="248" width="46" height="46" rx="2" />
-        </g>
-        <path
-          d="M118 392 C168 392 188 338 236 318 C292 294 318 250 372 214 C414 186 438 168 486 154"
-          fill="none"
-          stroke="url(#designated-route)"
-          strokeWidth="3.4"
-          strokeLinecap="round"
-        />
-        <circle cx="118" cy="392" r="11" fill="#0C2340" stroke="#F8F6F1" strokeWidth="2.2" />
-        <circle cx="118" cy="392" r="4.2" fill="#F8F6F1" />
-        <circle className="designated-beacon" cx="486" cy="154" r="18" fill="none" stroke="#B8965A" strokeWidth="1.4" />
-        <circle cx="486" cy="154" r="12" fill="#0F4C81" stroke="#B8965A" strokeWidth="2.2" />
-        <circle cx="486" cy="154" r="4.4" fill="#F8F6F1" />
-      </svg>
+function CarrierSearchPanel({
+  compact = false,
+  query,
+  filter,
+  scanning,
+  selectedName,
+  onQuery,
+  onFilter,
+  onSelect,
+}) {
+  const results = useMemo(
+    () => DESIGNATED_CARRIERS.filter((carrier) => matchesCarrier(carrier, query, filter)),
+    [query, filter],
+  );
 
-      <div className="absolute left-4 top-4 sm:left-5 sm:top-5">
+  return (
+    <div
+      className={`flex min-h-0 flex-col ${compact ? 'h-[248px]' : 'h-[312px] lg:h-full'}`}
+      style={{ background: NAVY }}
+    >
+      <div className="px-4 pt-4 sm:px-5 sm:pt-5">
         <span
-          className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[11px] font-semibold tracking-[0.03em] shadow-lg"
+          className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[11px] font-semibold tracking-[0.03em]"
           style={{ background: 'rgba(12,35,64,0.88)', color: '#FFFFFF', border: `1px solid ${BRASS}` }}
         >
           <span className="designated-live-dot" aria-hidden="true" />
-          Designated · Direct Broker Active
+          Designated · Carrier & Plan Match
         </span>
+
+        <label className="mt-3 flex items-center gap-2 rounded-full bg-white px-3.5 py-2.5 shadow-lg">
+          <Search className="h-4 w-4 flex-shrink-0" style={{ color: BLUE }} />
+          <input
+            type="search"
+            value={query}
+            onChange={(event) => onQuery(event.target.value)}
+            placeholder="Search carriers or plans (Life, IUL, Medicare, Mutual of Omaha…)"
+            className="w-full bg-transparent text-[13px] outline-none placeholder:text-slate-400"
+            style={{ color: NAVY }}
+            aria-label="Search carriers or plans"
+          />
+        </label>
+
+        <div className="mt-3 flex gap-1.5 overflow-x-auto pb-1" role="tablist" aria-label="Plan categories">
+          {DESIGNATED_FILTERS.map((item) => {
+            const active = filter === item;
+            return (
+              <button
+                key={item}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => onFilter(item)}
+                className="flex-shrink-0 rounded-full px-3 py-1 text-[11px] font-semibold"
+                style={
+                  active
+                    ? { background: BRASS, color: NAVY }
+                    : { background: 'rgba(255,255,255,0.08)', color: '#FFFFFF', border: '1px solid rgba(255,255,255,0.16)' }
+                }
+              >
+                {item}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      <div className="absolute bottom-8 left-4 right-4 flex items-end justify-between gap-3 sm:bottom-10 sm:left-6 sm:right-6">
-        <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/55">From</p>
-          <p className="font-display text-lg text-white leading-none mt-1">You</p>
-        </div>
-        <div className="text-right">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.16em]" style={{ color: BRASS }}>To</p>
-          <p className="font-display text-lg text-white leading-none mt-1">Matthew Anderson</p>
-        </div>
+      <div className={`relative mt-3 min-h-0 flex-1 overflow-y-auto px-3 pb-4 sm:px-4 ${scanning ? 'designated-scan' : ''}`}>
+        {results.length === 0 ? (
+          <p className="px-2 py-6 text-center text-sm text-white/70">
+            No appointed carriers match that search.
+          </p>
+        ) : (
+          <ul className="space-y-1.5">
+            {results.map((carrier) => {
+              const selected = selectedName === carrier.name;
+              return (
+                <li key={carrier.name}>
+                  <button
+                    type="button"
+                    onClick={() => onSelect(carrier)}
+                    className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors"
+                    style={{
+                      background: selected ? 'rgba(184,150,90,0.16)' : 'rgba(255,255,255,0.05)',
+                      border: `1px solid ${selected ? BRASS : 'rgba(255,255,255,0.08)'}`,
+                    }}
+                  >
+                    <span
+                      className="inline-flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full text-[11px] font-semibold"
+                      style={{ background: 'rgba(15,76,129,0.9)', color: '#FFFFFF' }}
+                    >
+                      {carrier.name.slice(0, 2).toUpperCase()}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-sm font-semibold text-white">{carrier.name}</span>
+                      <span className="mt-0.5 block truncate text-[11px] text-white/65">{carrierPlanLabel(carrier)}</span>
+                    </span>
+                    <span
+                      className="flex-shrink-0 text-[10px] font-semibold uppercase tracking-[0.12em]"
+                      style={{ color: selected ? BRASS : 'rgba(255,255,255,0.55)' }}
+                    >
+                      {selected ? 'Matched' : 'Appointed'}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
       </div>
     </div>
   );
@@ -185,24 +203,14 @@ function ActionDock() {
   );
 }
 
-function MatchSheet({ onClose, compact = false }) {
+function MatchSheet({ compact = false, statusLine, reviewing = false }) {
   return (
     <div className={`relative bg-white ${compact ? 'rounded-t-[28px] px-5 pb-4 pt-2.5' : 'px-6 pb-7 pt-5 lg:px-7 lg:py-7'}`}>
       {compact && (
         <div className="mx-auto mb-3 h-1 w-10 rounded-full" style={{ background: HAIRLINE }} aria-hidden="true" />
       )}
-      {onClose && (
-        <button
-          type="button"
-          onClick={onClose}
-          className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full text-slate-500 hover:bg-[#F8F6F1]"
-          aria-label="Close designated broker screen"
-        >
-          <X className="h-5 w-5" />
-        </button>
-      )}
 
-      <div className="flex items-start justify-between gap-3 pr-8">
+      <div className="flex items-start justify-between gap-3">
         <h1 id="designated-broker-title" className="font-display text-[2rem] font-medium leading-none" style={{ color: NAVY }}>
           Designated
         </h1>
@@ -213,10 +221,16 @@ function MatchSheet({ onClose, compact = false }) {
           NPN 20770864
         </span>
       </div>
-      <p className="mt-2 text-[12px] leading-snug lg:whitespace-nowrap sm:text-[13px]" style={{ color: SLATE }}>
-        Matched directly with your licensed broker —
-        <br className="lg:hidden" />
-        never a call center.
+      <p className="mt-2 text-[12px] leading-snug sm:text-[13px]" style={{ color: SLATE }}>
+        {reviewing ? (
+          statusLine
+        ) : (
+          <>
+            Matched directly with your licensed broker —
+            <br className="lg:hidden" />
+            never a call center.
+          </>
+        )}
       </p>
 
       <div className="mt-4">
@@ -291,12 +305,36 @@ function MatchSheet({ onClose, compact = false }) {
 
 export default function DesignatedBrokerScreen({ onClose, variant = 'page' }) {
   const isSheet = variant === 'sheet';
+  const [query, setQuery] = useState('');
+  const [filter, setFilter] = useState('All');
+  const [selected, setSelected] = useState(null);
+  const [scanning, setScanning] = useState(false);
+
+  const statusLine = selected
+    ? `Reviewing: ${selected.name} · ${selected.lines.join(' & ')}`
+    : DEFAULT_STATUS;
+
+  const handleFilter = (next) => {
+    setFilter(next);
+    setScanning(true);
+    window.setTimeout(() => setScanning(false), 420);
+  };
+
+  const searchProps = {
+    query,
+    filter,
+    scanning,
+    selectedName: selected?.name,
+    onQuery: setQuery,
+    onFilter: handleFilter,
+    onSelect: setSelected,
+  };
 
   if (isSheet) {
     return (
       <article className="overflow-hidden bg-white" aria-labelledby="designated-broker-title">
         <div className="relative">
-          <DesignatedMap compact />
+          <CarrierSearchPanel compact {...searchProps} />
           {onClose && (
             <button
               type="button"
@@ -308,8 +346,8 @@ export default function DesignatedBrokerScreen({ onClose, variant = 'page' }) {
             </button>
           )}
         </div>
-        <div className="-mt-6">
-          <MatchSheet compact />
+        <div className="-mt-5">
+          <MatchSheet compact statusLine={statusLine} reviewing={Boolean(selected)} />
         </div>
       </article>
     );
@@ -317,17 +355,17 @@ export default function DesignatedBrokerScreen({ onClose, variant = 'page' }) {
 
   return (
     <article
-      className="overflow-hidden bg-white lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(420px,480px)] lg:border"
+      className="overflow-hidden bg-white lg:grid lg:h-[680px] lg:grid-cols-[minmax(0,1.15fr)_minmax(420px,480px)] lg:border"
       style={{ borderColor: HAIRLINE }}
       aria-labelledby="designated-broker-title"
     >
-      <DesignatedMap />
-      <div className="-mt-7 lg:mt-0 lg:border-l" style={{ borderColor: HAIRLINE }}>
+      <CarrierSearchPanel {...searchProps} />
+      <div className="-mt-6 lg:mt-0 lg:overflow-y-auto lg:border-l" style={{ borderColor: HAIRLINE }}>
         <div className="lg:hidden">
-          <MatchSheet compact />
+          <MatchSheet compact statusLine={statusLine} reviewing={Boolean(selected)} />
         </div>
         <div className="hidden lg:block">
-          <MatchSheet />
+          <MatchSheet statusLine={statusLine} reviewing={Boolean(selected)} />
         </div>
       </div>
     </article>

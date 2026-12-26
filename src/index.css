@@ -198,10 +198,14 @@
     box-shadow: 0 0 0 0 rgba(184, 150, 90, 0.55);
     animation: designated-live 2.4s ease-out infinite;
   }
-  .designated-beacon {
-    transform-origin: 486px 154px;
-    animation: designated-beacon 2.6s ease-out infinite;
+  .designated-scan {
+    animation: designated-scan 0.42s ease-out;
   }
+}
+
+@keyframes designated-scan {
+  0% { opacity: 0.45; }
+  100% { opacity: 1; }
 }
 
 @keyframes designated-live {
@@ -210,8 +214,3 @@
   100% { box-shadow: 0 0 0 0 rgba(184, 150, 90, 0); }
 }
 
-@keyframes designated-beacon {
-  0% { opacity: 0.85; transform: scale(0.72); }
-  70% { opacity: 0; transform: scale(1.35); }
-  100% { opacity: 0; transform: scale(1.35); }
-}
