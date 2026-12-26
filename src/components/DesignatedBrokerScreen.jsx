@@ -10,6 +10,7 @@ import {
   PHONE_TEL,
   VCARD_FILENAME,
   VCARD_PATH,
+  FL_LICENSE,
 } from '@/data/contact';
 import EducatedAgentHandle from '@/components/EducatedAgentHandle';
 import { BLUE, BRASS, HAIRLINE, NAVY, PAPER, PORTRAIT, SLATE } from '@/lib/brand';
@@ -68,7 +69,7 @@ function BrokerRadar({ compact = false }) {
     >
       <div className={`px-5 sm:px-7 ${compact ? 'pt-4' : 'pt-5 lg:px-9 lg:pt-8'}`}>
         <span
-          className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[11px] font-semibold tracking-[0.08em] uppercase"
+          className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[13px] font-semibold tracking-[0.06em] uppercase"
           style={{ background: '#FFFFFF', color: NAVY, border: `1px solid ${BRASS}` }}
         >
           <span className="designated-live-dot" aria-hidden="true" />
@@ -80,7 +81,7 @@ function BrokerRadar({ compact = false }) {
         >
           Insurance shouldn’t feel like learning a new language.
         </p>
-        <p className={`mt-2 max-w-md leading-relaxed ${compact ? 'text-[12px]' : 'text-[13px] lg:text-[14px]'}`} style={{ color: SLATE }}>
+        <p className={`mt-2 max-w-md leading-relaxed ${compact ? 'text-[15px]' : 'text-[15px] lg:text-[16px]'}`} style={{ color: SLATE }}>
           One independent broker searching appointed carriers for you.
         </p>
       </div>
@@ -129,7 +130,7 @@ function BrokerRadar({ compact = false }) {
           {RADAR_PILLS.map((pill) => (
             <span
               key={pill.label}
-              className={`absolute z-[4] rounded-full px-2.5 py-1 text-[10px] font-semibold tracking-[0.04em] ${pill.className}`}
+              className={`absolute z-[4] rounded-full px-2.5 py-1 text-[12px] font-semibold tracking-[0.02em] ${pill.className}`}
               style={{
                 background: '#FFFFFF',
                 color: NAVY,
@@ -147,7 +148,7 @@ function BrokerRadar({ compact = false }) {
         <div className="designated-scan-track mb-3 h-px overflow-hidden" style={{ background: HAIRLINE }}>
           <span className="designated-scan-bar block h-full w-1/3" style={{ background: `linear-gradient(90deg, transparent, ${BRASS}, transparent)` }} />
         </div>
-        <p className="flex items-center justify-center gap-2 text-center text-[12px] font-semibold tracking-[0.04em]" style={{ color: SLATE }} aria-live="polite">
+        <p className="flex items-center justify-center gap-2 text-center text-[14px] font-semibold tracking-[0.02em]" style={{ color: NAVY }} aria-live="polite">
           <span className="designated-live-dot" aria-hidden="true" />
           {SCAN_COPY[copyIndex]}
         </p>
@@ -165,7 +166,7 @@ function ProgressTrack() {
         <span className="absolute top-1/2 left-2/3 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ background: BRASS }} />
         <span className="absolute top-1/2 right-0 h-2 w-2 -translate-y-1/2 rounded-full border bg-white" style={{ borderColor: HAIRLINE }} />
       </div>
-      <ol className="mt-2.5 flex items-center justify-between text-[11px] font-semibold tracking-[0.06em] uppercase" aria-label="Broker match progress">
+      <ol className="mt-2.5 flex items-center justify-between text-[13px] font-semibold tracking-[0.04em] uppercase" aria-label="Broker match progress">
         {STEPS.map((step, index) => (
           <li key={step.id} style={{ color: index < 2 ? NAVY : SLATE }}>
             {step.label}
@@ -178,28 +179,29 @@ function ProgressTrack() {
 
 function ActionDock() {
   const actions = [
-    { href: PHONE_TEL, label: 'Call', Icon: Phone },
-    { href: PHONE_SMS, label: 'Text', Icon: MessageSquare },
-    { href: `mailto:${MATTHEW_EMAIL}`, label: 'Email', Icon: Mail },
-    { href: VCARD_PATH, label: 'Save', Icon: Download, download: VCARD_FILENAME },
+    { href: PHONE_TEL, label: 'Call', aria: `Call ${PHONE_DISPLAY}`, Icon: Phone },
+    { href: PHONE_SMS, label: 'Text Matthew', aria: `Text Matthew at ${PHONE_DISPLAY}`, Icon: MessageSquare },
+    { href: `mailto:${MATTHEW_EMAIL}`, label: 'Email', aria: `Email ${MATTHEW_EMAIL}`, Icon: Mail },
+    { href: VCARD_PATH, label: 'Save Contact Card', aria: 'Save Contact Card', Icon: Download, download: VCARD_FILENAME },
   ];
 
   return (
     <div className="grid grid-cols-4 gap-2">
-      {actions.map(({ href, label, Icon, download }) => (
+      {actions.map(({ href, label, aria, Icon, download }) => (
         <a
           key={label}
           href={href}
+          aria-label={aria}
           {...(download ? { download } : {})}
-          className="designated-dock-action flex flex-col items-center gap-1.5"
+          className="designated-dock-action flex min-h-[72px] flex-col items-center gap-1.5"
         >
           <span
-            className="designated-dock-icon inline-flex h-11 w-11 items-center justify-center rounded-full sm:h-12 sm:w-12"
+            className="designated-dock-icon inline-flex h-12 w-12 items-center justify-center rounded-full"
             style={{ background: PAPER, color: NAVY, border: `1px solid ${HAIRLINE}` }}
           >
             <Icon className="h-[18px] w-[18px]" />
           </span>
-          <span className="text-[11px] font-semibold" style={{ color: NAVY }}>{label}</span>
+          <span className="text-center text-[12px] font-semibold leading-tight" style={{ color: NAVY }}>{label}</span>
         </a>
       ))}
     </div>
@@ -222,13 +224,13 @@ function MatchSheet({ compact = false }) {
           Designated
         </h1>
         <span
-          className="mt-1 inline-flex items-center rounded-full px-2.5 py-1 text-[10px] font-semibold tracking-[0.12em] uppercase"
+          className="mt-1 inline-flex items-center rounded-full px-2.5 py-1 text-[12px] font-semibold tracking-[0.08em] uppercase"
           style={{ background: NAVY, color: '#FFFFFF' }}
         >
           NPN 20770864
         </span>
       </div>
-      <p className="mt-2.5 text-[13px] leading-relaxed" style={{ color: SLATE }}>
+      <p className="mt-2.5 text-[15px] leading-relaxed" style={{ color: SLATE }}>
         Matched directly with your licensed broker — never a call center.
       </p>
 
@@ -256,11 +258,11 @@ function MatchSheet({ compact = false }) {
           <p className="font-display text-[1.4rem] font-medium leading-none tracking-[-0.02em]" style={{ color: NAVY }}>
             {MATTHEW_NAME}
           </p>
-          <p className="mt-1.5 text-[12px] font-semibold" style={{ color: BRASS }}>
-            Founder & Licensed Broker
+          <p className="mt-1.5 text-[14px] font-semibold" style={{ color: NAVY }}>
+            Founder & Licensed Broker · FL {FL_LICENSE}
           </p>
-          <a href={PHONE_TEL} className="mt-1.5 inline-block text-sm font-semibold" style={{ color: BLUE }}>
-            {PHONE_DISPLAY}
+          <a href={PHONE_TEL} className="mt-1.5 inline-block text-[16px] font-semibold" style={{ color: BLUE }}>
+            Call {PHONE_DISPLAY}
           </a>
           <div className="mt-1.5 max-w-full pr-1">
             <EducatedAgentHandle showSite />
@@ -272,7 +274,7 @@ function MatchSheet({ compact = false }) {
         {COVERAGE.map((item) => (
           <span
             key={item}
-            className="rounded-full px-2.5 py-1 text-[11px] font-semibold"
+            className="rounded-full px-2.5 py-1 text-[13px] font-semibold"
             style={{ background: PAPER, color: NAVY, border: `1px solid ${HAIRLINE}` }}
           >
             {item}
@@ -286,17 +288,17 @@ function MatchSheet({ compact = false }) {
           href={BOOKING_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="designated-primary-cta mt-5 inline-flex w-full items-center justify-center rounded-md px-4 py-3.5 text-sm font-semibold text-white"
+          className="designated-primary-cta mt-5 inline-flex min-h-[48px] w-full items-center justify-center rounded-md px-4 py-3.5 text-base font-semibold text-white"
           style={{ background: BLUE }}
         >
           Book a Free Call
         </a>
         <div className="mt-3.5 text-center">
-          <Link to="/get-started" className="text-[13px] font-semibold underline-offset-4 hover:underline" style={{ color: BLUE }}>
+          <Link to="/get-started" className="inline-flex min-h-[48px] items-center text-[15px] font-semibold underline-offset-4 hover:underline" style={{ color: BLUE }}>
             Apply Online Now
           </Link>
-          <p className="mt-2 text-[10px] tracking-[0.04em]" style={{ color: SLATE }}>
-            Independent Insurance Brokerage · NPN&nbsp;20770864
+          <p className="mt-2 text-[13px] tracking-[0.02em]" style={{ color: NAVY }}>
+            Independent Insurance Brokerage · NPN&nbsp;20770864 · FL {FL_LICENSE}
           </p>
         </div>
       </div>
@@ -316,11 +318,12 @@ export default function DesignatedBrokerScreen({ onClose, variant = 'page' }) {
             <button
               type="button"
               onClick={onClose}
-              className="absolute right-3 top-3 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full hover:bg-white"
-              style={{ color: NAVY }}
+              className="absolute right-3 top-3 z-20 inline-flex min-h-[48px] items-center gap-1.5 rounded-full bg-white px-3 text-[14px] font-semibold hover:bg-[#F8F6F1]"
+              style={{ color: NAVY, border: `1px solid ${HAIRLINE}` }}
               aria-label="Close designated broker screen"
             >
-              <X className="h-5 w-5" />
+              <X className="h-4 w-4" />
+              Close
             </button>
           )}
         </div>

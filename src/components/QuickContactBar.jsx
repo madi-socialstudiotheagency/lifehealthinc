@@ -29,11 +29,11 @@ export default function QuickContactBar({ hidden = false }) {
 
   const actions = [
     { href: PHONE_TEL, label: 'Call', aria: `Call ${PHONE_DISPLAY}`, Icon: Phone },
-    { href: PHONE_SMS, label: 'Text', aria: `Text ${PHONE_DISPLAY}`, Icon: MessageSquare },
+    { href: PHONE_SMS, label: 'Text Matthew', aria: `Text Matthew at ${PHONE_DISPLAY}`, Icon: MessageSquare },
     {
       href: BOOKING_URL,
-      label: 'Book a Call',
-      aria: 'Book a Call with Matthew Anderson',
+      label: 'Book a Free Call',
+      aria: 'Book a Free Call with Matthew Anderson',
       Icon: Calendar,
       external: true,
     },
@@ -58,7 +58,7 @@ export default function QuickContactBar({ hidden = false }) {
               href={href}
               aria-label={aria}
               {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-              className="flex flex-col items-center justify-center gap-0.5 rounded-xl py-2 text-[11px] font-bold text-white"
+              className="flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-xl py-2 text-[13px] font-bold text-white"
             >
               <Icon className="w-5 h-5" />
               {label}
@@ -87,7 +87,7 @@ export default function QuickContactBar({ hidden = false }) {
             aria-label={aria}
             tabIndex={revealed ? 0 : -1}
             {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-            className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold text-white hover:bg-white/10 transition-colors"
+            className="inline-flex min-h-[48px] items-center gap-1.5 rounded-full px-4 py-2 text-[15px] font-bold text-white hover:bg-white/10 transition-colors"
           >
             <Icon className="w-4 h-4" />
             {label}

@@ -11,7 +11,7 @@
     --stone: #F3F5F8;
     --hairline: #E2DFD7;
     --brass: #B8965A;
-    --slate: #334155;
+    --slate: #2B3D52;
     --ink: #0F172A;
     --tint: #E8EFF6;
     --input-border: #CBD5E1;
@@ -94,14 +94,22 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    font-size: 17.5px;
   }
   body {
     @apply bg-background text-foreground;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
     font-feature-settings: 'cv11', 'ss01';
+    font-size: 1.0625rem;
     line-height: 1.65;
     color: var(--slate);
     background: var(--paper);
+  }
+  p, li, dd, dt, label, figcaption {
+    line-height: 1.65;
+  }
+  input, select, textarea {
+    font-size: 16px;
   }
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
@@ -112,7 +120,7 @@
   h1 { letter-spacing: -0.03em; }
   .tabular, table { font-variant-numeric: tabular-nums; }
   ::selection { background: #0F4C81; color: #fff; }
-  :focus-visible { outline: 2px solid #0F4C81; outline-offset: 2px; }
+  :focus-visible { outline: 3px solid #0F4C81; outline-offset: 3px; }
 }
 
 @layer components {
@@ -124,8 +132,9 @@
     background: var(--blue);
     color: #fff;
     font-weight: 600;
-    font-size: 0.9375rem;
-    padding: 0.75rem 1.35rem;
+    font-size: 1rem;
+    min-height: 48px;
+    padding: 0.8rem 1.4rem;
     border-radius: 6px;
     border: 1px solid var(--blue);
     transition: background-color 0.15s ease, border-color 0.15s ease;
@@ -143,8 +152,9 @@
     background: transparent;
     color: var(--blue);
     font-weight: 600;
-    font-size: 0.9375rem;
-    padding: 0.75rem 1.35rem;
+    font-size: 1rem;
+    min-height: 48px;
+    padding: 0.8rem 1.4rem;
     border-radius: 6px;
     border: 1px solid var(--blue);
     transition: background-color 0.15s ease, color 0.15s ease;
@@ -160,8 +170,9 @@
     background: #fff;
     color: var(--navy);
     font-weight: 600;
-    font-size: 0.9375rem;
-    padding: 0.75rem 1.35rem;
+    font-size: 1rem;
+    min-height: 48px;
+    padding: 0.8rem 1.4rem;
     border-radius: 6px;
     border: 1px solid #fff;
   }
@@ -171,12 +182,15 @@
   .section-kicker {
     display: block;
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.16em;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--brass);
+    color: var(--navy);
     margin-bottom: 0.75rem;
+  }
+  .section-kicker-on-navy {
+    color: #F8F6F1;
   }
   .carrier-logo {
     height: 34px;

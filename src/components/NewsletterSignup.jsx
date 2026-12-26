@@ -164,7 +164,7 @@ export default function NewsletterSignup({ variant, onSuccess }) {
             />
             <Label
               htmlFor="consent"
-              className="text-xs leading-relaxed cursor-pointer"
+              className="text-[14px] leading-relaxed cursor-pointer"
               style={{ color: variant === 'footer' ? '#F4F6FA' : '#334155' }}
             >
               I agree to receive emails from LifeHealthInc with insurance tips, updates, and exclusive offers. Consent is not a condition of service. See our <a href="/terms" className={variant === 'footer' ? 'text-blue-200 underline' : 'text-blue-600 underline hover:text-blue-800'}>Terms</a>{'  '}and{'  '}<a href="/privacy" className={variant === 'footer' ? 'text-blue-200 underline' : 'text-blue-600 underline hover:text-blue-800'}>Privacy Policy</a>.

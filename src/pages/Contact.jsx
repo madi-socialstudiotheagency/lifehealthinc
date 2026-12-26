@@ -1,7 +1,7 @@
 import { Phone, Mail, MapPin, Clock, MessageSquare, Calendar, Download } from "lucide-react";
 import ContactForm from "../components/ContactForm";
 import SaveMatthewContact from "../components/SaveMatthewContact";
-import { NAVY, BLUE, PAPER, HAIRLINE, SLATE, BRASS, PORTRAIT, BOOKING_URL } from "@/lib/brand";
+import { NAVY, BLUE, PAPER, HAIRLINE, SLATE, PORTRAIT, BOOKING_URL } from "@/lib/brand";
 
 const hours = [
   { day: 'Monday – Friday', time: '9:00 AM – 6:00 PM EST' },
@@ -43,7 +43,7 @@ export default function ContactPage() {
             </div>
             <div className="px-6 pb-6">
               <p className="font-display text-2xl font-medium" style={{ color: NAVY }}>Matthew Anderson</p>
-              <p className="text-xs uppercase tracking-[0.14em] mt-1 mb-5" style={{ color: BRASS }}>
+              <p className="text-[14px] font-semibold tracking-[0.04em] mt-1 mb-5" style={{ color: NAVY }}>
                 Founder & Licensed Broker · NPN 20770864
               </p>
 
@@ -57,16 +57,16 @@ export default function ContactPage() {
                   >
                     <Icon className="w-4 h-4 flex-shrink-0" style={{ color: BLUE }} />
                     <span className="min-w-0">
-                      <span className="block text-[11px] uppercase tracking-[0.14em]" style={{ color: SLATE }}>{label}</span>
-                      <span className="block text-sm font-semibold" style={{ color: NAVY }}>{value}</span>
+                      <span className="block text-[13px] uppercase tracking-[0.08em]" style={{ color: SLATE }}>{label}</span>
+                      <span className="block text-[16px] font-semibold" style={{ color: NAVY }}>{value}</span>
                     </span>
                   </a>
                 ))}
                 <a href="/matthew-anderson.vcf" download="Matthew-Anderson-LifeHealthInc.vcf" className="flex items-center gap-3 py-3 hover:opacity-80">
                   <Download className="w-4 h-4 flex-shrink-0" style={{ color: BLUE }} />
                   <span>
-                    <span className="block text-[11px] uppercase tracking-[0.14em]" style={{ color: SLATE }}>Save contact</span>
-                    <span className="block text-sm font-semibold" style={{ color: NAVY }}>Download vCard</span>
+                    <span className="block text-[13px] uppercase tracking-[0.08em]" style={{ color: SLATE }}>Save contact</span>
+                    <span className="block text-[16px] font-semibold" style={{ color: NAVY }}>Save Contact Card</span>
                   </span>
                 </a>
               </div>

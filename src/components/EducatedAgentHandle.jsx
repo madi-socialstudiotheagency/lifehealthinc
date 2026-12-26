@@ -3,11 +3,11 @@ import { EDUCATED_AGENT_HANDLE, EDUCATED_AGENT_INSTAGRAM } from '@/data/contact'
 import { BLUE, NAVY } from '@/lib/brand';
 
 export default function EducatedAgentHandle({ tone = 'light', showSite = false, className = '' }) {
-  const color = tone === 'dark' ? 'rgba(255,255,255,0.78)' : BLUE;
-  const siteColor = tone === 'dark' ? 'rgba(255,255,255,0.62)' : NAVY;
+  const color = tone === 'dark' ? '#F8F6F1' : BLUE;
+  const siteColor = tone === 'dark' ? '#FFFFFF' : NAVY;
 
   return (
-    <span className={`inline-flex max-w-full flex-wrap items-center gap-x-1.5 gap-y-1 text-[12px] font-semibold ${className}`}>
+    <span className={`inline-flex max-w-full flex-wrap items-center gap-x-1.5 gap-y-1 text-[14px] font-semibold ${className}`}>
       {showSite && (
         <>
           <a href="https://lifehealthinc.org" className="hover:underline underline-offset-2" style={{ color: siteColor }}>

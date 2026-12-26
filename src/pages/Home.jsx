@@ -11,7 +11,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import DesignatedBrokerSheet from '../components/DesignatedBrokerSheet';
 import EducatedAgentHandle from '../components/EducatedAgentHandle';
 import { NAVY, BLUE, PAPER, HAIRLINE, SLATE, BRASS, PORTRAIT, BOOKING_URL } from '@/lib/brand';
-import { MATTHEW_EMAIL, PHONE_DISPLAY, PHONE_SMS, PHONE_TEL } from '@/data/contact';
+import { FL_LICENSE, MATTHEW_EMAIL, PHONE_DISPLAY, PHONE_SMS, PHONE_TEL } from '@/data/contact';
 
 const NewsletterModal = lazy(() => import('../components/NewsletterModal'));
 const TestimonialSlider = lazy(() => import('../components/TestimonialSlider'));
@@ -100,10 +100,10 @@ export default function Home() {
               <br />
               with a licensed broker.
             </h1>
-            <p className="max-w-xl text-[16px] md:text-[1.125rem] leading-[1.7] mb-9" style={{ color: SLATE }}>
+            <p className="max-w-xl text-[1.0625rem] md:text-[1.125rem] leading-[1.7] mb-9" style={{ color: SLATE }}>
               Life, health, Medicare and annuity options from appointed carriers. One application, reviewed by Matthew Anderson — no phone call required unless you want one.
             </p>
-            <div className="flex flex-col sm:flex-row gap-3">
+            <div className="flex flex-col sm:flex-row gap-3 pr-14 sm:pr-0">
               <Button asChild size="lg" className="w-full sm:w-auto font-semibold text-base px-7 py-6 rounded-md" style={{ background: BLUE, color: '#FFFFFF' }}>
                 <Link to="/get-started">Apply Online Now</Link>
               </Button>
@@ -115,13 +115,13 @@ export default function Home() {
               </Button>
             </div>
             <div className="mt-8 border-t pt-5" style={{ borderColor: 'rgba(184,150,90,0.42)' }}>
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] font-semibold tracking-[-0.01em]">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[15px] font-semibold tracking-[-0.01em]">
                 <a href={PHONE_TEL} className="underline-offset-4 hover:underline" style={{ color: NAVY }}>
                   Call {PHONE_DISPLAY}
                 </a>
                 <span aria-hidden="true" style={{ color: BRASS }}>·</span>
                 <a href={PHONE_SMS} className="underline-offset-4 hover:underline" style={{ color: NAVY }}>
-                  Text
+                  Text Matthew
                 </a>
                 <span aria-hidden="true" style={{ color: BRASS }}>·</span>
                 <a href={`mailto:${MATTHEW_EMAIL}`} className="underline-offset-4 hover:underline" style={{ color: NAVY }}>
@@ -131,8 +131,8 @@ export default function Home() {
                 <EducatedAgentHandle />
               </div>
             </div>
-            <p className="mt-6 text-xs tracking-wide" style={{ color: SLATE }}>
-              Independent Insurance Brokerage · NPN 20770864 · Apply online in minutes
+            <p className="mt-6 text-[14px] tracking-wide" style={{ color: NAVY }}>
+              Independent Insurance Brokerage · NPN 20770864 · FL License {FL_LICENSE} · Apply online in minutes
             </p>
           </div>
 
@@ -145,11 +145,11 @@ export default function Home() {
               }}
             >
               <div className="flex items-center justify-between px-1 pb-3">
-                <span className="inline-flex items-center gap-2 text-[10px] font-semibold tracking-[0.16em] uppercase" style={{ color: NAVY }}>
+                <span className="inline-flex items-center gap-2 text-[13px] font-semibold tracking-[0.12em] uppercase" style={{ color: NAVY }}>
                   <span className="designated-live-dot" aria-hidden="true" />
                   Designated Broker
                 </span>
-                <span className="text-[10px] font-semibold tracking-[0.16em] uppercase" style={{ color: BRASS }}>
+                <span className="text-[13px] font-semibold tracking-[0.12em] uppercase" style={{ color: NAVY }}>
                   Direct
                 </span>
               </div>
@@ -170,14 +170,14 @@ export default function Home() {
               </button>
               <figcaption className="px-1 pt-4 pb-1">
                 <p className="font-display text-[1.45rem] font-medium tracking-[-0.02em]" style={{ color: NAVY }}>Matthew Anderson</p>
-                <p className="text-[11px] tracking-[0.14em] uppercase mt-1.5" style={{ color: BRASS }}>
-                  Founder & Licensed Broker · NPN 20770864
+                <p className="text-[14px] tracking-[0.04em] mt-1.5 font-semibold" style={{ color: NAVY }}>
+                  Founder & Licensed Broker · NPN 20770864 · FL {FL_LICENSE}
                 </p>
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t pt-3" style={{ borderColor: HAIRLINE }}>
                   <button
                     type="button"
                     onClick={() => setDesignatedOpen(true)}
-                    className="text-xs font-semibold tracking-wide underline-offset-4 hover:underline"
+                    className="min-h-[48px] text-[15px] font-semibold tracking-wide underline-offset-4 hover:underline"
                     style={{ color: BLUE }}
                   >
                     View designated broker →
@@ -192,7 +192,7 @@ export default function Home() {
 
       <section className="bg-white" style={{ borderTop: `1px solid ${HAIRLINE}`, borderBottom: `1px solid ${HAIRLINE}` }}>
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-center mb-5" style={{ color: BRASS }}>
+          <p className="section-kicker text-center mb-5">
             Appointed carriers
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-5">
@@ -201,7 +201,7 @@ export default function Home() {
                 {src ? (
                   <img src={src} alt={name} className="carrier-logo" />
                 ) : (
-                  <span className="text-xs font-semibold tracking-wide" style={{ color: NAVY }}>{name}</span>
+                  <span className="text-[14px] font-semibold tracking-wide" style={{ color: NAVY }}>{name}</span>
                 )}
               </div>
             ))}
@@ -215,15 +215,15 @@ export default function Home() {
             <div className="lg:col-span-5 p-7 md:p-9 border-b lg:border-b-0 lg:border-r" style={{ borderColor: HAIRLINE }}>
               <p className="section-kicker">Real client price</p>
               <p className="font-display text-5xl md:text-6xl font-medium leading-none tabular mb-3" style={{ color: NAVY, fontVariantNumeric: 'tabular-nums' }}>
-                $179<span className="text-xl text-slate-500">/month</span>
+                $179<span className="text-xl" style={{ color: SLATE }}>/month</span>
               </p>
-              <p className="text-sm leading-relaxed mb-6" style={{ color: SLATE }}>
+              <p className="text-[1.0625rem] leading-relaxed mb-6" style={{ color: SLATE }}>
                 Age 23, a Manhattan Life health plan, found by shopping carriers through LifeHealthInc.
               </p>
               <Link to="/health-quote" className="btn-brand">
                 See my price <ArrowRight className="w-4 h-4" />
               </Link>
-              <p className="text-[11px] text-slate-400 mt-5 leading-relaxed">
+              <p className="text-[14px] mt-5 leading-relaxed" style={{ color: SLATE }}>
                 Example of one client's actual premium for a fixed-benefit health plan, which pays set cash amounts for covered services and is not ACA major medical coverage. Your price depends on age, ZIP code, health, household and the plan you choose, and is set by the carrier.
               </p>
             </div>
@@ -233,7 +233,7 @@ export default function Home() {
               <dl className="divide-y" style={{ borderColor: HAIRLINE }}>
                 {stats.map(({ value, label }) => (
                   <div key={label} className="flex items-baseline justify-between gap-6 py-3.5" style={{ borderColor: HAIRLINE }}>
-                    <dt className="text-sm" style={{ color: SLATE }}>{label}</dt>
+                    <dt className="text-[1.0625rem]" style={{ color: SLATE }}>{label}</dt>
                     <dd className="font-display text-2xl font-medium tabular" style={{ color: NAVY, fontVariantNumeric: 'tabular-nums' }}>{value}</dd>
                   </div>
                 ))}
@@ -250,7 +250,7 @@ export default function Home() {
             <h2 className="text-3xl md:text-4xl font-medium leading-tight mb-3" style={{ color: NAVY }}>
               Get covered without picking up the phone
             </h2>
-            <p className="text-sm md:text-base" style={{ color: SLATE }}>
+            <p className="text-[1.0625rem] md:text-lg" style={{ color: SLATE }}>
               Four steps, and only the first one takes any effort.
             </p>
           </div>
@@ -263,7 +263,7 @@ export default function Home() {
                 </span>
                 <div className="pt-1 border-t" style={{ borderColor: HAIRLINE }}>
                   <h3 className="font-medium text-2xl leading-snug mt-3" style={{ color: NAVY }}>{title}</h3>
-                  <p className="text-sm leading-relaxed mt-2" style={{ color: SLATE }}>{text}</p>
+                  <p className="text-[1.0625rem] leading-relaxed mt-2" style={{ color: SLATE }}>{text}</p>
                 </div>
               </li>
             ))}
@@ -273,9 +273,9 @@ export default function Home() {
             <Link to="/get-started" className="btn-brand">
               Start step one <ArrowRight className="w-4 h-4" />
             </Link>
-            <p className="text-sm mt-3" style={{ color: SLATE }}>
+            <p className="text-[1.0625rem] mt-3" style={{ color: SLATE }}>
               Rather talk it through first?{' '}
-              <Link to="/quote" className="font-semibold underline" style={{ color: BLUE }}>Book a time</Link>
+              <Link to="/quote" className="font-semibold underline" style={{ color: BLUE }}>Book a Free Call</Link>
             </p>
           </div>
         </div>
@@ -287,16 +287,16 @@ export default function Home() {
           <h2 className="text-3xl md:text-4xl font-medium leading-tight mb-2" style={{ color: NAVY }}>
             What do you want to cover?
           </h2>
-          <p className="text-sm md:text-base mb-8" style={{ color: SLATE }}>
+          <p className="text-[1.0625rem] md:text-lg mb-8" style={{ color: SLATE }}>
             Pick one and you'll land on the application for it.
           </p>
           <ul className="border divide-y bg-white" style={{ borderColor: HAIRLINE }}>
             {COVERAGE_ROWS.map(({ title, blurb, page }) => (
               <li key={title} style={{ borderColor: HAIRLINE }}>
-                <Link to={createPageUrl(page)} className="flex items-center gap-4 px-5 py-4 md:py-5 hover:bg-[#F8F6F1] transition-colors">
+                <Link to={createPageUrl(page)} className="flex min-h-[64px] items-center gap-4 px-5 py-4 md:py-5 hover:bg-[#F8F6F1] transition-colors">
                   <span className="min-w-0 flex-1">
-                    <span className="block font-semibold text-[16px] leading-snug" style={{ color: NAVY }}>{title}</span>
-                    <span className="block text-[13px] leading-snug mt-0.5" style={{ color: SLATE }}>{blurb}</span>
+                    <span className="block font-semibold text-[1.0625rem] leading-snug" style={{ color: NAVY }}>{title}</span>
+                    <span className="block text-[15px] leading-snug mt-0.5" style={{ color: SLATE }}>{blurb}</span>
                   </span>
                   <ChevronRight className="w-5 h-5 flex-shrink-0" style={{ color: BRASS }} />
                 </Link>
@@ -323,8 +323,8 @@ export default function Home() {
               <div className="divide-y" style={{ borderColor: HAIRLINE }}>
                 {whyUs.map(({ title, desc }) => (
                   <div key={title} className="py-4 first:pt-0" style={{ borderColor: HAIRLINE }}>
-                    <p className="font-semibold text-sm mb-1" style={{ color: NAVY }}>{title}</p>
-                    <p className="text-sm leading-relaxed" style={{ color: SLATE }}>{desc}</p>
+                    <p className="font-semibold text-[1.0625rem] mb-1" style={{ color: NAVY }}>{title}</p>
+                    <p className="text-[1.0625rem] leading-relaxed" style={{ color: SLATE }}>{desc}</p>
                   </div>
                 ))}
               </div>
@@ -337,8 +337,8 @@ export default function Home() {
               <img src={PORTRAIT} alt="Matthew Anderson" className="w-full aspect-[4/5] object-cover object-top" />
               <div className="p-4">
                 <p className="font-display text-2xl font-medium" style={{ color: NAVY }}>Matthew Anderson</p>
-                <p className="text-sm mt-1" style={{ color: SLATE }}>Founder & Licensed Broker</p>
-                <p className="text-xs mt-2 tracking-wide" style={{ color: BRASS }}>NPN 20770864</p>
+                <p className="text-[1.0625rem] mt-1" style={{ color: SLATE }}>Founder & Licensed Broker</p>
+                <p className="text-[15px] mt-2 font-semibold tracking-wide" style={{ color: NAVY }}>NPN 20770864 · FL License {FL_LICENSE}</p>
               </div>
             </div>
           </div>
@@ -348,9 +348,9 @@ export default function Home() {
       <section className="py-16 md:py-24" style={{ background: NAVY }}>
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
-            <p className="section-kicker">Client Reviews</p>
+            <p className="section-kicker section-kicker-on-navy">Client Reviews</p>
             <h2 className="text-4xl font-medium text-white mb-3">What Our Clients Say</h2>
-            <p className="text-slate-400 text-sm">Verified Google reviews from clients we have helped</p>
+            <p className="text-[#F8F6F1] text-[1.0625rem]">Verified Google reviews from clients we have helped</p>
           </div>
           <Suspense fallback={null}><TestimonialSlider /></Suspense>
         </div>
@@ -366,13 +366,13 @@ export default function Home() {
           <Accordion type="single" collapsible className="space-y-0 border-t" style={{ borderColor: HAIRLINE }}>
             {faqs.map(({ q, a }, i) => (
               <AccordionItem key={i} value={`faq-${i}`} className="border-b px-0" style={{ borderColor: HAIRLINE }}>
-                <AccordionTrigger className="font-semibold text-left py-5" style={{ color: NAVY }}>{q}</AccordionTrigger>
-                <AccordionContent className="text-sm leading-relaxed pb-5" style={{ color: SLATE }}>{a}</AccordionContent>
+                <AccordionTrigger className="min-h-[56px] font-semibold text-left text-[1.0625rem] py-5" style={{ color: NAVY }}>{q}</AccordionTrigger>
+                <AccordionContent className="text-[1.0625rem] leading-relaxed pb-5" style={{ color: SLATE }}>{a}</AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
           <div className="text-center mt-10">
-            <Link to={createPageUrl("FAQ")} className="inline-flex items-center gap-2 font-semibold text-sm" style={{ color: BLUE }}>
+            <Link to={createPageUrl("FAQ")} className="inline-flex min-h-[48px] items-center gap-2 font-semibold text-[1.0625rem]" style={{ color: BLUE }}>
               View All FAQs <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -381,13 +381,13 @@ export default function Home() {
 
       <section className="py-20 text-white text-center" style={{ background: NAVY }}>
         <div className="max-w-3xl mx-auto px-4">
-          <p className="section-kicker">Get Started Today</p>
+          <p className="section-kicker section-kicker-on-navy">Get Started Today</p>
           <h2 className="text-4xl md:text-5xl font-medium mb-5 text-white">
             Your free consultation
             <br />
             is one click away
           </h2>
-          <p className="text-slate-300 text-lg mb-10 leading-relaxed">
+          <p className="text-[#F8F6F1] text-lg mb-10 leading-relaxed">
             No sales pressure. No jargon. Just honest advice from a licensed broker who's on your side.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -404,7 +404,7 @@ export default function Home() {
               </a>
             </Button>
           </div>
-          <p className="text-xs text-slate-400 mt-6">Independent Insurance Brokerage · NPN 20770864 · No commitment required</p>
+          <p className="text-[15px] text-[#F8F6F1] mt-6">Independent Insurance Brokerage · NPN 20770864 · FL License {FL_LICENSE} · No commitment required</p>
         </div>
       </section>
 
@@ -413,7 +413,7 @@ export default function Home() {
           <div className="text-center mb-8">
             <p className="section-kicker">Referral Program</p>
             <h2 className="text-3xl font-medium mb-2" style={{ color: NAVY }}>Know Someone Who Needs Coverage?</h2>
-            <p className="text-sm" style={{ color: SLATE }}>Refer a friend or family member and we'll take great care of them.</p>
+            <p className="text-[1.0625rem]" style={{ color: SLATE }}>Refer a friend or family member and we'll take great care of them.</p>
           </div>
           <Suspense fallback={null}><ReferralForm /></Suspense>
         </div>
