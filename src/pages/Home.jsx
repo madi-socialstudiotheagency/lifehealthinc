@@ -9,6 +9,8 @@ import {
 } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import DirectContactActions from '../components/DirectContactActions';
+import DesignatedBrokerSheet from '../components/DesignatedBrokerSheet';
+import { DesignatedStatusPill } from '../components/DesignatedBrokerScreen';
 import { NAVY, BLUE, PAPER, HAIRLINE, SLATE, BRASS, PORTRAIT, BOOKING_URL } from '@/lib/brand';
 
 const NewsletterModal = lazy(() => import('../components/NewsletterModal'));
@@ -67,6 +69,7 @@ const COVERAGE_ROWS = [
 
 export default function Home() {
   const [showNewsletter, setShowNewsletter] = useState(false);
+  const [designatedOpen, setDesignatedOpen] = useState(false);
 
   useEffect(() => {
     const timer = setTimeout(() => setShowNewsletter(true), 8000);
@@ -89,7 +92,7 @@ export default function Home() {
             <p className="section-kicker">Private-client insurance brokerage</p>
             <div className="h-px w-16 mb-6" style={{ background: BRASS }} />
             <h1 className="text-[2.4rem] sm:text-5xl md:text-[3.55rem] font-medium leading-[1.08] mb-5" style={{ color: NAVY }}>
-              Coverage, arranged
+              Coverage, designated
               <br />
               with a licensed broker.
             </h1>
@@ -117,18 +120,37 @@ export default function Home() {
 
           <div className="lg:col-span-5">
             <figure className="bg-white border p-3 md:p-4" style={{ borderColor: HAIRLINE }}>
-              <div className="relative overflow-hidden" style={{ border: `1px solid ${BRASS}` }}>
+              <button
+                type="button"
+                onClick={() => setDesignatedOpen(true)}
+                className="relative block w-full overflow-hidden text-left"
+                style={{ border: `1px solid ${BRASS}` }}
+                aria-haspopup="dialog"
+                aria-expanded={designatedOpen}
+                aria-label="Open designated broker screen for Matthew Anderson"
+              >
                 <img
                   src={PORTRAIT}
                   alt="Matthew Anderson, Founder and Licensed Broker"
                   className="w-full aspect-[4/5] object-cover object-top"
                 />
-              </div>
+                <span className="absolute top-3 left-3">
+                  <DesignatedStatusPill />
+                </span>
+              </button>
               <figcaption className="pt-4 pb-1 px-1">
                 <p className="font-display text-xl font-medium" style={{ color: NAVY }}>Matthew Anderson</p>
                 <p className="text-xs tracking-[0.12em] uppercase mt-1" style={{ color: BRASS }}>
                   Founder & Licensed Broker · NPN 20770864
                 </p>
+                <button
+                  type="button"
+                  onClick={() => setDesignatedOpen(true)}
+                  className="mt-3 text-xs font-semibold tracking-wide underline-offset-4 hover:underline"
+                  style={{ color: BLUE }}
+                >
+                  View designated broker
+                </button>
               </figcaption>
             </figure>
           </div>
@@ -369,6 +391,8 @@ export default function Home() {
           <NewsletterModal onClose={() => setShowNewsletter(false)} />
         </Suspense>
       )}
+
+      <DesignatedBrokerSheet open={designatedOpen} onClose={() => setDesignatedOpen(false)} />
     </div>
   );
 }
