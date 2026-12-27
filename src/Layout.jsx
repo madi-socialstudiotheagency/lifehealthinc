@@ -278,6 +278,7 @@ export default function Layout({ children, currentPageName }) {
                 <Link to="/carriers" className="header-link" onClick={() => setMobileMenuOpen(false)}>Our Carriers</Link>
                 <Link to={createPageUrl("About")} className="header-link" onClick={() => setMobileMenuOpen(false)}>About Us</Link>
                 <Link to={createPageUrl("Blog")} className="header-link" onClick={() => setMobileMenuOpen(false)}>Blog</Link>
+                <Link to="/coverage-brief" className="header-link" onClick={() => setMobileMenuOpen(false)}>The Coverage Brief</Link>
                 <Link to={createPageUrl("Partners")} className="header-link" onClick={() => setMobileMenuOpen(false)}>Partners</Link>
                 <Link to={createPageUrl("Contact")} className="header-link" onClick={() => setMobileMenuOpen(false)}>Contact</Link>
 
@@ -430,13 +431,14 @@ export default function Layout({ children, currentPageName }) {
               <ul className="space-y-2 text-[15px] text-[#F8F6F1]">
                 {[
                   { label: 'About Us', page: 'About' },
+                  { label: 'The Coverage Brief', href: '/coverage-brief' },
                   { label: 'Blog & Resources', page: 'Blog' },
                   { label: 'Partner With Us', page: 'Partners' },
                   { label: 'Client Portal', page: 'Clients' },
                   { label: 'FAQ', page: 'FAQ' },
-                ].map(({ label, page }) => (
+                ].map(({ label, page, href }) => (
                   <li key={label}>
-                    <Link to={createPageUrl(page)} className="hover:text-white transition-colors">{label}</Link>
+                    <Link to={href || createPageUrl(page)} className="hover:text-white transition-colors">{label}</Link>
                   </li>
                 ))}
               </ul>

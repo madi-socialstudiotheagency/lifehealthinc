@@ -11,6 +11,7 @@ import zlib from 'node:zlib';
 import { promisify } from 'node:util';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { clientIp, evaluateSubmission, stripGuardFields } from './anti-spam.mjs';
+import { ensureCoverageBriefStore, handleCoverageBriefApi } from './coverage-brief.mjs';
 
 const gzip = promisify(zlib.gzip);
 const brotli = promisify(zlib.brotliCompress);
@@ -251,12 +252,23 @@ export function createServer() {
         return res.end();
       }
 
+      const newsletterPath = url.pathname.replace(/\/+$/, '') || '/';
+      if (newsletterPath === '/newsletter') {
+        res.writeHead(301, { ...SECURITY, Location: '/coverage-brief' });
+        return res.end();
+      }
+
       const fn = url.pathname.match(/^\/\.netlify\/functions\/([^/]+)\/?$/);
       if (fn) {
         const handler = await loadHandler(fn[1]);
         if (!handler) { res.writeHead(404, SECURITY); return res.end('no such function'); }
         const body = req.method === 'GET' || req.method === 'HEAD' ? '' : await readBody(req);
         return await runFunction(handler, toEvent(req, url, body), res);
+      }
+
+      if (url.pathname.startsWith('/api/coverage-brief')) {
+        const handled = await handleCoverageBriefApi(req, res, url, readBody);
+        if (handled) return;
       }
 
       if (req.method === 'POST') {
@@ -278,5 +290,9 @@ export function createServer() {
 
 const isMain = process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url;
 if (isMain) {
-  createServer().listen(PORT, () => console.log('lifehealthinc listening on ' + PORT + ', data in ' + dataRoot()));
+  ensureCoverageBriefStore()
+    .catch((err) => console.error('coverage brief store seed failed', err))
+    .finally(() => {
+      createServer().listen(PORT, () => console.log('lifehealthinc listening on ' + PORT + ', data in ' + dataRoot()));
+    });
 }

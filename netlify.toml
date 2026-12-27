@@ -43,6 +43,11 @@
     to = "/brokers/matthew-anderson"
     status = 301
 
+[[redirects]]
+    from = "/newsletter"
+    to = "/coverage-brief"
+    status = 301
+
 # Single-page app: every path serves index.html so /intake, /carriers etc. load.
 [[redirects]]
     from = "/*"

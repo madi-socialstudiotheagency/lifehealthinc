@@ -95,18 +95,18 @@ const formTypeConfig = {
     }
   },
   newsletter: {
-    title: "Welcome to Our Newsletter!",
-    subtitle: "You're now subscribed to weekly financial insights from LifeHealthInc.",
+    title: "Welcome to The Coverage Brief!",
+    subtitle: "You're now subscribed to plain-English daily guidance from Matthew Anderson at LifeHealthInc.",
     icon: Mail,
     iconColor: "#0F4C81",
     nextSteps: [
       "Check your email for a confirmation message",
-      "You'll receive your first newsletter within a week",
+      "You'll receive The Coverage Brief as new issues are published",
       "Unsubscribe anytime with the link in any email"
     ],
     primaryCTA: {
-      text: "Get a Free Quote",
-      href: "/"
+      text: "Read The Coverage Brief",
+      href: "/coverage-brief"
     },
     secondaryCTA: {
       text: "Follow Us on Social",

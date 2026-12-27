@@ -36,6 +36,9 @@
     '/connect': { t: 'Designated Broker | Matthew Anderson | LifeHealthInc', d: 'You are designated to Matthew Anderson, founder and licensed broker. Call, text, book a call, or save his contact. NPN 20770864.' },
     '/faq': { t: 'Insurance FAQ | Straight Answers From Licensed Brokers', d: 'Is the consultation free? Do I need a medical exam? Medicare Advantage or Supplement? Term or whole life? Plain-English answers from independent brokers.' },
     '/resources': { t: 'Insurance Resources & Guides | LifeHealthInc', d: 'Guides, calculators and checklists on life insurance, Medicare, retirement income and health coverage — written by licensed brokers, free to use.' },
+    '/coverage-brief': { t: 'The Coverage Brief | Daily Coverage Guidance', d: 'Plain-English daily guidance on life, health, Medicare, and retirement coverage from Matthew Anderson. Read today’s issue and browse the archive.' },
+    '/coverage-brief/editor': { t: 'Coverage Brief Editor | LifeHealthInc', d: 'Private editor for drafting, previewing, and publishing Coverage Brief issues.', noindex: true },
+    '/coverage-brief/2026-12-27-three-coverage-checks-before-january-1': { t: 'Three Coverage Checks Before January 1', d: 'Before January 1, confirm 2027 doctors and prescriptions, review life and annuity beneficiaries, and note each policy’s renewal or draft date.', article: true },
     '/blog': { t: 'Insurance Blog | Life, Health, Medicare & Retirement Guides', d: 'Guides by licensed brokers on life insurance, Medicare, annuities, IUL and health coverage. No jargon, no sales pitch, just what you need to decide well.' },
     '/partners': { t: 'Referral Partners | CPAs, Attorneys, Advisors & Realtors', d: 'Refer clients to LifeHealthInc and earn referral income while they get independent, licensed advice on life, health, Medicare and retirement. Fast payouts.' },
     '/partnerform': { t: 'Become a Referral Partner | LifeHealthInc', d: 'Apply to the LifeHealthInc referral partner program. CPAs, attorneys, financial advisors and realtors — we follow up within two business days.' },
@@ -125,6 +128,11 @@
     var path = (pathname || location.pathname).replace(/\/+$/, '') || '/';
     var key = path.toLowerCase();
     var m = META[key] || null;
+    if (!m && key === '/coverage-brief/editor') {
+      m = { t: 'Coverage Brief Editor | LifeHealthInc', d: 'Private editor for drafting, previewing, and publishing Coverage Brief issues.', noindex: true };
+    } else if (!m && key.indexOf('/coverage-brief/') === 0) {
+      m = { t: 'The Coverage Brief | LifeHealthInc', d: 'Plain-English daily guidance on life, health, Medicare, and retirement coverage from Matthew Anderson. Read this issue and browse the archive.', article: true };
+    }
     var t = m ? m.t : (BRAND + ' | Independent Insurance Brokerage');
     var d = m ? m.d : 'Independent Insurance Brokerage · NPN 20770864. Life, health, Medicare and annuities from top-rated carriers. ' + PHONE;
     var CANON = { '/matthew-anderson': '/brokers/matthew-anderson', '/schedulerchat': '/book', '/get-quote': '/quote', '/quotepage': '/quote', '/privacy-policy': '/privacy' };

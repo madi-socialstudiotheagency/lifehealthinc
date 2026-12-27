@@ -22,6 +22,9 @@ const Carriers = lazy(() => import('@/pages/Carriers'));
 const Employers = lazy(() => import('@/pages/Employers'));
 const OwnBank = lazy(() => import('@/pages/OwnBank'));
 const HealthQuote = lazy(() => import('@/pages/HealthQuote'));
+const CoverageBrief = lazy(() => import('@/pages/CoverageBrief'));
+const CoverageBriefIssue = lazy(() => import('@/pages/CoverageBriefIssue'));
+const CoverageBriefEditor = lazy(() => import('@/pages/CoverageBriefEditor'));
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -106,6 +109,22 @@ const AuthenticatedApp = () => {
       <Route path="/carriers" element={<LayoutWrapper currentPageName="Carriers"><Carriers /></LayoutWrapper>} />
       <Route path="/privacy-policy" element={<Navigate to="/Privacy" replace />} />
       <Route path="/Article" element={<Navigate to="/Blog" replace />} />
+      <Route path="/coverage-brief" element={
+        <LayoutWrapper currentPageName="CoverageBrief">
+          <CoverageBrief />
+        </LayoutWrapper>
+      } />
+      <Route path="/coverage-brief/editor" element={
+        <LayoutWrapper currentPageName="CoverageBriefEditor">
+          <CoverageBriefEditor />
+        </LayoutWrapper>
+      } />
+      <Route path="/coverage-brief/:slug" element={
+        <LayoutWrapper currentPageName="CoverageBrief">
+          <CoverageBriefIssue />
+        </LayoutWrapper>
+      } />
+      <Route path="/newsletter" element={<Navigate to="/coverage-brief" replace />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes></RouteBoundary>
   );
