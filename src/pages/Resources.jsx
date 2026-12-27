@@ -120,6 +120,26 @@ export default function ResourcesPage() {
           </p>
         </div>
 
+        <Card className="mb-12 border" style={{ borderColor: '#E2DFD7' }}>
+          <CardHeader>
+            <Badge className="w-fit" style={{ background: '#E8EFF6', color: '#0C2340' }}>
+              Daily newsletter
+            </Badge>
+            <CardTitle className="text-2xl mb-3" style={{ color: '#0C2340' }}>The Coverage Brief</CardTitle>
+            <p className="text-lg leading-relaxed" style={{ color: '#0C2340' }}>
+              Plain-English daily guidance on life, health, Medicare, and retirement coverage from Matthew Anderson.
+            </p>
+          </CardHeader>
+          <CardContent>
+            <Button asChild className="min-h-[48px]" style={{ backgroundColor: '#0F4C81', color: '#FFFFFF' }}>
+              <Link to="/coverage-brief">
+                Read The Coverage Brief
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </Link>
+            </Button>
+          </CardContent>
+        </Card>
+
         {/* Featured Article */}
         {articles.filter(article => article.featured).map((article) => (
           <Card key={article.id} className="mb-12 border-l-4" style={{borderLeftColor: 'var(--brand-accent)'}}>
@@ -269,18 +289,18 @@ export default function ResourcesPage() {
         {/* Newsletter Signup */}
         <Card className="bg-gradient-to-r from-slate-800 to-slate-900 text-white mb-12">
           <CardContent className="p-8 text-center">
-            <h3 className="text-2xl font-bold mb-4">Stay Informed</h3>
+            <h3 className="text-2xl font-bold mb-4">Stay Informed with The Coverage Brief</h3>
             <p className="text-slate-300 mb-6 max-w-2xl mx-auto">
-              Get the latest insurance tips, market updates, and educational content delivered to your inbox. 
-              No spam, just valuable insights from licensed professionals.
+              Plain-English daily guidance on life, health, Medicare, and retirement coverage from Matthew Anderson.
+              Read today’s issue or subscribe from the Coverage Brief hub.
             </p>
             <Button 
               asChild
               size="lg"
               style={{backgroundColor: 'var(--brand-accent)', color: 'var(--brand-primary)'}}
             >
-              <Link to={createPageUrl("Contact")}>
-                Subscribe to Updates
+              <Link to="/coverage-brief">
+                Open The Coverage Brief
               </Link>
             </Button>
           </CardContent>

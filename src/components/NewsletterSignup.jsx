@@ -18,6 +18,9 @@ export default function NewsletterSignup({ variant, onSuccess }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [error, setError] = useState('');
+  const fieldId = (name) => `newsletter-${variant || 'default'}-${name}`;
+  const isBrief = variant === 'brief';
+  const isFooter = variant === 'footer';
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -43,7 +46,7 @@ export default function NewsletterSignup({ variant, onSuccess }) {
         consent: formData.consent,
         consentText: 'User agreed to receive emails from LifeHealthInc.',
         consentAt: new Date().toISOString(),
-        source: variant === 'footer' ? 'footer' : variant === 'modal' ? 'hero-modal' : 'mid-page',
+        source: isFooter ? 'footer' : variant === 'modal' ? 'hero-modal' : isBrief ? 'coverage-brief' : 'mid-page',
         ip: '', // Browser doesn't have direct access to IP
         status: 'subscribed'
       });
@@ -100,10 +103,10 @@ export default function NewsletterSignup({ variant, onSuccess }) {
         <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-green-100 flex items-center justify-center">
           <CheckCircle className="w-10 h-10 text-green-600" />
         </div>
-        <h3 className="text-2xl font-bold mb-2" style={{ color: variant === 'footer' ? '#FFFFFF' : '#1C1B30' }}>
+        <h3 className="text-2xl font-bold mb-2" style={{ color: isFooter ? '#FFFFFF' : '#0C2340' }}>
           You're Subscribed!
         </h3>
-        <p style={{ color: variant === 'footer' ? '#F4F6FA' : '#64748b' }}>
+        <p style={{ color: isFooter ? '#F4F6FA' : '#2B3D52' }}>
           Check your email for confirmation. Redirecting...
         </p>
       </div>
@@ -113,61 +116,61 @@ export default function NewsletterSignup({ variant, onSuccess }) {
   return (
     <div className="w-full">
       <div className="mb-4">
-        <h3 className="text-xl font-bold mb-2" style={{ color: variant === 'footer' ? '#FFFFFF' : '#1C1B30' }}>
-          Stay Informed
+        <h3 className="text-xl font-bold mb-2" style={{ color: isFooter ? '#FFFFFF' : '#0C2340' }}>
+          {isBrief ? 'Subscribe to The Coverage Brief' : 'Stay Informed with The Coverage Brief'}
         </h3>
-        <p className="text-sm" style={{ color: variant === 'footer' ? '#F4F6FA' : '#64748b' }}>
-          Get weekly insurance insights, tips, and exclusive offers delivered to your inbox.
+        <p className="text-sm" style={{ color: isFooter ? '#F4F6FA' : '#2B3D52' }}>
+          Plain-English daily guidance on life, health, Medicare, and retirement coverage from Matthew Anderson.
         </p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <FormGuardFields idPrefix={'newsletter-' + (variant || 'default')} />
         <div className="space-y-2">
-          <Label htmlFor="name" style={{ color: variant === 'footer' ? '#F4F6FA' : '#334155' }}>
+          <Label htmlFor={fieldId('name')} style={{ color: isFooter ? '#F4F6FA' : '#0C2340' }}>
             Name (Optional)
           </Label>
           <Input
-            id="name"
+            id={fieldId('name')}
             type="text"
             placeholder="John Smith"
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
             disabled={isSubmitting}
-            className={variant === 'footer' ? 'bg-white/10 border-white/20 text-white placeholder:text-slate-400' : ''}
+            className={isFooter ? 'bg-white/10 border-white/20 text-white placeholder:text-slate-400' : ''}
           />
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="email" style={{ color: variant === 'footer' ? '#F4F6FA' : '#334155' }}>
+          <Label htmlFor={fieldId('email')} style={{ color: isFooter ? '#F4F6FA' : '#0C2340' }}>
             Email Address *
           </Label>
           <Input
-            id="email"
+            id={fieldId('email')}
             type="email"
             placeholder="you@example.com"
             value={formData.email}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
             disabled={isSubmitting}
             required
-            className={variant === 'footer' ? 'bg-white/10 border-white/20 text-white placeholder:text-slate-400' : ''}
+            className={isFooter ? 'bg-white/10 border-white/20 text-white placeholder:text-slate-400' : ''}
           />
         </div>
 
-        <div className={`space-y-3 rounded-lg p-3 ${variant === 'footer' ? 'bg-white/10 border border-white/15' : 'bg-gray-50'}`}>
+        <div className={`space-y-3 rounded-lg p-3 ${isFooter ? 'bg-white/10 border border-white/15' : 'bg-gray-50'}`}>
           <div className="flex items-start gap-3">
             <Checkbox
-              id="consent"
+              id={fieldId('consent')}
               checked={formData.consent}
               onCheckedChange={(checked) => setFormData({ ...formData, consent: checked })}
               disabled={isSubmitting}
             />
             <Label
-              htmlFor="consent"
+              htmlFor={fieldId('consent')}
               className="text-[14px] leading-relaxed cursor-pointer"
-              style={{ color: variant === 'footer' ? '#F4F6FA' : '#334155' }}
+              style={{ color: isFooter ? '#F4F6FA' : '#0C2340' }}
             >
-              I agree to receive emails from LifeHealthInc with insurance tips, updates, and exclusive offers. Consent is not a condition of service. See our <a href="/terms" className={variant === 'footer' ? 'text-blue-200 underline' : 'text-blue-600 underline hover:text-blue-800'}>Terms</a>{'  '}and{'  '}<a href="/privacy" className={variant === 'footer' ? 'text-blue-200 underline' : 'text-blue-600 underline hover:text-blue-800'}>Privacy Policy</a>.
+              I agree to receive emails from LifeHealthInc with insurance tips, updates, and exclusive offers. Consent is not a condition of service. See our <a href="/terms" className={isFooter ? 'text-blue-200 underline' : 'text-blue-600 underline hover:text-blue-800'}>Terms</a>{'  '}and{'  '}<a href="/privacy" className={isFooter ? 'text-blue-200 underline' : 'text-blue-600 underline hover:text-blue-800'}>Privacy Policy</a>.
             </Label>
           </div>
         </div>

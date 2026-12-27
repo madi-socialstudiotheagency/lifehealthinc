@@ -251,6 +251,12 @@ export function createServer() {
         return res.end();
       }
 
+      const newsletterPath = url.pathname.replace(/\/+$/, '') || '/';
+      if (newsletterPath === '/newsletter') {
+        res.writeHead(301, { ...SECURITY, Location: '/coverage-brief' });
+        return res.end();
+      }
+
       const fn = url.pathname.match(/^\/\.netlify\/functions\/([^/]+)\/?$/);
       if (fn) {
         const handler = await loadHandler(fn[1]);
