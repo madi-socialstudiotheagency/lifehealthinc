@@ -1,4 +1,4 @@
-import { COVERAGE_BRIEF_DISCLAIMER } from '@/data/coverageBriefIssues';
+import { COVERAGE_BRIEF_DISCLAIMER } from '@/lib/coverageBrief';
 import { SLATE } from '@/lib/brand';
 
 export default function CoverageBriefDisclaimer({ className = '' }) {

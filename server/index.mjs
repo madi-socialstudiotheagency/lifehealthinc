@@ -11,6 +11,7 @@ import zlib from 'node:zlib';
 import { promisify } from 'node:util';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { clientIp, evaluateSubmission, stripGuardFields } from './anti-spam.mjs';
+import { ensureCoverageBriefStore, handleCoverageBriefApi } from './coverage-brief.mjs';
 
 const gzip = promisify(zlib.gzip);
 const brotli = promisify(zlib.brotliCompress);
@@ -265,6 +266,11 @@ export function createServer() {
         return await runFunction(handler, toEvent(req, url, body), res);
       }
 
+      if (url.pathname.startsWith('/api/coverage-brief')) {
+        const handled = await handleCoverageBriefApi(req, res, url, readBody);
+        if (handled) return;
+      }
+
       if (req.method === 'POST') {
         const body = await readBody(req);
         if ((req.headers['content-type'] || '').includes('application/x-www-form-urlencoded')) return await handleForm(req, res, body);
@@ -284,5 +290,9 @@ export function createServer() {
 
 const isMain = process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url;
 if (isMain) {
-  createServer().listen(PORT, () => console.log('lifehealthinc listening on ' + PORT + ', data in ' + dataRoot()));
+  ensureCoverageBriefStore()
+    .catch((err) => console.error('coverage brief store seed failed', err))
+    .finally(() => {
+      createServer().listen(PORT, () => console.log('lifehealthinc listening on ' + PORT + ', data in ' + dataRoot()));
+    });
 }
